@@ -3605,6 +3605,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -4228,6 +4229,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 200
@@ -5743,6 +5745,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 50
@@ -6317,6 +6320,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 50
@@ -7543,6 +7547,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 200
@@ -8146,6 +8151,7 @@
             "in": "query",
             "schema": {
               "maximum": 100,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -8497,6 +8503,7 @@
             "in": "query",
             "schema": {
               "maximum": 100,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -9365,6 +9372,7 @@
             "name": "per_page",
             "in": "query",
             "schema": {
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 25
@@ -9564,6 +9572,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 25
@@ -9907,6 +9916,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 20
@@ -10877,6 +10887,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -11504,8 +11515,10 @@
           {
             "name": "per_page",
             "in": "query",
+            "description": "Number of results per page.",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "default": 25
             }
@@ -12628,6 +12641,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 50
@@ -13075,6 +13089,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -201417,7 +201432,7 @@
           "Recordings"
         ],
         "summary": "Pause/Resume/Stop recording",
-        "description": "Pause/Resume/Stop a given recording ID.\n\n**Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.",
+        "description": "Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.",
         "operationId": "PauseResumeStopRecording",
         "parameters": [
           {
@@ -252909,6 +252924,7 @@
             "in": "query",
             "description": "Current page.",
             "schema": {
+              "minimum": 1,
               "type": "integer",
               "default": 1
             }
@@ -252918,7 +252934,9 @@
             "in": "query",
             "description": "Items per-page.",
             "schema": {
-              "type": "integer"
+              "minimum": 1,
+              "type": "integer",
+              "default": 10
             }
           }
         ],
@@ -395432,6 +395450,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 100
@@ -396048,6 +396067,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 200
@@ -396982,6 +397002,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 50
@@ -398042,6 +398063,7 @@
             "in": "query",
             "schema": {
               "maximum": 1000,
+              "minimum": 1,
               "type": "integer",
               "description": "Number of results per page.",
               "default": 200
@@ -412664,7 +412686,7 @@
         }
       },
       "AccessAppId": {
-        "oneOf": [
+        "anyOf": [
           {
             "maxLength": 32,
             "type": "string",
@@ -414628,7 +414650,7 @@
           },
           "uri": {
             "type": "string",
-            "description": "The public hostname and optional path to secure.",
+            "description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
             "x-auditable": true
           }
         }
@@ -495140,6 +495162,7 @@
             "type": "string",
             "description": "The signed JWT. Present ONLY in create / auto-create responses (shown\nonce); never returned by list, never stored.\n",
             "example": "eyJhbGciOiJFZDI1NTE5...",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -510187,6 +510210,7 @@
             "type": "string",
             "description": "URL the webhook will send events to",
             "example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e",
+            "x-auditable": false,
             "x-client-original-format": "uri"
           }
         }
@@ -511258,6 +511282,7 @@
             "type": "string",
             "description": "URL this webhook will send events to",
             "example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e",
+            "x-auditable": false,
             "x-client-original-format": "uri"
           }
         }
@@ -525023,6 +525048,11 @@
             "description": "A user-defined identifier for the media creator.",
             "example": "creator-id_abcde12345",
             "x-auditable": true
+          },
+          "customerCode": {
+            "type": "string",
+            "description": "The account\u0027s unique customer code.",
+            "example": "3rq1kvg6vb54mjjs"
           },
           "duration": {
             "type": "number",
@@ -577330,7 +577360,7 @@
           },
           "uri": {
             "type": "string",
-            "description": "The URI of the destination. Public destinations\u0027 URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+            "description": "The URI of the destination. Public destinations\u0027 URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
             "x-auditable": true
           }
         },
@@ -604417,6 +604447,7 @@
             "type": "string",
             "description": "Credential configuration for the upstream MCP server. For auth_type \u0022bearer\u0022, either a raw token string (e.g. \u0022sk-abc123\u0022), which is wrapped server-side as \u0060Authorization: Bearer \u003Ctoken\u003E\u0060, or a JSON-encoded object of the form \u0060{\u0022headers\u0022:{\u0022Header-Name\u0022:\u0022value\u0022,...}}\u0060 for custom or multiple static headers (e.g. Cloudflare Access service tokens: \u0060{\u0022headers\u0022:{\u0022cf-access-client-id\u0022:\u0022...\u0022,\u0022cf-access-client-secret\u0022:\u0022...\u0022}}\u0060). For auth_type \u0022oauth\u0022 with a pre-registered client, send a JSON-encoded object containing \u0060auth_mode:\u0022manual\u0022\u0060, \u0060config.authorization_endpoint\u0060, \u0060config.token_endpoint\u0060, and \u0060registration_info.client_id\u0060. Also provide \u0060registration_info.redirect_uris\u0060 unless \u0060is_shared_oauth_callback_enabled\u0060 is true. Optional fields include \u0060config.issuer\u0060, \u0060config.revocation_endpoint\u0060, \u0060registration_info.scope\u0060, and \u0060registration_info.token_endpoint_auth_method\u0060. Send the client secret in the separate \u0060client_secret\u0060 field. Omit \u0060auth_credentials\u0060 on update to preserve the existing configuration.",
             "example": "sk-my-bearer-token",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -604427,6 +604458,7 @@
             "type": "string",
             "description": "Provides \u0027client_secret\u0027 for a pre-registered OAuth client. This field is accepted on create or update only when \u0027auth_credentials.auth_mode\u0027 is \u0027manual\u0027. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit \u0027client_secret\u0027 on update to preserve the existing secret. Provide a new \u0027client_secret\u0027 to rotate the secret. The secret is never returned by read, create, or update requests.",
             "writeOnly": true,
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -604602,6 +604634,7 @@
             "type": "string",
             "description": "Credential configuration for the upstream MCP server. For auth_type \u0022bearer\u0022, either a raw token string (e.g. \u0022sk-abc123\u0022), which is wrapped server-side as \u0060Authorization: Bearer \u003Ctoken\u003E\u0060, or a JSON-encoded object of the form \u0060{\u0022headers\u0022:{\u0022Header-Name\u0022:\u0022value\u0022,...}}\u0060 for custom or multiple static headers (e.g. Cloudflare Access service tokens: \u0060{\u0022headers\u0022:{\u0022cf-access-client-id\u0022:\u0022...\u0022,\u0022cf-access-client-secret\u0022:\u0022...\u0022}}\u0060). For auth_type \u0022oauth\u0022 with a pre-registered client, send a JSON-encoded object containing \u0060auth_mode:\u0022manual\u0022\u0060, \u0060config.authorization_endpoint\u0060, \u0060config.token_endpoint\u0060, and \u0060registration_info.client_id\u0060. Also provide \u0060registration_info.redirect_uris\u0060 unless \u0060is_shared_oauth_callback_enabled\u0060 is true. Optional fields include \u0060config.issuer\u0060, \u0060config.revocation_endpoint\u0060, \u0060registration_info.scope\u0060, and \u0060registration_info.token_endpoint_auth_method\u0060. Send the client secret in the separate \u0060client_secret\u0060 field. Omit \u0060auth_credentials\u0060 on update to preserve the existing configuration.",
             "example": "sk-my-bearer-token",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -604609,6 +604642,7 @@
             "type": "string",
             "description": "Provides \u0027client_secret\u0027 for a pre-registered OAuth client. This field is accepted on create or update only when \u0027auth_credentials.auth_mode\u0027 is \u0027manual\u0027. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit \u0027client_secret\u0027 on update to preserve the existing secret. Provide a new \u0027client_secret\u0027 to rotate the secret. The secret is never returned by read, create, or update requests.",
             "writeOnly": true,
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -620658,6 +620692,7 @@
           },
           "url": {
             "type": "string",
+            "x-auditable": false,
             "x-client-original-format": "uri"
           }
         }
@@ -806611,7 +806646,8 @@
             "type": "string"
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "x-auditable": false
           }
         }
       },
@@ -808751,7 +808787,8 @@
             "type": "string"
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "x-auditable": false
           }
         }
       },
@@ -809211,7 +809248,8 @@
             "type": "string"
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "x-auditable": false
           }
         }
       },
@@ -811375,7 +811413,8 @@
             "type": "string"
           },
           "plaintext": {
-            "type": "string"
+            "type": "string",
+            "x-auditable": false
           },
           "scope": {
             "$ref": "#/components/schemas/ArtifactsTokensCreate201ResponseResultScope"
@@ -1191537,6 +1191576,7 @@
         "in": "query",
         "schema": {
           "maximum": 1000,
+          "minimum": 1,
           "type": "integer",
           "description": "Number of results per page.",
           "default": 1000

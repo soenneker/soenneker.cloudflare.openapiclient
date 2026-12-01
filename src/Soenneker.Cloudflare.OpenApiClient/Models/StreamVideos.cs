@@ -25,6 +25,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
             if (parseNode.GetChildNode("creator") is null) { _explicitNullValueCreator = default!; _explicitNullProperties?.Remove("creator"); }
             else if (parseNode.GetChildNode("creator") is { } nullNodeCreator && nullNodeCreator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Creator = null;
+            if (parseNode.GetChildNode("customerCode") is null) { _explicitNullValueCustomerCode = default!; _explicitNullProperties?.Remove("customerCode"); }
+            else if (parseNode.GetChildNode("customerCode") is { } nullNodeCustomerCode && nullNodeCustomerCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomerCode = null;
             if (parseNode.GetChildNode("duration") is null) { _explicitNullValueDuration = default!; _explicitNullProperties?.Remove("duration"); }
             else if (parseNode.GetChildNode("duration") is { } nullNodeDuration && nullNodeDuration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Duration = null;
             if (parseNode.GetChildNode("encodingMode") is null) { _explicitNullValueEncodingMode = default!; _explicitNullProperties?.Remove("encodingMode"); }
@@ -109,6 +111,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string Creator { get => _explicitNullValueCreator; set { _explicitNullValueCreator = value; AdditionalData?.Remove("creator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator"); else _explicitNullProperties?.Remove("creator"); } }
         private string _explicitNullValueCreator = default!;
+#endif
+        /// <summary>The account&apos;s unique customer code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomerCode { get => _explicitNullValueCustomerCode; set { _explicitNullValueCustomerCode = value; AdditionalData?.Remove("customerCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerCode"); else _explicitNullProperties?.Remove("customerCode"); } }
+        private string? _explicitNullValueCustomerCode = default!;
+#nullable restore
+#else
+        public string CustomerCode { get => _explicitNullValueCustomerCode; set { _explicitNullValueCustomerCode = value; AdditionalData?.Remove("customerCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerCode"); else _explicitNullProperties?.Remove("customerCode"); } }
+        private string _explicitNullValueCustomerCode = default!;
 #endif
         /// <summary>The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.</summary>
         public double? Duration { get => _explicitNullValueDuration; set { _explicitNullValueDuration = value; AdditionalData?.Remove("duration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duration"); else _explicitNullProperties?.Remove("duration"); } }
@@ -277,12 +289,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(28)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "allowedOrigins", n => { AllowedOrigins = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "clippedFrom", n => { ClippedFrom = n.GetStringValue(); } },
                 { "created", n => { Created = n.GetDateTimeOffsetValue(); } },
                 { "creator", n => { Creator = n.GetStringValue(); } },
+                { "customerCode", n => { CustomerCode = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetDoubleValue(); } },
                 { "encodingMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.StreamEncodingMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEncodingMode = default; _explicitNullProperties?.Remove("encodingMode"); AdditionalData["encodingMode"] = unknown; } else { EncodingMode = parsed; AdditionalData.Remove("encodingMode"); } } },
                 { "input", n => { Input = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.StreamInput>(global::Soenneker.Cloudflare.OpenApiClient.Models.StreamInput.CreateFromDiscriminatorValue); } },
@@ -320,6 +333,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("clippedFrom", ClippedFrom);
             writer.WriteDateTimeOffsetValue("created", Created);
             writer.WriteStringValue("creator", Creator);
+            writer.WriteStringValue("customerCode", CustomerCode);
             writer.WriteDoubleValue("duration", Duration);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.StreamEncodingMode>("encodingMode", EncodingMode);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.StreamInput>("input", Input);

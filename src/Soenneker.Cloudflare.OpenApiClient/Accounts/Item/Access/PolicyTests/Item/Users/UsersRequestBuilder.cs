@@ -96,10 +96,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.PolicyTests.It
             [QueryParameter("page")]
             public int? Page { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Number of results per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            #pragma warning restore CS1591
             /// <summary>Filter users by their policy evaluation status.</summary>
             [QueryParameter("status")]
             public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessPolicyTestsGetAUserPageStatusParameter? Status { get; set; }
