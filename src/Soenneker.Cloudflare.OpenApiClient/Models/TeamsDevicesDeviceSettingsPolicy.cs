@@ -119,7 +119,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether the policy is the account default. WARP group profiles cannot set this field.</summary>
         public bool? Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
         private bool? _explicitNullValueDefault = default!;
-        /// <summary>A description of the policy.</summary>
+        /// <summary>A description of the profile.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -243,7 +243,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.</summary>
         public double? Precedence { get => _explicitNullValuePrecedence; set { _explicitNullValuePrecedence = value; AdditionalData?.Remove("precedence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("precedence"); else _explicitNullProperties?.Remove("precedence"); } }
         private double? _explicitNullValuePrecedence = default!;
-        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.</summary>
+        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? ProfileType { get => _explicitNullValueProfileType; set { _explicitNullValueProfileType = value; AdditionalData?.Remove("profile_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("profile_type"); else _explicitNullProperties?.Remove("profile_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? _explicitNullValueProfileType = default!;
         /// <summary>Determines if the operating system will register WARP&apos;s local interface IP with your on-premises DNS server.</summary>

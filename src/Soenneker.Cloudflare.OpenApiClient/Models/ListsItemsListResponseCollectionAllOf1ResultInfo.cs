@@ -23,15 +23,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The cursors property</summary>
+        /// <summary>Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors? Cursors { get => _explicitNullValueCursors; set { _explicitNullValueCursors = value; AdditionalData?.Remove("cursors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cursors"); else _explicitNullProperties?.Remove("cursors"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors? _explicitNullValueCursors = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors? Cursors { get => _explicitNullValueCursors; set { _explicitNullValueCursors = value; AdditionalData?.Remove("cursors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cursors"); else _explicitNullProperties?.Remove("cursors"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors? _explicitNullValueCursors = default!;
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors Cursors { get => _explicitNullValueCursors; set { _explicitNullValueCursors = value; AdditionalData?.Remove("cursors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cursors"); else _explicitNullProperties?.Remove("cursors"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors _explicitNullValueCursors = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors Cursors { get => _explicitNullValueCursors; set { _explicitNullValueCursors = value; AdditionalData?.Remove("cursors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cursors"); else _explicitNullProperties?.Remove("cursors"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors _explicitNullValueCursors = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfo"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "cursors", n => { Cursors = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors>(global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors.CreateFromDiscriminatorValue); } },
+                { "cursors", n => { Cursors = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors>(global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ListsItemsListResponseCollectionAllOf1ResultInfoCursors>("cursors", Cursors);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ListsCursors>("cursors", Cursors);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

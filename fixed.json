@@ -60214,10 +60214,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "builds.deploy-hooks",
-        "x-fern-sdk-method-name": "update",
+        "x-fern-sdk-method-name": "replace",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "builds.deploy-hooks",
-        "x-forge-method-name": "update",
+        "x-forge-method-name": "replace",
         "x-forge-oauth-scopes": [
           "workers-ci.write"
         ]
@@ -60906,10 +60906,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "builds.previews",
-        "x-fern-sdk-method-name": "update",
+        "x-fern-sdk-method-name": "edit",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "builds.previews",
-        "x-forge-method-name": "update",
+        "x-forge-method-name": "edit",
         "x-forge-oauth-scopes": [
           "workers-ci.write"
         ]
@@ -92695,7 +92695,7 @@
           "Applications"
         ],
         "summary": "List all application versions",
-        "description": "Returns all versions for a scheduler-backed application with\n\u0060scheduling_policy: \u0022default\u0022\u0060. Versions and rollouts do not apply to\napplications with \u0060scheduling_policy: \u0022durable_object\u0022\u0060.\n",
+        "description": "Returns configuration history for applications with \u0060scheduling_policy: \u0022default\u0022\u0060\nand for Durable Object applications with versioning enabled.\n",
         "operationId": "ListApplicationVersions",
         "parameters": [
           {
@@ -108421,7 +108421,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetSplitTunnelExcludeListRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetSplitTunnelExcludeListRequest"
               }
             }
           },
@@ -108624,7 +108624,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetLocalDomainFallbackListRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetLocalDomainFallbackListRequest"
               }
             }
           },
@@ -108754,7 +108754,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetSplitTunnelIncludeListRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetSplitTunnelIncludeListRequest"
               }
             }
           },
@@ -109215,7 +109215,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyRequest"
               }
             }
           },
@@ -109451,7 +109451,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyRequest"
               }
             }
           },
@@ -109603,7 +109603,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyRequestRequestBody"
+                "$ref": "#/components/schemas/DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyRequest"
               }
             }
           },
@@ -144041,6 +144041,87 @@
         "x-forge-method-name": "create-database-signature",
         "x-forge-oauth-scopes": [
           "hyperdrive-planetscale.setup"
+        ]
+      }
+    },
+    "/accounts/{accountId}/hyperdrive/mtls/bind": {
+      "post": {
+        "tags": [
+          "Hyperdrive"
+        ],
+        "summary": "Bind mTLS Certificate",
+        "description": "Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.",
+        "operationId": "BindHyperdriveMtlsCertificate",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The Cloudflare account ID.",
+            "required": true,
+            "schema": {
+              "maxLength": 32,
+              "type": "string",
+              "description": "Define configurations using a unique string identifier.",
+              "readOnly": true,
+              "example": "023e105f4ecef8ad9ca31a8372d0c353",
+              "x-auditable": true
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HyperdriveHyperdriveMtlsCertificateBinding"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Bind mTLS Certificate Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BindHyperdriveMtlsCertificate200Response"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Bind mTLS Certificate Failure Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HyperdriveApiResponseCommonFailure"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          },
+          {
+            "api_email": [],
+            "api_key": []
+          }
+        ],
+        "x-api-token-group": [
+          "Account: SSL and Certificates Read",
+          "Account: SSL and Certificates Write"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "hyperdrive.mtls",
+        "x-fern-sdk-method-name": "bind",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "hyperdrive.mtls",
+        "x-forge-method-name": "bind",
+        "x-forge-oauth-scopes": [
+          "account-ssl-and-certificates.read",
+          "account-ssl-and-certificates.write"
         ]
       }
     },
@@ -181033,8 +181114,10 @@
             "name": "page",
             "in": "query",
             "schema": {
+              "minimum": 1,
               "type": "integer",
               "description": "Page number of results to return.",
+              "default": 1,
               "example": 1
             }
           },
@@ -181042,8 +181125,11 @@
             "name": "per_page",
             "in": "query",
             "schema": {
+              "maximum": 10,
+              "minimum": 1,
               "type": "integer",
-              "description": "Number of results to return per page.",
+              "description": "Number of results to return per page (maximum 10).",
+              "default": 10,
               "example": 10
             }
           }
@@ -242697,22 +242783,9 @@
           "200": {
             "description": "Get script content.",
             "content": {
-              "application/javascript": {
+              "*/*": {
                 "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/NamespaceWorkerGetScriptContent200JavascriptResponseSchema"
-                }
-              },
-              "multipart/form-data": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/NamespaceWorkerGetScriptContent200FormDataResponseSchema"
+                  "$ref": "#/components/schemas/NamespaceWorkerGetScriptContent200MediaResponseSchema"
                 }
               }
             }
@@ -250494,22 +250567,9 @@
           "200": {
             "description": "Fetch script content.",
             "content": {
-              "application/javascript": {
+              "*/*": {
                 "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/WorkerScriptGetContent200JavascriptResponseSchema"
-                }
-              },
-              "multipart/form-data": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/WorkerScriptGetContent200FormDataResponseSchema"
+                  "$ref": "#/components/schemas/WorkerScriptGetContent200MediaResponseSchema"
                 }
               }
             }
@@ -253254,22 +253314,9 @@
           "200": {
             "description": "Get script content.",
             "content": {
-              "application/javascript": {
+              "*/*": {
                 "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/WorkerEnvironmentGetScriptContent200JavascriptResponseSchema"
-                }
-              },
-              "multipart/form-data": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                },
-                "x-client-original-success-schema": {
-                  "$ref": "#/components/schemas/WorkerEnvironmentGetScriptContent200FormDataResponseSchema"
+                  "$ref": "#/components/schemas/WorkerEnvironmentGetScriptContent200MediaResponseSchema"
                 }
               }
             }
@@ -424670,7 +424717,8 @@
           "client_secret": {
             "type": "string",
             "description": "Client secret used to complete payment authentication.",
-            "nullable": true
+            "nullable": true,
+            "x-auditable": false
           },
           "last4": {
             "type": "string",
@@ -431002,7 +431050,8 @@
           },
           "captcha_challenge_jwt": {
             "type": "string",
-            "description": "Captcha challenge JWT issued during onboarding."
+            "description": "Captcha challenge JWT issued during onboarding.",
+            "x-auditable": false
           },
           "cf_turnstile_response": {
             "type": "string",
@@ -433749,6 +433798,13 @@
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
           },
+          "site_insights_sharing_enabled": {
+            "type": "boolean",
+            "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+            "example": true,
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
+          },
           "using_latest_model": {
             "type": "boolean",
             "description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
@@ -433845,6 +433901,13 @@
           "jsd_api_results_enabled": {
             "type": "boolean",
             "description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
+            "example": true,
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
+          },
+          "site_insights_sharing_enabled": {
+            "type": "boolean",
+            "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
             "example": true,
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
@@ -434164,6 +434227,13 @@
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
           },
+          "site_insights_sharing_enabled": {
+            "type": "boolean",
+            "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+            "example": true,
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
+          },
           "using_latest_model": {
             "type": "boolean",
             "description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
@@ -434289,6 +434359,13 @@
           "jsd_api_results_enabled": {
             "type": "boolean",
             "description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
+            "example": true,
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
+          },
+          "site_insights_sharing_enabled": {
+            "type": "boolean",
+            "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
             "example": true,
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
@@ -435812,7 +435889,8 @@
           },
           "build_token_secret": {
             "type": "string",
-            "example": "super-secret-token"
+            "example": "super-secret-token",
+            "x-auditable": false
           },
           "cloudflare_token_id": {
             "type": "string",
@@ -439206,6 +439284,55 @@
             "items": {
               "$ref": "#/components/schemas/CcUserSshPublicKey"
             }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+            "example": [
+              "myapp",
+              "--default-option"
+            ]
+          },
+          "disk": {
+            "$ref": "#/components/schemas/CcDurableObjectApplicationConfigurationDisk"
+          },
+          "entrypoint": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+            "example": [
+              "/bin/bash"
+            ]
+          },
+          "environment_variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CcEnvironmentVariable"
+            },
+            "description": "Container environment variables. Start options override matching application variable names."
+          },
+          "image": {
+            "type": "string",
+            "description": "Image url."
+          },
+          "instance_type": {
+            "$ref": "#/components/schemas/CcDurableObjectApplicationConfigurationInstanceType"
+          },
+          "memory_mib": {
+            "minimum": 256,
+            "type": "integer",
+            "description": "Default memory allocation, in MiB. Cannot be combined with instance_type."
+          },
+          "vcpu": {
+            "minimum": 0.0625,
+            "type": "number",
+            "description": "Default vCPU allocation. Cannot be combined with instance_type.",
+            "format": "float"
           },
           "wrangler_ssh": {
             "$ref": "#/components/schemas/CcWranglerSshConfig"
@@ -452861,6 +452988,7 @@
           "secret": {
             "type": "string",
             "description": "The secret to use for Exact Data Match datasets.\n\nThis is not present in Custom Wordlists.",
+            "x-auditable": false,
             "x-client-original-format": "password"
           },
           "version": {
@@ -452899,6 +453027,7 @@
           },
           "secret": {
             "type": "string",
+            "x-auditable": false,
             "x-client-original-format": "password"
           },
           "version": {
@@ -471698,6 +471827,54 @@
         },
         "description": "mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service."
       },
+      "HyperdriveHyperdriveMtlsCertificateBinding": {
+        "required": [
+          "mtls_certificate_id",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Set to true to enable the certificate for Hyperdrive, or false to disable it.",
+            "example": true,
+            "x-auditable": true
+          },
+          "mtls_certificate_id": {
+            "type": "string",
+            "description": "Specifies the ID of the uploaded mTLS client or CA certificate.",
+            "format": "uuid",
+            "example": "00000000-0000-0000-0000-000000000000",
+            "x-auditable": true
+          }
+        }
+      },
+      "HyperdriveHyperdriveMtlsCertificateBindingResponse": {
+        "required": [
+          "id",
+          "mtls_certificate_id",
+          "binding_status"
+        ],
+        "type": "object",
+        "properties": {
+          "binding_status": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveMtlsCertificateBindingResponseBindingStatus"
+          },
+          "id": {
+            "type": "string",
+            "description": "Defines the ID of the certificate.",
+            "readOnly": true,
+            "example": "00000000-0000-0000-0000-000000000000",
+            "x-auditable": true
+          },
+          "mtls_certificate_id": {
+            "type": "string",
+            "description": "Defines the ID of the certificate.",
+            "example": "00000000-0000-0000-0000-000000000000",
+            "x-auditable": true
+          }
+        }
+      },
       "HyperdriveHyperdriveOriginFull": {
         "oneOf": [
           {
@@ -476955,7 +477132,7 @@
             "description": "Key value.",
             "readOnly": true,
             "example": "Oix0bbNaT8Rge9PuyxUBrjI6zrgnsyJ5=",
-            "x-auditable": true
+            "x-auditable": false
           }
         }
       },
@@ -480441,6 +480618,24 @@
             "$ref": "#/components/schemas/ListsApiResponseCollectionSuccess"
           }
         }
+      },
+      "ListsCursors": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.",
+            "example": "yyy",
+            "x-auditable": true
+          },
+          "before": {
+            "type": "string",
+            "description": "The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.",
+            "example": "xxx",
+            "x-auditable": true
+          }
+        },
+        "description": "Pagination cursors for the list of items. Pass a value as the \u0060cursor\u0060 query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length."
       },
       "ListsItem": {
         "oneOf": [
@@ -496261,6 +496456,7 @@
           "token": {
             "type": "string",
             "example": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -499757,6 +499953,7 @@
             "description": "The auth token for analytics.",
             "nullable": true,
             "example": "021e1057c18547eca7b79f2516f06o7x",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -500225,6 +500422,7 @@
           "jwt": {
             "type": "string",
             "description": "Short-lived JWT used to authenticate Pages Direct Upload asset operations.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -500242,7 +500440,8 @@
           },
           "value": {
             "type": "string",
-            "description": "Environment variable value."
+            "description": "Environment variable value.",
+            "x-auditable": false
           }
         },
         "description": "A plaintext environment variable.",
@@ -500383,6 +500582,7 @@
           "value": {
             "type": "string",
             "description": "Secret value.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -507409,6 +507609,7 @@
             "type": "string",
             "description": "Provides the Cloudflare API token for accessing R2.",
             "example": "your-cloudflare-api-token-here",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -519607,6 +519808,7 @@
             "description": "The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is \u0027write only\u0027 - the API never returns this value; it exists only to create or modify secrets.",
             "writeOnly": true,
             "example": "api-token-secret-123",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -519738,6 +519940,7 @@
             "description": "The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is \u0027write only\u0027 - the API never returns this value; it exists only to create or modify secrets.",
             "writeOnly": true,
             "example": "api-token-secret-123",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -523374,6 +523577,7 @@
             "type": "string",
             "description": "The URL an output uses to restream.",
             "example": "rtmp://a.rtmp.youtube.com/live2",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -523668,6 +523872,7 @@
             "type": "string",
             "description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
             "example": "rtmps://live.cloudflare.com:443/live/",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -523695,6 +523900,7 @@
             "type": "string",
             "description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
             "example": "srt://live.cloudflare.com:778",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -523708,6 +523914,7 @@
             "type": "string",
             "description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
             "example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -524356,6 +524563,7 @@
             "type": "string",
             "description": "The URL an output uses to restream.",
             "example": "rtmp://a.rtmp.youtube.com/live2",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -524456,6 +524664,7 @@
             "type": "string",
             "description": "The URL used to play live video over RTMPS.",
             "example": "rtmps://live.cloudflare.com:443/live/",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -524483,6 +524692,7 @@
             "type": "string",
             "description": "The URL used to play live video over SRT.",
             "example": "rtmps://live.cloudflare.com:443/live/",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -524496,6 +524706,7 @@
             "type": "string",
             "description": "The URL used to play live video over WebRTC.",
             "example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -525477,6 +525688,26 @@
           }
         }
       },
+      "TeamsDevicesAlwaysExcludeRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesAlwaysExcludeRequestItemProperty"
+        },
+        "description": "Deprecated and unused. This field is ignored by the server.",
+        "nullable": true,
+        "deprecated": true,
+        "x-fern-deprecated": true
+      },
+      "TeamsDevicesAlwaysIncludeRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesAlwaysIncludeRequestItemProperty"
+        },
+        "description": "Deprecated and unused. This field is ignored by the server.",
+        "nullable": true,
+        "deprecated": true,
+        "x-fern-deprecated": true
+      },
       "TeamsDevicesAntivirusInputRequest": {
         "title": "Antivirus",
         "type": "object",
@@ -526363,7 +526594,7 @@
           "description": {
             "maxLength": 500,
             "type": "string",
-            "description": "A description of the policy.",
+            "description": "A description of the profile.",
             "example": "Policy for test teams.",
             "x-auditable": true
           },
@@ -526897,27 +527128,42 @@
           "1": {
             "type": "string",
             "description": "Override code that is valid for 1 hour.",
-            "example": "9106681"
+            "example": "9106681",
+            "x-auditable": false,
+            "x-forge-sensitive": true,
+            "x-sensitive": true
           },
           "3": {
             "type": "string",
             "description": "Override code that is valid for 3 hours.",
-            "example": "5356247"
+            "example": "5356247",
+            "x-auditable": false,
+            "x-forge-sensitive": true,
+            "x-sensitive": true
           },
           "6": {
             "type": "string",
             "description": "Override code that is valid for 6 hours.",
-            "example": "9478972"
+            "example": "9478972",
+            "x-auditable": false,
+            "x-forge-sensitive": true,
+            "x-sensitive": true
           },
           "12": {
             "type": "string",
             "description": "Override code that is valid for 12 hour2.",
-            "example": "3424359"
+            "example": "3424359",
+            "x-auditable": false,
+            "x-forge-sensitive": true,
+            "x-sensitive": true
           },
           "24": {
             "type": "string",
             "description": "Override code that is valid for 24 hour.2.",
-            "example": "2887634"
+            "example": "2887634",
+            "x-auditable": false,
+            "x-forge-sensitive": true,
+            "x-sensitive": true
           }
         }
       },
@@ -527008,25 +527254,6 @@
         },
         "additionalProperties": false
       },
-      "TeamsDevicesExcludeSplitTunnelWithAddressRequest": {
-        "required": [
-          "address"
-        ],
-        "type": "object",
-        "properties": {
-          "address": {
-            "type": "string",
-            "description": "The address in CIDR format to exclude from the tunnel. If \u0060address\u0060 is present, \u0060host\u0060 must not be present.",
-            "example": "192.0.2.0/24",
-            "x-auditable": true,
-            "x-stainless-terraform-configurability": "computed_optional"
-          },
-          "description": {
-            "$ref": "#/components/schemas/TeamsDevicesSplitTunnelDescriptionRequest"
-          }
-        },
-        "additionalProperties": false
-      },
       "TeamsDevicesExcludeSplitTunnelWithHost": {
         "required": [
           "host"
@@ -527040,25 +527267,6 @@
             "example": "Exclude testing domains from the tunnel",
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
-          },
-          "host": {
-            "type": "string",
-            "description": "The domain name to exclude from the tunnel. If \u0060host\u0060 is present, \u0060address\u0060 must not be present.",
-            "example": "*.example.com",
-            "x-auditable": true,
-            "x-stainless-terraform-configurability": "computed_optional"
-          }
-        },
-        "additionalProperties": false
-      },
-      "TeamsDevicesExcludeSplitTunnelWithHostRequest": {
-        "required": [
-          "host"
-        ],
-        "type": "object",
-        "properties": {
-          "description": {
-            "$ref": "#/components/schemas/TeamsDevicesSplitTunnelDescriptionRequest"
           },
           "host": {
             "type": "string",
@@ -527397,25 +527605,6 @@
         },
         "additionalProperties": false
       },
-      "TeamsDevicesIncludeSplitTunnelWithAddressRequest": {
-        "required": [
-          "address"
-        ],
-        "type": "object",
-        "properties": {
-          "address": {
-            "type": "string",
-            "description": "The address in CIDR format to include in the tunnel. If \u0060address\u0060 is present, \u0060host\u0060 must not be present.",
-            "example": "192.0.2.0/24",
-            "x-auditable": true,
-            "x-stainless-terraform-configurability": "computed_optional"
-          },
-          "description": {
-            "$ref": "#/components/schemas/TeamsDevicesIncludeSplitTunnelDescriptionRequest"
-          }
-        },
-        "additionalProperties": false
-      },
       "TeamsDevicesIncludeSplitTunnelWithHost": {
         "required": [
           "host"
@@ -527429,25 +527618,6 @@
             "example": "Include testing domains in the tunnel",
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
-          },
-          "host": {
-            "type": "string",
-            "description": "The domain name to include in the tunnel. If \u0060host\u0060 is present, \u0060address\u0060 must not be present.",
-            "example": "*.example.com",
-            "x-auditable": true,
-            "x-stainless-terraform-configurability": "computed_optional"
-          }
-        },
-        "additionalProperties": false
-      },
-      "TeamsDevicesIncludeSplitTunnelWithHostRequest": {
-        "required": [
-          "host"
-        ],
-        "type": "object",
-        "properties": {
-          "description": {
-            "$ref": "#/components/schemas/TeamsDevicesIncludeSplitTunnelDescriptionRequest"
           },
           "host": {
             "type": "string",
@@ -528221,7 +528391,7 @@
           "browser_extension"
         ],
         "type": "string",
-        "description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+        "description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
         "example": "warp",
         "x-auditable": true,
         "x-ms-enum": {
@@ -528460,6 +528630,14 @@
           "sha256": "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c",
           "tls_sockaddr": "foo.bar:1234"
         }
+      },
+      "TeamsDevicesSchemasDescriptionRequest": {
+        "maxLength": 500,
+        "type": "string",
+        "description": "A description of the profile. Set to null to unset.",
+        "nullable": true,
+        "example": "Policy for test teams.",
+        "x-auditable": true
       },
       "TeamsDevicesSchemasIdResponse": {
         "required": [
@@ -528784,14 +528962,27 @@
         ]
       },
       "TeamsDevicesSplitTunnelIncludeRequest": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/TeamsDevicesIncludeSplitTunnelWithAddressRequest"
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The address in CIDR format to include in the tunnel. If \u0060address\u0060 is present, \u0060host\u0060 must not be present.",
+            "example": "192.0.2.0/24",
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
           },
-          {
-            "$ref": "#/components/schemas/TeamsDevicesIncludeSplitTunnelWithHostRequest"
+          "description": {
+            "$ref": "#/components/schemas/TeamsDevicesIncludeSplitTunnelDescriptionRequest"
+          },
+          "host": {
+            "type": "string",
+            "description": "The domain name to include in the tunnel. If \u0060host\u0060 is present, \u0060address\u0060 must not be present.",
+            "example": "*.example.com",
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
           }
-        ]
+        },
+        "description": "A Split Tunnel include entry. Only one of \u0060address\u0060 or \u0060host\u0060 can be provided."
       },
       "TeamsDevicesSplitTunnelIncludeResponseCollection": {
         "required": [
@@ -528828,14 +529019,27 @@
         }
       },
       "TeamsDevicesSplitTunnelRequest": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/TeamsDevicesExcludeSplitTunnelWithAddressRequest"
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The address in CIDR format to exclude from the tunnel. If \u0060address\u0060 is present, \u0060host\u0060 must not be present.",
+            "example": "192.0.2.0/24",
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
           },
-          {
-            "$ref": "#/components/schemas/TeamsDevicesExcludeSplitTunnelWithHostRequest"
+          "description": {
+            "$ref": "#/components/schemas/TeamsDevicesSplitTunnelDescriptionRequest"
+          },
+          "host": {
+            "type": "string",
+            "description": "The domain name to exclude from the tunnel. If \u0060host\u0060 is present, \u0060address\u0060 must not be present.",
+            "example": "*.example.com",
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "computed_optional"
           }
-        ]
+        },
+        "description": "A Split Tunnel exclude entry. Only one of \u0060address\u0060 or \u0060host\u0060 can be provided."
       },
       "TeamsDevicesSplitTunnelResponseCollection": {
         "required": [
@@ -529353,6 +529557,35 @@
         },
         "additionalProperties": false,
         "description": "Virtual network access settings for the device.",
+        "nullable": true
+      },
+      "TeamsDevicesVirtualNetworksUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "minItems": 1,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "x-auditable": true
+            },
+            "description": "List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.",
+            "example": [
+              "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
+            ]
+          },
+          "default": {
+            "type": "string",
+            "description": "The default virtual network ID. Must be included in the \u0060allowed\u0060 list.",
+            "format": "uuid",
+            "example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            "x-auditable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Virtual network access settings for the device. Both \u0060allowed\u0060 and \u0060default\u0060 are required when configuring \u0060virtual_networks\u0060 for the first time; either may be omitted when updating an existing configuration.",
         "nullable": true
       },
       "TeamsDevicesWorkspaceOneConfigRequest": {
@@ -543242,6 +543475,7 @@
           "jwt": {
             "type": "string",
             "description": "Token provided upon successful upload of all files from a registered manifest.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -543257,6 +543491,7 @@
           "jwt": {
             "type": "string",
             "description": "Token provided upon successful upload of all files from a registered manifest.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -543593,6 +543828,7 @@
             "type": "string",
             "description": "Base64-encoded key data. Required if \u0060format\u0060 is \u0022raw\u0022, \u0022pkcs8\u0022, or \u0022spki\u0022.",
             "writeOnly": true,
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -543642,6 +543878,7 @@
             "description": "The secret value to use.",
             "writeOnly": true,
             "example": "My secret.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -557862,6 +558099,39 @@
           }
         }
       },
+      "TeamsDevicesFallbackDomainsRequestItem": {
+        "required": [
+          "suffix"
+        ],
+        "type": "object",
+        "properties": {
+          "description": {
+            "maxLength": 100,
+            "type": "string",
+            "description": "A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.",
+            "nullable": true,
+            "example": "Domain bypass for local development",
+            "x-auditable": true
+          },
+          "dns_server": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "IPv4 or IPv6 address.",
+              "example": "1.1.1.1",
+              "x-auditable": true
+            },
+            "description": "A list of IP addresses to handle domain resolution. Null is treated as an empty list.",
+            "nullable": true
+          },
+          "suffix": {
+            "type": "string",
+            "description": "The domain suffix to match when resolving locally.",
+            "example": "example.com",
+            "x-auditable": true
+          }
+        }
+      },
       "TeamsDevicesMessagesItem": {
         "uniqueItems": true,
         "required": [
@@ -562583,7 +562853,8 @@
           },
           "client_secret": {
             "type": "string",
-            "description": "Client secret used to complete card authentication."
+            "description": "Client secret used to complete card authentication.",
+            "x-auditable": false
           },
           "setup_intent_id": {
             "type": "string",
@@ -563380,6 +563651,55 @@
               "$ref": "#/components/schemas/CcUserSshPublicKey"
             }
           },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+            "example": [
+              "myapp",
+              "--default-option"
+            ]
+          },
+          "disk": {
+            "$ref": "#/components/schemas/CcDurableObjectApplicationConfigurationDisk"
+          },
+          "entrypoint": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+            "example": [
+              "/bin/bash"
+            ]
+          },
+          "environment_variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CcEnvironmentVariable"
+            },
+            "description": "Container environment variables. Start options override matching application variable names."
+          },
+          "image": {
+            "type": "string",
+            "description": "Image url."
+          },
+          "instance_type": {
+            "$ref": "#/components/schemas/CcDurableObjectApplicationConfigurationInstanceType"
+          },
+          "memory_mib": {
+            "minimum": 256,
+            "type": "integer",
+            "description": "Default memory allocation, in MiB. Cannot be combined with instance_type."
+          },
+          "vcpu": {
+            "minimum": 0.0625,
+            "type": "number",
+            "description": "Default vCPU allocation. Cannot be combined with instance_type.",
+            "format": "float"
+          },
           "wrangler_ssh": {
             "$ref": "#/components/schemas/CcWranglerSshConfig"
           }
@@ -563590,6 +563910,49 @@
             {
               "value": "default",
               "name": "DefaultValue"
+            }
+          ]
+        }
+      },
+      "CcDurableObjectApplicationConfigurationInstanceType": {
+        "type": "string",
+        "description": "Default resource allocation for a container started without an explicit instance.",
+        "example": "lite",
+        "enum": [
+          "lite",
+          "basic",
+          "standard-1",
+          "standard-2",
+          "standard-3",
+          "standard-4"
+        ],
+        "x-ms-enum": {
+          "name": "CcDurableObjectApplicationConfigurationInstanceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "lite",
+              "name": "Lite"
+            },
+            {
+              "value": "basic",
+              "name": "Basic"
+            },
+            {
+              "value": "standard-1",
+              "name": "Standard1"
+            },
+            {
+              "value": "standard-2",
+              "name": "Standard2"
+            },
+            {
+              "value": "standard-3",
+              "name": "Standard3"
+            },
+            {
+              "value": "standard-4",
+              "name": "Standard4"
             }
           ]
         }
@@ -585116,7 +585479,8 @@
             "maxLength": 5000,
             "type": "string",
             "description": "Value made available to the build. Maximum length is 5000 characters.",
-            "example": "production"
+            "example": "production",
+            "x-auditable": false
           }
         }
       },
@@ -585247,6 +585611,19 @@
           }
         },
         "description": "Expected distribution of instances per version, based on the current percentage split.\nPopulated during active rollouts. Values derive from the version percentage weights\nrather than actual running instance counts.\n"
+      },
+      "CcDurableObjectApplicationConfigurationDisk": {
+        "required": [
+          "size_mb"
+        ],
+        "type": "object",
+        "properties": {
+          "size_mb": {
+            "minimum": 2000,
+            "type": "integer"
+          }
+        },
+        "description": "Default disk allocation. Cannot be combined with instance_type."
       },
       "CcDurableObjectApplicationHealthInstances": {
         "required": [
@@ -592452,6 +592829,7 @@
           "jwt": {
             "type": "string",
             "description": "Token provided upon successful upload of all files from a registered manifest.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -597401,7 +597779,7 @@
         "type": "object",
         "properties": {
           "cursors": {
-            "$ref": "#/components/schemas/ListsItemsListResponseCollectionAllOf1ResultInfoCursors"
+            "$ref": "#/components/schemas/ListsCursors"
           }
         }
       },
@@ -598805,6 +599183,7 @@
           "jwt": {
             "type": "string",
             "description": "A \u0022completion\u0022 JWT which can be redeemed when creating a Worker version.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -598830,6 +599209,7 @@
           "jwt": {
             "type": "string",
             "description": "A JWT to use as authentication for uploading assets.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -599731,7 +600111,8 @@
           "value": {
             "maxLength": 5000,
             "type": "string",
-            "description": "Value made available to the build. Maximum length is 5000 characters."
+            "description": "Value made available to the build. Maximum length is 5000 characters.",
+            "x-auditable": false
           }
         },
         "nullable": true
@@ -602399,21 +602780,6 @@
           },
           "to": {
             "$ref": "#/components/schemas/FlagshipJsonValue"
-          }
-        }
-      },
-      "ListsItemsListResponseCollectionAllOf1ResultInfoCursors": {
-        "type": "object",
-        "properties": {
-          "after": {
-            "type": "string",
-            "example": "yyy",
-            "x-auditable": true
-          },
-          "before": {
-            "type": "string",
-            "example": "xxx",
-            "x-auditable": true
           }
         }
       },
@@ -608453,6 +608819,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -608888,6 +609255,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -610454,6 +610822,7 @@
           "secret": {
             "type": "string",
             "description": "Provider API key to store in the Secrets Store configured on the gateway.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -610582,6 +610951,7 @@
           "secret": {
             "type": "string",
             "description": "Provider API key to store in the Secrets Store configured on the gateway.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -645623,6 +645993,12 @@
             "example": true,
             "x-auditable": true
           },
+          "always_exclude": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysExcludeRequest"
+          },
+          "always_include": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysIncludeRequest"
+          },
           "auto_connect": {
             "type": "number",
             "description": "The amount of time in seconds to reconnect after having been disabled.",
@@ -645636,6 +646012,9 @@
             "default": 180,
             "example": 180,
             "x-auditable": true
+          },
+          "description": {
+            "$ref": "#/components/schemas/TeamsDevicesSchemasDescriptionRequest"
           },
           "disable_auto_fallback": {
             "type": "boolean",
@@ -645716,6 +646095,9 @@
           "service_mode_v2": {
             "$ref": "#/components/schemas/TeamsDevicesServiceModeV2"
           },
+          "speed_test_settings": {
+            "$ref": "#/components/schemas/DevicesUpdateDefaultDeviceSettingsPolicyRequestSpeedTestSettings"
+          },
           "support_url": {
             "type": "string",
             "description": "The URL to launch when the Send Feedback button is clicked.",
@@ -645744,7 +646126,7 @@
             "x-auditable": true
           },
           "virtual_networks": {
-            "$ref": "#/components/schemas/TeamsDevicesVirtualNetworks"
+            "$ref": "#/components/schemas/TeamsDevicesVirtualNetworksUpdateRequest"
           }
         }
       },
@@ -645774,6 +646156,12 @@
             "default": true,
             "example": true,
             "x-auditable": true
+          },
+          "always_exclude": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysExcludeRequest"
+          },
+          "always_include": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysIncludeRequest"
           },
           "auto_connect": {
             "type": "number",
@@ -645862,7 +646250,7 @@
           "fallback_domains": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TeamsDevicesFallbackDomain"
+              "$ref": "#/components/schemas/TeamsDevicesFallbackDomainsRequestItem"
             },
             "default": [
               {
@@ -645966,6 +646354,9 @@
           "service_mode_v2": {
             "$ref": "#/components/schemas/TeamsDevicesServiceModeV2"
           },
+          "speed_test_settings": {
+            "$ref": "#/components/schemas/DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings"
+          },
           "support_url": {
             "type": "string",
             "description": "The URL to launch when the Send Feedback button is clicked.",
@@ -645998,6 +646389,20 @@
           }
         }
       },
+      "DevicesSetSplitTunnelExcludeListRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
+        },
+        "nullable": true
+      },
+      "DevicesSetSplitTunnelIncludeListRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
+        },
+        "nullable": true
+      },
       "DevicesUpdateDeviceSettingsPolicyRequest": {
         "type": "object",
         "properties": {
@@ -646021,6 +646426,12 @@
             "default": true,
             "example": true,
             "x-auditable": true
+          },
+          "always_exclude": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysExcludeRequest"
+          },
+          "always_include": {
+            "$ref": "#/components/schemas/TeamsDevicesAlwaysIncludeRequest"
           },
           "auto_connect": {
             "type": "number",
@@ -646047,11 +646458,7 @@
             "x-auditable": true
           },
           "description": {
-            "maxLength": 500,
-            "type": "string",
-            "description": "A description of the policy.",
-            "example": "Policy for test teams.",
-            "x-auditable": true
+            "$ref": "#/components/schemas/TeamsDevicesSchemasDescriptionRequest"
           },
           "disable_auto_fallback": {
             "type": "boolean",
@@ -646141,6 +646548,9 @@
             "example": 100,
             "x-auditable": true
           },
+          "profile_type": {
+            "$ref": "#/components/schemas/TeamsDevicesProfileType"
+          },
           "register_interface_ip_with_dns": {
             "type": "boolean",
             "description": "Determines if the operating system will register WARP\u0027s local interface IP with your on-premises DNS server.",
@@ -646157,6 +646567,9 @@
           },
           "service_mode_v2": {
             "$ref": "#/components/schemas/TeamsDevicesServiceModeV2"
+          },
+          "speed_test_settings": {
+            "$ref": "#/components/schemas/DevicesUpdateDeviceSettingsPolicyRequestSpeedTestSettings"
           },
           "support_url": {
             "type": "string",
@@ -646186,9 +646599,23 @@
             "x-auditable": true
           },
           "virtual_networks": {
-            "$ref": "#/components/schemas/TeamsDevicesVirtualNetworks"
+            "$ref": "#/components/schemas/TeamsDevicesVirtualNetworksUpdateRequest"
           }
         }
+      },
+      "DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
+        },
+        "nullable": true
+      },
+      "DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
+        },
+        "nullable": true
       },
       "DevicePostureRulesCreateDevicePostureRuleRequest": {
         "required": [
@@ -648415,7 +648842,8 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary"
+            "format": "binary",
+            "x-auditable": false
           }
         }
       },
@@ -657996,6 +658424,37 @@
           }
         }
       },
+      "BindHyperdriveMtlsCertificate200Response": {
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HyperdriveMessagesItem"
+            },
+            "example": []
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HyperdriveMessagesItem"
+            },
+            "example": []
+          },
+          "success": {
+            "$ref": "#/components/schemas/HyperdriveApiResponseCollectionSuccess"
+          },
+          "result": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveMtlsCertificateBindingResponse"
+          }
+        }
+      },
       "ListOfResourceGroupsInTheAccount": {
         "title": "List of resource groups in the account.",
         "required": [
@@ -663119,12 +663578,14 @@
           "_worker.bundle": {
             "type": "string",
             "description": "Worker bundle file in multipart/form-data format. Mutually exclusive with \u0060_worker.js\u0060.\nCannot specify both \u0060_worker.js\u0060 and \u0060_worker.bundle\u0060 in the same request.\nMaximum size: 25 MiB.\n",
-            "format": "binary"
+            "format": "binary",
+            "x-auditable": false
           },
           "_worker.js": {
             "type": "string",
             "description": "Worker JavaScript file. Mutually exclusive with \u0060_worker.bundle\u0060.\nCannot specify both \u0060_worker.js\u0060 and \u0060_worker.bundle\u0060 in the same request.\n",
-            "format": "binary"
+            "format": "binary",
+            "x-auditable": false
           },
           "branch": {
             "type": "string",
@@ -664397,6 +664858,9 @@
             "type": "string",
             "example": "example-queue",
             "x-auditable": true
+          },
+          "settings": {
+            "$ref": "#/components/schemas/QueuesCreateRequestSettings"
           }
         }
       },
@@ -718634,41 +719098,105 @@
         "type": "string",
         "format": "binary"
       },
-      "DevicesSetSplitTunnelExcludeListRequestRequestBody": {
+      "DevicesSetLocalDomainFallbackListRequest": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
-        }
+          "$ref": "#/components/schemas/TeamsDevicesFallbackDomainsRequestItem"
+        },
+        "default": [
+          {
+            "suffix": "intranet"
+          },
+          {
+            "suffix": "internal"
+          },
+          {
+            "suffix": "private"
+          },
+          {
+            "suffix": "localdomain"
+          },
+          {
+            "suffix": "domain"
+          },
+          {
+            "suffix": "lan"
+          },
+          {
+            "suffix": "home"
+          },
+          {
+            "suffix": "host"
+          },
+          {
+            "suffix": "corp"
+          },
+          {
+            "suffix": "local"
+          },
+          {
+            "suffix": "localhost"
+          },
+          {
+            "suffix": "home.arpa"
+          },
+          {
+            "suffix": "invalid"
+          },
+          {
+            "suffix": "test"
+          }
+        ]
       },
-      "DevicesSetLocalDomainFallbackListRequestRequestBody": {
+      "DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyRequest": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/TeamsDevicesFallbackDomain"
-        }
-      },
-      "DevicesSetSplitTunnelIncludeListRequestRequestBody": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
-        }
-      },
-      "DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyRequestRequestBody": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
-        }
-      },
-      "DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyRequestRequestBody": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/TeamsDevicesFallbackDomain"
-        }
-      },
-      "DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyRequestRequestBody": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
-        }
+          "$ref": "#/components/schemas/TeamsDevicesFallbackDomainsRequestItem"
+        },
+        "default": [
+          {
+            "suffix": "intranet"
+          },
+          {
+            "suffix": "internal"
+          },
+          {
+            "suffix": "private"
+          },
+          {
+            "suffix": "localdomain"
+          },
+          {
+            "suffix": "domain"
+          },
+          {
+            "suffix": "lan"
+          },
+          {
+            "suffix": "home"
+          },
+          {
+            "suffix": "host"
+          },
+          {
+            "suffix": "corp"
+          },
+          {
+            "suffix": "local"
+          },
+          {
+            "suffix": "localhost"
+          },
+          {
+            "suffix": "home.arpa"
+          },
+          {
+            "suffix": "invalid"
+          },
+          {
+            "suffix": "test"
+          }
+        ]
       },
       "DevicesRevokeDevicesRequest": {
         "maxLength": 200,
@@ -718700,7 +719228,8 @@
       },
       "DlpDatasetsUploadVersionOctetStreamRequestRequestBody": {
         "type": "string",
-        "format": "binary"
+        "format": "binary",
+        "x-auditable": false
       },
       "DlpDatasetsDefineColumnsRequestRequestBody": {
         "type": "array",
@@ -718710,7 +719239,8 @@
       },
       "DlpDatasetsUploadDatasetColumnOctetStreamRequestRequestBody": {
         "type": "string",
-        "format": "binary"
+        "format": "binary",
+        "x-auditable": false
       },
       "EmailSecurityDeleteDomainsRequestRequestBody": {
         "minItems": 1,
@@ -719479,6 +720009,11 @@
           "description": "Base-64 encoded contents of the file. The content type of the file should be included to ensure a valid \u0022Content-Type\u0022 header is included in asset responses."
         }
       },
+      "NamespaceWorkerGetScriptContent200MediaResponseSchema": {
+        "type": "string",
+        "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+        "format": "binary"
+      },
       "DurableObjectsNamespaceExport200ZipResponseSchema": {
         "type": "string",
         "format": "binary"
@@ -719689,11 +720224,21 @@
           }
         }
       },
+      "WorkerScriptGetContent200MediaResponseSchema": {
+        "type": "string",
+        "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+        "format": "binary"
+      },
       "WorkerCronTriggerUpdateCronTriggersRequestRequestBody": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/WorkersSchedule"
         }
+      },
+      "WorkerEnvironmentGetScriptContent200MediaResponseSchema": {
+        "type": "string",
+        "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+        "format": "binary"
       },
       "WorBatchCreateWorkflowInstanceRequestRequestBody": {
         "maxItems": 100,
@@ -727318,7 +727863,8 @@
         "properties": {
           "client_secret": {
             "type": "string",
-            "description": "The Stripe client secret for frontend payment confirmation."
+            "description": "The Stripe client secret for frontend payment confirmation.",
+            "x-auditable": false
           }
         }
       },
@@ -727327,7 +727873,8 @@
         "properties": {
           "client_secret": {
             "type": "string",
-            "description": "The Stripe client secret for frontend payment method collection."
+            "description": "The Stripe client secret for frontend payment method collection.",
+            "x-auditable": false
           },
           "intent_type": {
             "type": "string",
@@ -733265,6 +733812,13 @@
             "example": true,
             "x-auditable": true
           },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "A description of the profile.",
+            "example": "Policy for test teams.",
+            "x-auditable": true
+          },
           "disable_auto_fallback": {
             "type": "boolean",
             "description": "If the \u0060dns_server\u0060 field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to \u0060true\u0060.",
@@ -733662,7 +734216,7 @@
           "description": {
             "maxLength": 500,
             "type": "string",
-            "description": "A description of the policy.",
+            "description": "A description of the profile.",
             "example": "Policy for test teams.",
             "x-auditable": true
           },
@@ -763047,6 +763601,7 @@
           "jwt": {
             "type": "string",
             "description": "A JWT to use as authentication for uploading assets.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -785299,12 +785854,14 @@
       "ImagesSourcingkitConnectivityPrecheckRequestSecretProperty": {
         "type": "object",
         "description": "Storage credentials for accessing the bucket.",
-        "writeOnly": true
+        "writeOnly": true,
+        "x-auditable": false
       },
       "ImagesSourcingkitSourceCreateRequestSecretProperty": {
         "type": "object",
         "description": "Storage credentials for accessing the bucket. Shape depends on vendor.",
-        "writeOnly": true
+        "writeOnly": true,
+        "x-auditable": false
       },
       "InfraBatchReplaceTargetTagsItemTagsProperty": {
         "type": "object",
@@ -786928,11 +787485,21 @@
           "name": "video12345.mp4"
         }
       },
+      "TeamsDevicesAlwaysExcludeRequestItemProperty": {
+        "type": "object"
+      },
+      "TeamsDevicesAlwaysIncludeRequestItemProperty": {
+        "type": "object"
+      },
       "TeamsDevicesOverrideCodesDisableForTimeProperty": {
         "type": "object",
         "additionalProperties": {
           "type": "string"
-        }
+        },
+        "description": "Admin override codes keyed by the number of hours they remain valid.",
+        "x-auditable": false,
+        "x-forge-sensitive": true,
+        "x-sensitive": true
       },
       "TeamsDevicesPhysicalDeviceTagsProperty": {
         "type": "object",
@@ -787090,6 +787657,7 @@
         "type": "object",
         "description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if \u0060format\u0060 is \u0022jwk\u0022.",
         "writeOnly": true,
+        "x-auditable": false,
         "x-forge-sensitive": true,
         "x-sensitive": true
       },
@@ -792442,6 +793010,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -792523,6 +793092,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -793097,6 +793667,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -793181,6 +793752,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -793265,6 +793837,7 @@
             "maxLength": 8192,
             "type": "string",
             "description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
@@ -828360,6 +828933,27 @@
         "type": "object",
         "nullable": true
       },
+      "DevicesUpdateDefaultDeviceSettingsPolicyRequestSpeedTestSettings": {
+        "type": "object",
+        "description": "Deprecated and unused. This field is ignored by the server.",
+        "nullable": true,
+        "deprecated": true,
+        "x-fern-deprecated": true
+      },
+      "DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings": {
+        "type": "object",
+        "description": "Deprecated and unused. This field is ignored by the server.",
+        "nullable": true,
+        "deprecated": true,
+        "x-fern-deprecated": true
+      },
+      "DevicesUpdateDeviceSettingsPolicyRequestSpeedTestSettings": {
+        "type": "object",
+        "description": "Deprecated and unused. This field is ignored by the server.",
+        "nullable": true,
+        "deprecated": true,
+        "x-fern-deprecated": true
+      },
       "DeleteRegistrations200ResponseResult": {
         "type": "object",
         "nullable": true
@@ -830990,6 +831584,7 @@
             "description": "The auth token for analytics.",
             "nullable": true,
             "example": "021e1057c18547eca7b79f2516f06o7x",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -831067,6 +831662,7 @@
             "description": "The auth token for analytics.",
             "nullable": true,
             "example": "021e1057c18547eca7b79f2516f06o7x",
+            "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           }
@@ -831946,6 +832542,26 @@
             "example": 100
           }
         }
+      },
+      "QueuesCreateRequestSettings": {
+        "type": "object",
+        "properties": {
+          "delivery_delay": {
+            "maximum": 86400,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Number of seconds to delay delivery of all messages to consumers.",
+            "example": 5
+          },
+          "message_retention_period": {
+            "maximum": 1209600,
+            "minimum": 60,
+            "type": "integer",
+            "description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+            "example": 3600
+          }
+        },
+        "description": "Optional delivery and message retention settings for the new queue."
       },
       "QueuesUpdatePartial200ResponseResult": {
         "type": "object",
@@ -946983,6 +947599,45 @@
         ],
         "type": "boolean"
       },
+      "HyperdriveHyperdriveMtlsCertificateBindingResponseBindingStatus": {
+        "enum": [
+          "active",
+          "inactive",
+          "pending_deployment",
+          "pending_deletion",
+          "deleted"
+        ],
+        "type": "string",
+        "description": "Defines the deployment status of the certificate for Hyperdrive.",
+        "example": "pending_deployment",
+        "x-auditable": true,
+        "x-ms-enum": {
+          "name": "HyperdriveHyperdriveMtlsCertificateBindingResponseBindingStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "active",
+              "name": "Active"
+            },
+            {
+              "value": "inactive",
+              "name": "Inactive"
+            },
+            {
+              "value": "pending_deployment",
+              "name": "PendingDeployment"
+            },
+            {
+              "value": "pending_deletion",
+              "name": "PendingDeletion"
+            },
+            {
+              "value": "deleted",
+              "name": "Deleted"
+            }
+          ]
+        }
+      },
       "IamApiResponseCollectionSuccess": {
         "enum": [
           true
@@ -954867,7 +955522,8 @@
           "dex",
           "access",
           "containers",
-          "websearch"
+          "websearch",
+          "agents"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -954897,6 +955553,10 @@
             {
               "value": "websearch",
               "name": "Websearch"
+            },
+            {
+              "value": "agents",
+              "name": "Agents"
             }
           ]
         }
@@ -954908,7 +955568,8 @@
           "dex",
           "access",
           "containers",
-          "websearch"
+          "websearch",
+          "agents"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -954938,6 +955599,10 @@
             {
               "value": "websearch",
               "name": "Websearch"
+            },
+            {
+              "value": "agents",
+              "name": "Agents"
             }
           ]
         }
@@ -954949,7 +955614,8 @@
           "dex",
           "access",
           "containers",
-          "websearch"
+          "websearch",
+          "agents"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -954979,6 +955645,10 @@
             {
               "value": "websearch",
               "name": "Websearch"
+            },
+            {
+              "value": "agents",
+              "name": "Agents"
             }
           ]
         }
@@ -1070188,7 +1070858,8 @@
           "dex",
           "access",
           "containers",
-          "websearch"
+          "websearch",
+          "agents"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -1070218,6 +1070889,10 @@
             {
               "value": "websearch",
               "name": "Websearch"
+            },
+            {
+              "value": "agents",
+              "name": "Agents"
             }
           ]
         }
@@ -1171665,6 +1172340,11 @@
                 "type": "string",
                 "description": "A unique identifier for the user\u0027s account."
               },
+              "active_rollout_id": {
+                "type": "string",
+                "description": "An identifier for a specific rollout within an application.",
+                "x-auditable": true
+              },
               "configuration": {
                 "$ref": "#/components/schemas/CcDurableObjectApplicationConfiguration"
               },
@@ -1171702,6 +1172382,10 @@
                 "type": "string",
                 "description": "UTC timestamp string in ISO 8601 format.",
                 "example": "2021-04-01T12:32:41.488Z"
+              },
+              "version": {
+                "type": "integer",
+                "description": "The latest application configuration version."
               }
             },
             "description": "Each Durable Object creates and manages the lifecycle of its container instance."
@@ -1181340,6 +1182024,7 @@
                 "description": "The secret value to use.",
                 "writeOnly": true,
                 "example": "My secret.",
+                "x-auditable": false,
                 "x-forge-sensitive": true,
                 "x-sensitive": true
               },
@@ -1181640,6 +1182325,7 @@
                 "type": "string",
                 "description": "Base64-encoded key data. Required if \u0060format\u0060 is \u0022raw\u0022, \u0022pkcs8\u0022, or \u0022spki\u0022.",
                 "writeOnly": true,
+                "x-auditable": false,
                 "x-forge-sensitive": true,
                 "x-sensitive": true
               },
@@ -1206529,6 +1207215,13 @@
           "x-auditable": true,
           "x-stainless-terraform-configurability": "computed_optional"
         },
+        "site_insights_sharing_enabled": {
+          "type": "boolean",
+          "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+          "example": true,
+          "x-auditable": true,
+          "x-stainless-terraform-configurability": "computed_optional"
+        },
         "using_latest_model": {
           "type": "boolean",
           "description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
@@ -1206689,6 +1207382,13 @@
       "title": "sbfm_verified_bots",
       "type": "string",
       "description": "Indicates that the zone\u0027s verified bot requests are being blocked.",
+      "x-auditable": true,
+      "x-stainless-terraform-configurability": "computed_optional"
+    },
+    "BotManagementSiteInsightsSharingEnabled": {
+      "type": "boolean",
+      "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+      "example": true,
       "x-auditable": true,
       "x-stainless-terraform-configurability": "computed_optional"
     },
@@ -1208555,6 +1209255,11 @@
           "type": "string",
           "description": "A unique identifier for the user\u0027s account."
         },
+        "active_rollout_id": {
+          "type": "string",
+          "description": "An identifier for a specific rollout within an application.",
+          "x-auditable": true
+        },
         "configuration": {
           "$ref": "#/components/schemas/CcDurableObjectApplicationConfiguration"
         },
@@ -1208592,6 +1209297,10 @@
           "type": "string",
           "description": "UTC timestamp string in ISO 8601 format.",
           "example": "2021-04-01T12:32:41.488Z"
+        },
+        "version": {
+          "type": "integer",
+          "description": "The latest application configuration version."
         }
       },
       "description": "Each Durable Object creates and manages the lifecycle of its container instance."
@@ -1216820,7 +1217529,7 @@
       "description": "Key value.",
       "readOnly": true,
       "example": "Oix0bbNaT8Rge9PuyxUBrjI6zrgnsyJ5=",
-      "x-auditable": true
+      "x-auditable": false
     },
     "ImagesImageKeysResponse": {
       "type": "object",
@@ -1217658,6 +1218367,22 @@
           "$ref": "#/components/schemas/ListsApiResponseCollectionSuccess"
         }
       }
+    },
+    "ListsAsyncOperation": {
+      "required": [
+        "operation_id"
+      ],
+      "type": "object",
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "description": "The unique operation ID of the asynchronous action.",
+          "readOnly": true,
+          "example": "4da8780eeb215e6cb7f48dd981c4ea02",
+          "x-auditable": true
+        }
+      },
+      "description": "Identifies the asynchronous operation started by a list items request."
     },
     "ListsBulkOperationCompleted": {
       "required": [
@@ -1230695,6 +1231420,7 @@
       "description": "The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is \u0027write only\u0027 - the API never returns this value; it exists only to create or modify secrets.",
       "writeOnly": true,
       "example": "api-token-secret-123",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232203,6 +1232929,7 @@
       "type": "string",
       "description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
       "example": "rtmps://live.cloudflare.com:443/live/",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232224,6 +1232951,7 @@
       "type": "string",
       "description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
       "example": "srt://live.cloudflare.com:778",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232231,6 +1232959,7 @@
       "type": "string",
       "description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
       "example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232432,6 +1233161,7 @@
       "type": "string",
       "description": "The URL an output uses to restream.",
       "example": "rtmp://a.rtmp.youtube.com/live2",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232482,6 +1233212,7 @@
       "type": "string",
       "description": "The URL used to play live video over RTMPS.",
       "example": "rtmps://live.cloudflare.com:443/live/",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232503,6 +1233234,7 @@
       "type": "string",
       "description": "The URL used to play live video over SRT.",
       "example": "rtmps://live.cloudflare.com:443/live/",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232510,6 +1233242,7 @@
       "type": "string",
       "description": "The URL used to play live video over WebRTC.",
       "example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1232882,6 +1233615,13 @@
           "type": "boolean",
           "description": "Whether the policy will be applied to matching devices.",
           "example": true,
+          "x-auditable": true
+        },
+        "description": {
+          "maxLength": 500,
+          "type": "string",
+          "description": "A description of the profile.",
+          "example": "Policy for test teams.",
           "x-auditable": true
         },
         "disable_auto_fallback": {
@@ -1233453,6 +1234193,56 @@
         }
       ]
     },
+    "TeamsDevicesFallbackDomainsRequest": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/TeamsDevicesFallbackDomainsRequestItem"
+      },
+      "default": [
+        {
+          "suffix": "intranet"
+        },
+        {
+          "suffix": "internal"
+        },
+        {
+          "suffix": "private"
+        },
+        {
+          "suffix": "localdomain"
+        },
+        {
+          "suffix": "domain"
+        },
+        {
+          "suffix": "lan"
+        },
+        {
+          "suffix": "home"
+        },
+        {
+          "suffix": "host"
+        },
+        {
+          "suffix": "corp"
+        },
+        {
+          "suffix": "local"
+        },
+        {
+          "suffix": "localhost"
+        },
+        {
+          "suffix": "home.arpa"
+        },
+        {
+          "suffix": "invalid"
+        },
+        {
+          "suffix": "test"
+        }
+      ]
+    },
     "TeamsDevicesGatewayDeviceId": {
       "type": "string",
       "example": "PD33E90AXfafe14643cbbbc-4a0ed4fc8415Q",
@@ -1233767,7 +1234557,7 @@
     "TeamsDevicesSchemasDescription": {
       "maxLength": 500,
       "type": "string",
-      "description": "A description of the policy.",
+      "description": "A description of the profile.",
       "example": "Policy for test teams.",
       "x-auditable": true
     },
@@ -1233793,6 +1234583,13 @@
       "type": "string",
       "description": "The device serial number.",
       "example": "EXAMPLEHMD6R"
+    },
+    "TeamsDevicesSpeedTestSettingsRequest": {
+      "type": "object",
+      "description": "Deprecated and unused. This field is ignored by the server.",
+      "nullable": true,
+      "deprecated": true,
+      "x-fern-deprecated": true
     },
     "TeamsDevicesSplitTunnelAddress": {
       "type": "string",
@@ -1246748,6 +1247545,13 @@
           "x-auditable": true,
           "x-stainless-terraform-configurability": "computed_optional"
         },
+        "site_insights_sharing_enabled": {
+          "type": "boolean",
+          "description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+          "example": true,
+          "x-auditable": true,
+          "x-stainless-terraform-configurability": "computed_optional"
+        },
         "using_latest_model": {
           "type": "boolean",
           "description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
@@ -1247340,6 +1248144,10 @@
       "description": "A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters.",
       "example": "docker.io",
       "x-auditable": true
+    },
+    "CcDurableObjectApplicationConfigurationImage": {
+      "type": "string",
+      "description": "Image url."
     },
     "CcScheduledApplicationAllOf2": {
       "required": [
@@ -1251925,7 +1252733,7 @@
       "type": "object",
       "properties": {
         "result": {
-          "$ref": "#/components/schemas/ListsListsAsyncResponseAllOf1Result"
+          "$ref": "#/components/schemas/ListsAsyncOperation"
         }
       }
     },
@@ -1265736,12 +1266544,14 @@
     "ImagesSourcingkitConnectivityPrecheckRequestSecret": {
       "type": "object",
       "description": "Storage credentials for accessing the bucket.",
-      "writeOnly": true
+      "writeOnly": true,
+      "x-auditable": false
     },
     "ImagesSourcingkitSourceCreateRequestSecret": {
       "type": "object",
       "description": "Storage credentials for accessing the bucket. Shape depends on vendor.",
-      "writeOnly": true
+      "writeOnly": true,
+      "x-auditable": false
     },
     "InfraBatchReplaceTargetTagsItemTags": {
       "type": "object",
@@ -1266565,11 +1267375,21 @@
       "type": "object",
       "nullable": true
     },
+    "TeamsDevicesAlwaysExcludeRequestItem": {
+      "type": "object"
+    },
+    "TeamsDevicesAlwaysIncludeRequestItem": {
+      "type": "object"
+    },
     "TeamsDevicesOverrideCodesDisableForTime": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "description": "Admin override codes keyed by the number of hours they remain valid.",
+      "x-auditable": false,
+      "x-forge-sensitive": true,
+      "x-sensitive": true
     },
     "TeamsDevicesPhysicalDeviceTags": {
       "type": "object",
@@ -1266707,6 +1267527,7 @@
       "type": "object",
       "description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if \u0060format\u0060 is \u0022jwk\u0022.",
       "writeOnly": true,
+      "x-auditable": false,
       "x-forge-sensitive": true,
       "x-sensitive": true
     },
@@ -1267610,7 +1268431,8 @@
       "properties": {
         "client_secret": {
           "type": "string",
-          "description": "The Stripe client secret for frontend payment confirmation."
+          "description": "The Stripe client secret for frontend payment confirmation.",
+          "x-auditable": false
         }
       }
     },
@@ -1267619,7 +1268441,8 @@
       "properties": {
         "client_secret": {
           "type": "string",
-          "description": "The Stripe client secret for frontend payment method collection."
+          "description": "The Stripe client secret for frontend payment method collection.",
+          "x-auditable": false
         },
         "intent_type": {
           "type": "string",
@@ -1268123,21 +1268946,6 @@
           "description": "The unique ID of the list.",
           "readOnly": true,
           "example": "2c0fc9fa937b11eaa1b71c4d701ab86e",
-          "x-auditable": true
-        }
-      }
-    },
-    "ListsListsAsyncResponseAllOf1Result": {
-      "required": [
-        "operation_id"
-      ],
-      "type": "object",
-      "properties": {
-        "operation_id": {
-          "type": "string",
-          "description": "The unique operation ID of the asynchronous action.",
-          "readOnly": true,
-          "example": "4da8780eeb215e6cb7f48dd981c4ea02",
           "x-auditable": true
         }
       }
@@ -1270548,49 +1271356,14 @@
     "RssFeedRawGet200PlainResponse": {
       "type": "string"
     },
-    "DevicesSetSplitTunnelExcludeListRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
-      }
-    },
-    "DevicesSetLocalDomainFallbackListRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesFallbackDomain"
-      }
-    },
-    "DevicesSetSplitTunnelIncludeListRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
-      }
-    },
-    "DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesSplitTunnelRequest"
-      }
-    },
-    "DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesFallbackDomain"
-      }
-    },
-    "DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyRequest": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/TeamsDevicesSplitTunnelIncludeRequest"
-      }
-    },
     "GetCommandsCommandIdDownloadsFilename200ZipResponse": {
       "type": "string",
       "format": "binary"
     },
     "DlpDatasetsUploadVersionOctetStreamRequest": {
       "type": "string",
-      "format": "binary"
+      "format": "binary",
+      "x-auditable": false
     },
     "DlpDatasetsDefineColumnsRequest": {
       "type": "array",
@@ -1270600,7 +1271373,8 @@
     },
     "DlpDatasetsUploadDatasetColumnOctetStreamRequest": {
       "type": "string",
-      "format": "binary"
+      "format": "binary",
+      "x-auditable": false
     },
     "EmailSecurityDeleteDomainsRequest": {
       "minItems": 1,
@@ -1271205,21 +1271979,10 @@
         "description": "Base-64 encoded contents of the file. The content type of the file should be included to ensure a valid \u0022Content-Type\u0022 header is included in asset responses."
       }
     },
-    "NamespaceWorkerGetScriptContent200JavascriptResponse": {
+    "NamespaceWorkerGetScriptContent200MediaResponse": {
       "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "NamespaceWorkerGetScriptContent200FormDataResponse": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
-      }
+      "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+      "format": "binary"
     },
     "NamespaceWorkerPatchScriptSettings4XxResponse": {
       "anyOf": [
@@ -1271258,21 +1272021,10 @@
         }
       ]
     },
-    "WorkerScriptGetContent200JavascriptResponse": {
+    "WorkerScriptGetContent200MediaResponse": {
       "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "WorkerScriptGetContent200FormDataResponse": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
-      }
+      "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+      "format": "binary"
     },
     "WorkerCronTriggerUpdateCronTriggersRequest": {
       "type": "array",
@@ -1271310,21 +1272062,10 @@
         }
       ]
     },
-    "WorkerEnvironmentGetScriptContent200JavascriptResponse": {
+    "WorkerEnvironmentGetScriptContent200MediaResponse": {
       "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "WorkerEnvironmentGetScriptContent200FormDataResponse": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
-      }
+      "description": "The raw script content. The \u0060Content-Type\u0060 response header identifies the format:\n\n- \u0060multipart/form-data\u0060: the modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.\n- \u0060application/javascript\u0060: the script of a Worker in service worker syntax.",
+      "format": "binary"
     },
     "WorkerScriptEnvironmentPatchSettings4XxResponse": {
       "anyOf": [
@@ -1271710,22 +1272451,6 @@
       "type": "string",
       "description": "PNG Image."
     },
-    "NamespaceWorkerGetScriptContent200JavascriptResponseSchema": {
-      "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "NamespaceWorkerGetScriptContent200FormDataResponseSchema": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
-      }
-    },
     "WorkerScriptDownloadWorker200JavascriptResponseSchema": {
       "type": "string",
       "description": "The script of a Worker in service worker syntax.",
@@ -1271737,38 +1272462,6 @@
         "type": "string",
         "description": "Modules used by the Worker, including JavaScript files and source maps.",
         "format": "binary"
-      }
-    },
-    "WorkerScriptGetContent200JavascriptResponseSchema": {
-      "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "WorkerScriptGetContent200FormDataResponseSchema": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
-      }
-    },
-    "WorkerEnvironmentGetScriptContent200JavascriptResponseSchema": {
-      "type": "string",
-      "description": "The script of a Worker in service worker syntax.",
-      "example": "addEventListener(\u0027fetch\u0027, (event) =\u003E event.respondWith(new Response(\u0027Hello, world!\u0027)))"
-    },
-    "WorkerEnvironmentGetScriptContent200FormDataResponseSchema": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "format": "binary"
-      },
-      "description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The \u0060cf-entrypoint\u0060 response header names the main module.",
-      "example": {
-        "worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\u0022Hello, world!\u0022);\n  }\n};\n"
       }
     },
     "WorGetWorkflowInstanceStep200OctetStreamResponseSchema": {
@@ -1282243,7 +1282936,8 @@
         "dex",
         "access",
         "containers",
-        "websearch"
+        "websearch",
+        "agents"
       ],
       "type": "string",
       "x-ms-enum": {
@@ -1282273,6 +1282967,10 @@
           {
             "value": "websearch",
             "name": "Websearch"
+          },
+          {
+            "value": "agents",
+            "name": "Agents"
           }
         ]
       }

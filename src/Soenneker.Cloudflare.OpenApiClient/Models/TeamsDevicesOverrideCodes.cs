@@ -23,7 +23,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The disable_for_time property</summary>
+        /// <summary>Admin override codes keyed by the number of hours they remain valid.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesOverrideCodesDisableForTimeProperty? DisableForTime { get => _explicitNullValueDisableForTime; set { _explicitNullValueDisableForTime = value; AdditionalData?.Remove("disable_for_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_for_time"); else _explicitNullProperties?.Remove("disable_for_time"); } }

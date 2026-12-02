@@ -29,6 +29,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("captive_portal") is { } nullNodeCaptivePortal && nullNodeCaptivePortal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CaptivePortal = null;
             if (parseNode.GetChildNode("default") is null) { _explicitNullValueDefault = default!; _explicitNullProperties?.Remove("default"); }
             else if (parseNode.GetChildNode("default") is { } nullNodeDefault && nullNodeDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Default = null;
+            if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
+            else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("disable_auto_fallback") is null) { _explicitNullValueDisableAutoFallback = default!; _explicitNullProperties?.Remove("disable_auto_fallback"); }
             else if (parseNode.GetChildNode("disable_auto_fallback") is { } nullNodeDisableAutoFallback && nullNodeDisableAutoFallback.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableAutoFallback = null;
             if (parseNode.GetChildNode("dns_search_suffixes") is null) { _explicitNullValueDnsSearchSuffixes = default!; _explicitNullProperties?.Remove("dns_search_suffixes"); }
@@ -97,6 +99,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether the policy will be applied to matching devices.</summary>
         public bool? Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
         private bool? _explicitNullValueDefault = default!;
+        /// <summary>A description of the profile.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string? _explicitNullValueDescription = default!;
+#nullable restore
+#else
+        public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string _explicitNullValueDescription = default!;
+#endif
         /// <summary>If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.</summary>
         public bool? DisableAutoFallback { get => _explicitNullValueDisableAutoFallback; set { _explicitNullValueDisableAutoFallback = value; AdditionalData?.Remove("disable_auto_fallback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_auto_fallback"); else _explicitNullProperties?.Remove("disable_auto_fallback"); } }
         private bool? _explicitNullValueDisableAutoFallback = default!;
@@ -188,7 +200,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policy_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy_id"); else _explicitNullProperties?.Remove("policy_id"); } }
         private string _explicitNullValuePolicyId = default!;
 #endif
-        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.</summary>
+        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? ProfileType { get => _explicitNullValueProfileType; set { _explicitNullValueProfileType = value; AdditionalData?.Remove("profile_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("profile_type"); else _explicitNullProperties?.Remove("profile_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? _explicitNullValueProfileType = default!;
         /// <summary>Determines if the operating system will register WARP&apos;s local interface IP with your on-premises DNS server.</summary>
@@ -280,7 +292,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(29)
+            return new Dictionary<string, Action<IParseNode>>(30)
             {
                 { "allow_mode_switch", n => { AllowModeSwitch = n.GetBoolValue(); } },
                 { "allow_updates", n => { AllowUpdates = n.GetBoolValue(); } },
@@ -288,6 +300,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "auto_connect", n => { AutoConnect = n.GetDoubleValue(); } },
                 { "captive_portal", n => { CaptivePortal = n.GetDoubleValue(); } },
                 { "default", n => { Default = n.GetBoolValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "disable_auto_fallback", n => { DisableAutoFallback = n.GetBoolValue(); } },
                 { "dns_search_suffixes", n => { DnsSearchSuffixes = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesDnsSearchSuffix>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesDnsSearchSuffix.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "enable_device_credential_authentication", n => { EnableDeviceCredentialAuthentication = n.GetBoolValue(); } },
@@ -326,6 +339,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteDoubleValue("auto_connect", AutoConnect);
             writer.WriteDoubleValue("captive_portal", CaptivePortal);
             writer.WriteBoolValue("default", Default);
+            writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("disable_auto_fallback", DisableAutoFallback);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesDnsSearchSuffix>("dns_search_suffixes", DnsSearchSuffixes);
             writer.WriteBoolValue("enabled", Enabled);

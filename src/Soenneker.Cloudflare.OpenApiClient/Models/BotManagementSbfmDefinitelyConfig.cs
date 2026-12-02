@@ -51,6 +51,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("sbfm_static_resource_protection") is { } nullNodeSbfmStaticResourceProtection && nullNodeSbfmStaticResourceProtection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SbfmStaticResourceProtection = null;
             if (parseNode.GetChildNode("sbfm_verified_bots") is null) { _explicitNullValueSbfmVerifiedBots = default!; _explicitNullProperties?.Remove("sbfm_verified_bots"); }
             else if (parseNode.GetChildNode("sbfm_verified_bots") is { } nullNodeSbfmVerifiedBots && nullNodeSbfmVerifiedBots.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SbfmVerifiedBots = null;
+            if (parseNode.GetChildNode("site_insights_sharing_enabled") is null) { _explicitNullValueSiteInsightsSharingEnabled = default!; _explicitNullProperties?.Remove("site_insights_sharing_enabled"); }
+            else if (parseNode.GetChildNode("site_insights_sharing_enabled") is { } nullNodeSiteInsightsSharingEnabled && nullNodeSiteInsightsSharingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SiteInsightsSharingEnabled = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -113,6 +115,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Super Bot Fight Mode (SBFM) action to take on verified bots requests.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmVerifiedBots? SbfmVerifiedBots { get => _explicitNullValueSbfmVerifiedBots; set { _explicitNullValueSbfmVerifiedBots = value; AdditionalData?.Remove("sbfm_verified_bots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sbfm_verified_bots"); else _explicitNullProperties?.Remove("sbfm_verified_bots"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmVerifiedBots? _explicitNullValueSbfmVerifiedBots = default!;
+        /// <summary>Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.</summary>
+        public bool? SiteInsightsSharingEnabled { get => _explicitNullValueSiteInsightsSharingEnabled; set { _explicitNullValueSiteInsightsSharingEnabled = value; AdditionalData?.Remove("site_insights_sharing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("site_insights_sharing_enabled"); else _explicitNullProperties?.Remove("site_insights_sharing_enabled"); } }
+        private bool? _explicitNullValueSiteInsightsSharingEnabled = default!;
         /// <summary>A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,7 +154,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "ai_agents", n => { AiAgents = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents>(global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents.CreateFromDiscriminatorValue); } },
                 { "ai_bots_migration_opt_out", n => { AiBotsMigrationOptOut = n.GetBoolValue(); } },
@@ -168,6 +173,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "sbfm_definitely_automated", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmDefinitelyAutomated>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSbfmDefinitelyAutomated = default; _explicitNullProperties?.Remove("sbfm_definitely_automated"); AdditionalData["sbfm_definitely_automated"] = unknown; } else { SbfmDefinitelyAutomated = parsed; AdditionalData.Remove("sbfm_definitely_automated"); } } },
                 { "sbfm_static_resource_protection", n => { SbfmStaticResourceProtection = n.GetBoolValue(); } },
                 { "sbfm_verified_bots", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmVerifiedBots>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSbfmVerifiedBots = default; _explicitNullProperties?.Remove("sbfm_verified_bots"); AdditionalData["sbfm_verified_bots"] = unknown; } else { SbfmVerifiedBots = parsed; AdditionalData.Remove("sbfm_verified_bots"); } } },
+                { "site_insights_sharing_enabled", n => { SiteInsightsSharingEnabled = n.GetBoolValue(); } },
                 { "stale_zone_configuration", n => { StaleZoneConfiguration = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmDefinitelyConfigAllOf2StaleZoneConfiguration>(global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmDefinitelyConfigAllOf2StaleZoneConfiguration.CreateFromDiscriminatorValue); } },
                 { "using_latest_model", n => { UsingLatestModel = n.GetBoolValue(); } },
             };
@@ -196,6 +202,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmDefinitelyAutomated>("sbfm_definitely_automated", SbfmDefinitelyAutomated);
             writer.WriteBoolValue("sbfm_static_resource_protection", SbfmStaticResourceProtection);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementSbfmVerifiedBots>("sbfm_verified_bots", SbfmVerifiedBots);
+            writer.WriteBoolValue("site_insights_sharing_enabled", SiteInsightsSharingEnabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

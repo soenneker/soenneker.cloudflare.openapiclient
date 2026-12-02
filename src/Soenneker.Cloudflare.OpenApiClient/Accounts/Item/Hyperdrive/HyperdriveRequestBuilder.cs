@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.Configs;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.IntegrationsOperations;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.Mtls;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.IntegrationsOperations.IntegrationsOperationsRequestBuilder IntegrationsOperations
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.IntegrationsOperations.IntegrationsOperationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The mtls property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.Mtls.MtlsRequestBuilder Mtls
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.Mtls.MtlsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Hyperdrive.HyperdriveRequestBuilder"/> and sets the default values.

@@ -45,6 +45,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_robots_txt_managed") is { } nullNodeIsRobotsTxtManaged && nullNodeIsRobotsTxtManaged.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsRobotsTxtManaged = null;
             if (parseNode.GetChildNode("jsd_api_results_enabled") is null) { _explicitNullValueJsdApiResultsEnabled = default!; _explicitNullProperties?.Remove("jsd_api_results_enabled"); }
             else if (parseNode.GetChildNode("jsd_api_results_enabled") is { } nullNodeJsdApiResultsEnabled && nullNodeJsdApiResultsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JsdApiResultsEnabled = null;
+            if (parseNode.GetChildNode("site_insights_sharing_enabled") is null) { _explicitNullValueSiteInsightsSharingEnabled = default!; _explicitNullProperties?.Remove("site_insights_sharing_enabled"); }
+            else if (parseNode.GetChildNode("site_insights_sharing_enabled") is { } nullNodeSiteInsightsSharingEnabled && nullNodeSiteInsightsSharingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SiteInsightsSharingEnabled = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -98,6 +100,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether to use JavaScript Detection results submitted through the API for this zone.</summary>
         public bool? JsdApiResultsEnabled { get => _explicitNullValueJsdApiResultsEnabled; set { _explicitNullValueJsdApiResultsEnabled = value; AdditionalData?.Remove("jsd_api_results_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jsd_api_results_enabled"); else _explicitNullProperties?.Remove("jsd_api_results_enabled"); } }
         private bool? _explicitNullValueJsdApiResultsEnabled = default!;
+        /// <summary>Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.</summary>
+        public bool? SiteInsightsSharingEnabled { get => _explicitNullValueSiteInsightsSharingEnabled; set { _explicitNullValueSiteInsightsSharingEnabled = value; AdditionalData?.Remove("site_insights_sharing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("site_insights_sharing_enabled"); else _explicitNullProperties?.Remove("site_insights_sharing_enabled"); } }
+        private bool? _explicitNullValueSiteInsightsSharingEnabled = default!;
         /// <summary>A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,7 +139,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "ai_agents", n => { AiAgents = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents>(global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents.CreateFromDiscriminatorValue); } },
                 { "ai_bots_migration_opt_out", n => { AiBotsMigrationOptOut = n.GetBoolValue(); } },
@@ -150,6 +155,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "fight_mode", n => { FightMode = n.GetBoolValue(); } },
                 { "is_robots_txt_managed", n => { IsRobotsTxtManaged = n.GetBoolValue(); } },
                 { "jsd_api_results_enabled", n => { JsdApiResultsEnabled = n.GetBoolValue(); } },
+                { "site_insights_sharing_enabled", n => { SiteInsightsSharingEnabled = n.GetBoolValue(); } },
                 { "stale_zone_configuration", n => { StaleZoneConfiguration = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementBotFightModeConfigAllOf2StaleZoneConfiguration>(global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementBotFightModeConfigAllOf2StaleZoneConfiguration.CreateFromDiscriminatorValue); } },
                 { "using_latest_model", n => { UsingLatestModel = n.GetBoolValue(); } },
             };
@@ -175,6 +181,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("fight_mode", FightMode);
             writer.WriteBoolValue("is_robots_txt_managed", IsRobotsTxtManaged);
             writer.WriteBoolValue("jsd_api_results_enabled", JsdApiResultsEnabled);
+            writer.WriteBoolValue("site_insights_sharing_enabled", SiteInsightsSharingEnabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

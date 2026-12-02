@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Containers.Applicatio
         {
         }
         /// <summary>
-        /// Returns all versions for a scheduler-backed application with`scheduling_policy: &quot;default&quot;`. Versions and rollouts do not apply toapplications with `scheduling_policy: &quot;durable_object&quot;`.
+        /// Returns configuration history for applications with `scheduling_policy: &quot;default&quot;`and for Durable Object applications with versioning enabled.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ListApplicationVersions200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Containers.Applicatio
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.ListApplicationVersions200Response>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.ListApplicationVersions200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all versions for a scheduler-backed application with`scheduling_policy: &quot;default&quot;`. Versions and rollouts do not apply toapplications with `scheduling_policy: &quot;durable_object&quot;`.
+        /// Returns configuration history for applications with `scheduling_policy: &quot;default&quot;`and for Durable Object applications with versioning enabled.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

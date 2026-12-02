@@ -23,6 +23,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("allow_mode_switch") is { } nullNodeAllowModeSwitch && nullNodeAllowModeSwitch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowModeSwitch = null;
             if (parseNode.GetChildNode("allow_updates") is null) { _explicitNullValueAllowUpdates = default!; _explicitNullProperties?.Remove("allow_updates"); }
             else if (parseNode.GetChildNode("allow_updates") is { } nullNodeAllowUpdates && nullNodeAllowUpdates.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowUpdates = null;
+            if (parseNode.GetChildNode("always_exclude") is null) { _explicitNullValueAlwaysExclude = default!; _explicitNullProperties?.Remove("always_exclude"); }
+            else if (parseNode.GetChildNode("always_exclude") is { } nullNodeAlwaysExclude && nullNodeAlwaysExclude.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlwaysExclude = null;
+            if (parseNode.GetChildNode("always_include") is null) { _explicitNullValueAlwaysInclude = default!; _explicitNullProperties?.Remove("always_include"); }
+            else if (parseNode.GetChildNode("always_include") is { } nullNodeAlwaysInclude && nullNodeAlwaysInclude.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlwaysInclude = null;
             if (parseNode.GetChildNode("auto_connect") is null) { _explicitNullValueAutoConnect = default!; _explicitNullProperties?.Remove("auto_connect"); }
             else if (parseNode.GetChildNode("auto_connect") is { } nullNodeAutoConnect && nullNodeAutoConnect.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutoConnect = null;
             if (parseNode.GetChildNode("browser_extension_config") is null) { _explicitNullValueBrowserExtensionConfig = default!; _explicitNullProperties?.Remove("browser_extension_config"); }
@@ -71,6 +75,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("sccm_vpn_boundary_support") is { } nullNodeSccmVpnBoundarySupport && nullNodeSccmVpnBoundarySupport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SccmVpnBoundarySupport = null;
             if (parseNode.GetChildNode("service_mode_v2") is null) { _explicitNullValueServiceModeV2 = default!; _explicitNullProperties?.Remove("service_mode_v2"); }
             else if (parseNode.GetChildNode("service_mode_v2") is { } nullNodeServiceModeV2 && nullNodeServiceModeV2.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServiceModeV2 = null;
+            if (parseNode.GetChildNode("speed_test_settings") is null) { _explicitNullValueSpeedTestSettings = default!; _explicitNullProperties?.Remove("speed_test_settings"); }
+            else if (parseNode.GetChildNode("speed_test_settings") is { } nullNodeSpeedTestSettings && nullNodeSpeedTestSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpeedTestSettings = null;
             if (parseNode.GetChildNode("support_url") is null) { _explicitNullValueSupportUrl = default!; _explicitNullProperties?.Remove("support_url"); }
             else if (parseNode.GetChildNode("support_url") is { } nullNodeSupportUrl && nullNodeSupportUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportUrl = null;
             if (parseNode.GetChildNode("switch_locked") is null) { _explicitNullValueSwitchLocked = default!; _explicitNullProperties?.Remove("switch_locked"); }
@@ -94,6 +100,28 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether to receive update notifications when a new version of the client is available.</summary>
         public bool? AllowUpdates { get => _explicitNullValueAllowUpdates; set { _explicitNullValueAllowUpdates = value; AdditionalData?.Remove("allow_updates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_updates"); else _explicitNullProperties?.Remove("allow_updates"); } }
         private bool? _explicitNullValueAllowUpdates = default!;
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty>? AlwaysExclude { get => _explicitNullValueAlwaysExclude; set { _explicitNullValueAlwaysExclude = value; AdditionalData?.Remove("always_exclude"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("always_exclude"); else _explicitNullProperties?.Remove("always_exclude"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty>? _explicitNullValueAlwaysExclude = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty> AlwaysExclude { get => _explicitNullValueAlwaysExclude; set { _explicitNullValueAlwaysExclude = value; AdditionalData?.Remove("always_exclude"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("always_exclude"); else _explicitNullProperties?.Remove("always_exclude"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty> _explicitNullValueAlwaysExclude = default!;
+#endif
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty>? AlwaysInclude { get => _explicitNullValueAlwaysInclude; set { _explicitNullValueAlwaysInclude = value; AdditionalData?.Remove("always_include"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("always_include"); else _explicitNullProperties?.Remove("always_include"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty>? _explicitNullValueAlwaysInclude = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty> AlwaysInclude { get => _explicitNullValueAlwaysInclude; set { _explicitNullValueAlwaysInclude = value; AdditionalData?.Remove("always_include"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("always_include"); else _explicitNullProperties?.Remove("always_include"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty> _explicitNullValueAlwaysInclude = default!;
+#endif
         /// <summary>The amount of time in seconds to reconnect after having been disabled.</summary>
         public double? AutoConnect { get => _explicitNullValueAutoConnect; set { _explicitNullValueAutoConnect = value; AdditionalData?.Remove("auto_connect"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_connect"); else _explicitNullProperties?.Remove("auto_connect"); } }
         private double? _explicitNullValueAutoConnect = default!;
@@ -161,12 +189,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The fallback_domains property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain>? FallbackDomains { get => _explicitNullValueFallbackDomains; set { _explicitNullValueFallbackDomains = value; AdditionalData?.Remove("fallback_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fallback_domains"); else _explicitNullProperties?.Remove("fallback_domains"); } }
-        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain>? _explicitNullValueFallbackDomains = default!;
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem>? FallbackDomains { get => _explicitNullValueFallbackDomains; set { _explicitNullValueFallbackDomains = value; AdditionalData?.Remove("fallback_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fallback_domains"); else _explicitNullProperties?.Remove("fallback_domains"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem>? _explicitNullValueFallbackDomains = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain> FallbackDomains { get => _explicitNullValueFallbackDomains; set { _explicitNullValueFallbackDomains = value; AdditionalData?.Remove("fallback_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fallback_domains"); else _explicitNullProperties?.Remove("fallback_domains"); } }
-        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain> _explicitNullValueFallbackDomains = default!;
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem> FallbackDomains { get => _explicitNullValueFallbackDomains; set { _explicitNullValueFallbackDomains = value; AdditionalData?.Remove("fallback_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fallback_domains"); else _explicitNullProperties?.Remove("fallback_domains"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem> _explicitNullValueFallbackDomains = default!;
 #endif
         /// <summary>Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -217,7 +245,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.</summary>
         public double? Precedence { get => _explicitNullValuePrecedence; set { _explicitNullValuePrecedence = value; AdditionalData?.Remove("precedence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("precedence"); else _explicitNullProperties?.Remove("precedence"); } }
         private double? _explicitNullValuePrecedence = default!;
-        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.</summary>
+        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? ProfileType { get => _explicitNullValueProfileType; set { _explicitNullValueProfileType = value; AdditionalData?.Remove("profile_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("profile_type"); else _explicitNullProperties?.Remove("profile_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesProfileType? _explicitNullValueProfileType = default!;
         /// <summary>Determines if the operating system will register WARP&apos;s local interface IP with your on-premises DNS server.</summary>
@@ -235,6 +263,17 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesServiceModeV2 ServiceModeV2 { get => _explicitNullValueServiceModeV2; set { _explicitNullValueServiceModeV2 = value; AdditionalData?.Remove("service_mode_v2"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_mode_v2"); else _explicitNullProperties?.Remove("service_mode_v2"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesServiceModeV2 _explicitNullValueServiceModeV2 = default!;
+#endif
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings? SpeedTestSettings { get => _explicitNullValueSpeedTestSettings; set { _explicitNullValueSpeedTestSettings = value; AdditionalData?.Remove("speed_test_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speed_test_settings"); else _explicitNullProperties?.Remove("speed_test_settings"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings? _explicitNullValueSpeedTestSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings SpeedTestSettings { get => _explicitNullValueSpeedTestSettings; set { _explicitNullValueSpeedTestSettings = value; AdditionalData?.Remove("speed_test_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speed_test_settings"); else _explicitNullProperties?.Remove("speed_test_settings"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings _explicitNullValueSpeedTestSettings = default!;
 #endif
         /// <summary>The URL to launch when the Send Feedback button is clicked.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -310,11 +349,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(32)
+            return new Dictionary<string, Action<IParseNode>>(35)
             {
                 { "allow_mode_switch", n => { AllowModeSwitch = n.GetBoolValue(); } },
                 { "allow_updates", n => { AllowUpdates = n.GetBoolValue(); } },
                 { "allowed_to_leave", n => { AllowedToLeave = n.GetBoolValue(); } },
+                { "always_exclude", n => { AlwaysExclude = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "always_include", n => { AlwaysInclude = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "auto_connect", n => { AutoConnect = n.GetDoubleValue(); } },
                 { "browser_extension_config", n => { BrowserExtensionConfig = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesBrowserExtensionConfig>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesBrowserExtensionConfig.CreateFromDiscriminatorValue); } },
                 { "captive_portal", n => { CaptivePortal = n.GetDoubleValue(); } },
@@ -327,7 +368,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "exclude", n => { Exclude = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelRequest>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "exclude_office_ips", n => { ExcludeOfficeIps = n.GetBoolValue(); } },
-                { "fallback_domains", n => { FallbackDomains = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "fallback_domains", n => { FallbackDomains = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "global_acceleration", n => { GlobalAcceleration = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesGlobalAcceleration>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesGlobalAcceleration.CreateFromDiscriminatorValue); } },
                 { "include", n => { Include = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelIncludeRequest>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelIncludeRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lan_allow_minutes", n => { LanAllowMinutes = n.GetDoubleValue(); } },
@@ -339,6 +380,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "register_interface_ip_with_dns", n => { RegisterInterfaceIpWithDns = n.GetBoolValue(); } },
                 { "sccm_vpn_boundary_support", n => { SccmVpnBoundarySupport = n.GetBoolValue(); } },
                 { "service_mode_v2", n => { ServiceModeV2 = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesServiceModeV2>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesServiceModeV2.CreateFromDiscriminatorValue); } },
+                { "speed_test_settings", n => { SpeedTestSettings = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings>(global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings.CreateFromDiscriminatorValue); } },
                 { "support_url", n => { SupportUrl = n.GetStringValue(); } },
                 { "switch_locked", n => { SwitchLocked = n.GetBoolValue(); } },
                 { "tunnel_protocol", n => { TunnelProtocol = n.GetStringValue(); } },
@@ -356,6 +398,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("allowed_to_leave", AllowedToLeave);
             writer.WriteBoolValue("allow_mode_switch", AllowModeSwitch);
             writer.WriteBoolValue("allow_updates", AllowUpdates);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysExcludeRequestItemProperty>("always_exclude", AlwaysExclude);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAlwaysIncludeRequestItemProperty>("always_include", AlwaysInclude);
             writer.WriteDoubleValue("auto_connect", AutoConnect);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesBrowserExtensionConfig>("browser_extension_config", BrowserExtensionConfig);
             writer.WriteDoubleValue("captive_portal", CaptivePortal);
@@ -368,7 +412,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("enable_netbt", EnableNetbt);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelRequest>("exclude", Exclude);
             writer.WriteBoolValue("exclude_office_ips", ExcludeOfficeIps);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomain>("fallback_domains", FallbackDomains);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesFallbackDomainsRequestItem>("fallback_domains", FallbackDomains);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesGlobalAcceleration>("global_acceleration", GlobalAcceleration);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesSplitTunnelIncludeRequest>("include", Include);
             writer.WriteDoubleValue("lan_allow_minutes", LanAllowMinutes);
@@ -380,6 +424,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("register_interface_ip_with_dns", RegisterInterfaceIpWithDns);
             writer.WriteBoolValue("sccm_vpn_boundary_support", SccmVpnBoundarySupport);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesServiceModeV2>("service_mode_v2", ServiceModeV2);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.DevicesCreateDeviceSettingsPolicyRequestSpeedTestSettings>("speed_test_settings", SpeedTestSettings);
             writer.WriteStringValue("support_url", SupportUrl);
             writer.WriteBoolValue("switch_locked", SwitchLocked);
             writer.WriteStringValue("tunnel_protocol", TunnelProtocol);

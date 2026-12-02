@@ -20,6 +20,22 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("authorized_keys") is null) { _explicitNullValueAuthorizedKeys = default!; _explicitNullProperties?.Remove("authorized_keys"); }
             else if (parseNode.GetChildNode("authorized_keys") is { } nullNodeAuthorizedKeys && nullNodeAuthorizedKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthorizedKeys = null;
+            if (parseNode.GetChildNode("command") is null) { _explicitNullValueCommand = default!; _explicitNullProperties?.Remove("command"); }
+            else if (parseNode.GetChildNode("command") is { } nullNodeCommand && nullNodeCommand.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Command = null;
+            if (parseNode.GetChildNode("disk") is null) { _explicitNullValueDisk = default!; _explicitNullProperties?.Remove("disk"); }
+            else if (parseNode.GetChildNode("disk") is { } nullNodeDisk && nullNodeDisk.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Disk = null;
+            if (parseNode.GetChildNode("entrypoint") is null) { _explicitNullValueEntrypoint = default!; _explicitNullProperties?.Remove("entrypoint"); }
+            else if (parseNode.GetChildNode("entrypoint") is { } nullNodeEntrypoint && nullNodeEntrypoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Entrypoint = null;
+            if (parseNode.GetChildNode("environment_variables") is null) { _explicitNullValueEnvironmentVariables = default!; _explicitNullProperties?.Remove("environment_variables"); }
+            else if (parseNode.GetChildNode("environment_variables") is { } nullNodeEnvironmentVariables && nullNodeEnvironmentVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnvironmentVariables = null;
+            if (parseNode.GetChildNode("image") is null) { _explicitNullValueImage = default!; _explicitNullProperties?.Remove("image"); }
+            else if (parseNode.GetChildNode("image") is { } nullNodeImage && nullNodeImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Image = null;
+            if (parseNode.GetChildNode("instance_type") is null) { _explicitNullValueInstanceType = default!; _explicitNullProperties?.Remove("instance_type"); }
+            else if (parseNode.GetChildNode("instance_type") is { } nullNodeInstanceType && nullNodeInstanceType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceType = null;
+            if (parseNode.GetChildNode("memory_mib") is null) { _explicitNullValueMemoryMib = default!; _explicitNullProperties?.Remove("memory_mib"); }
+            else if (parseNode.GetChildNode("memory_mib") is { } nullNodeMemoryMib && nullNodeMemoryMib.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryMib = null;
+            if (parseNode.GetChildNode("vcpu") is null) { _explicitNullValueVcpu = default!; _explicitNullProperties?.Remove("vcpu"); }
+            else if (parseNode.GetChildNode("vcpu") is { } nullNodeVcpu && nullNodeVcpu.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Vcpu = null;
             if (parseNode.GetChildNode("wrangler_ssh") is null) { _explicitNullValueWranglerSsh = default!; _explicitNullProperties?.Remove("wrangler_ssh"); }
             else if (parseNode.GetChildNode("wrangler_ssh") is { } nullNodeWranglerSsh && nullNodeWranglerSsh.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WranglerSsh = null;
         }
@@ -34,6 +50,65 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcUserSshPublicKey> AuthorizedKeys { get => _explicitNullValueAuthorizedKeys; set { _explicitNullValueAuthorizedKeys = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorized_keys"); else _explicitNullProperties?.Remove("authorized_keys"); } }
         private List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcUserSshPublicKey> _explicitNullValueAuthorizedKeys = default!;
 #endif
+        /// <summary>The command that runs when the container starts, passed to the entrypoint.You can override this at run-time. If you override only the command,it gets passed to the default entrypoint specified in the image.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
+        private List<string>? _explicitNullValueCommand = default!;
+#nullable restore
+#else
+        public List<string> Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
+        private List<string> _explicitNullValueCommand = default!;
+#endif
+        /// <summary>Default disk allocation. Cannot be combined with instance_type.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk? Disk { get => _explicitNullValueDisk; set { _explicitNullValueDisk = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disk"); else _explicitNullProperties?.Remove("disk"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk? _explicitNullValueDisk = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk Disk { get => _explicitNullValueDisk; set { _explicitNullValueDisk = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disk"); else _explicitNullProperties?.Remove("disk"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk _explicitNullValueDisk = default!;
+#endif
+        /// <summary>The entry point for the container, specifying the executable to run when the container starts.You can override this at run-time. If you do, the default command from the image is ignored.Specify both entrypoint and command at run-time to completely replace the image defaults.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
+        private List<string>? _explicitNullValueEntrypoint = default!;
+#nullable restore
+#else
+        public List<string> Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
+        private List<string> _explicitNullValueEntrypoint = default!;
+#endif
+        /// <summary>Container environment variables. Start options override matching application variable names.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable>? EnvironmentVariables { get => _explicitNullValueEnvironmentVariables; set { _explicitNullValueEnvironmentVariables = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment_variables"); else _explicitNullProperties?.Remove("environment_variables"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable>? _explicitNullValueEnvironmentVariables = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable> EnvironmentVariables { get => _explicitNullValueEnvironmentVariables; set { _explicitNullValueEnvironmentVariables = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment_variables"); else _explicitNullProperties?.Remove("environment_variables"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable> _explicitNullValueEnvironmentVariables = default!;
+#endif
+        /// <summary>Image url.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Image { get => _explicitNullValueImage; set { _explicitNullValueImage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image"); else _explicitNullProperties?.Remove("image"); } }
+        private string? _explicitNullValueImage = default!;
+#nullable restore
+#else
+        public string Image { get => _explicitNullValueImage; set { _explicitNullValueImage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image"); else _explicitNullProperties?.Remove("image"); } }
+        private string _explicitNullValueImage = default!;
+#endif
+        /// <summary>Default resource allocation for a container started without an explicit instance.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationInstanceType? InstanceType { get => _explicitNullValueInstanceType; set { _explicitNullValueInstanceType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_type"); else _explicitNullProperties?.Remove("instance_type"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationInstanceType? _explicitNullValueInstanceType = default!;
+        /// <summary>Default memory allocation, in MiB. Cannot be combined with instance_type.</summary>
+        public int? MemoryMib { get => _explicitNullValueMemoryMib; set { _explicitNullValueMemoryMib = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memory_mib"); else _explicitNullProperties?.Remove("memory_mib"); } }
+        private int? _explicitNullValueMemoryMib = default!;
+        /// <summary>Default vCPU allocation. Cannot be combined with instance_type.</summary>
+        public float? Vcpu { get => _explicitNullValueVcpu; set { _explicitNullValueVcpu = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vcpu"); else _explicitNullProperties?.Remove("vcpu"); } }
+        private float? _explicitNullValueVcpu = default!;
         /// <summary>Configuration properties for connecting with SSH to a container using Wrangler.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,9 +135,17 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "authorized_keys", n => { AuthorizedKeys = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CcUserSshPublicKey>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcUserSshPublicKey.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "disk", n => { Disk = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk.CreateFromDiscriminatorValue); } },
+                { "entrypoint", n => { Entrypoint = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "environment_variables", n => { EnvironmentVariables = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "image", n => { Image = n.GetStringValue(); } },
+                { "instance_type", n => { InstanceType = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationInstanceType>(); } },
+                { "memory_mib", n => { MemoryMib = n.GetIntValue(); } },
+                { "vcpu", n => { Vcpu = n.GetFloatValue(); } },
                 { "wrangler_ssh", n => { WranglerSsh = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcWranglerSshConfig>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcWranglerSshConfig.CreateFromDiscriminatorValue); } },
             };
         }
@@ -74,6 +157,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CcUserSshPublicKey>("authorized_keys", AuthorizedKeys);
+            writer.WriteCollectionOfPrimitiveValues<string>("command", Command);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationDisk>("disk", Disk);
+            writer.WriteCollectionOfPrimitiveValues<string>("entrypoint", Entrypoint);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CcEnvironmentVariable>("environment_variables", EnvironmentVariables);
+            writer.WriteStringValue("image", Image);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcDurableObjectApplicationConfigurationInstanceType>("instance_type", InstanceType);
+            writer.WriteIntValue("memory_mib", MemoryMib);
+            writer.WriteFloatValue("vcpu", Vcpu);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcWranglerSshConfig>("wrangler_ssh", WranglerSsh);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
