@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Risk level, last reset time, and risk events of one user.
+    /// Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RiskScoringRiskEvents : IAdditionalDataHolder, IParsable

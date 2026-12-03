@@ -7,6 +7,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Confi
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Connections;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Connectors;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Failover;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Hostnames;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Token;
 using Soenneker.Cloudflare.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -41,6 +42,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Failover.FailoverRequestBuilder Failover
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Failover.FailoverRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The hostnames property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Hostnames.HostnamesRequestBuilder Hostnames
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Hostnames.HostnamesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The token property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.Token.TokenRequestBuilder Token

@@ -59,8 +59,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         private global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigOriginWorkerStatus? _explicitNullValueOriginWorkerStatus = default!;
         public string? Protocol { get => _explicitNullValueProtocol; set { _explicitNullValueProtocol = value; AdditionalData?.Remove("protocol"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protocol"); else _explicitNullProperties?.Remove("protocol"); } }
         private string? _explicitNullValueProtocol = default!;
-        public string? TrafficType { get => _explicitNullValueTrafficType; set { _explicitNullValueTrafficType = value; AdditionalData?.Remove("traffic_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("traffic_type"); else _explicitNullProperties?.Remove("traffic_type"); } }
-        private string? _explicitNullValueTrafficType = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigPaygoAppConfigTrafficType? TrafficType { get => _explicitNullValueTrafficType; set { _explicitNullValueTrafficType = value; AdditionalData?.Remove("traffic_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("traffic_type"); else _explicitNullProperties?.Remove("traffic_type"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigPaygoAppConfigTrafficType? _explicitNullValueTrafficType = default!;
 #nullable restore
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -99,7 +99,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "origin_worker_name", n => { OriginWorkerName = n.GetStringValue(); } },
                 { "origin_worker_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigOriginWorkerStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOriginWorkerStatus = default; _explicitNullProperties?.Remove("origin_worker_status"); AdditionalData["origin_worker_status"] = unknown; } else { OriginWorkerStatus = parsed; AdditionalData.Remove("origin_worker_status"); } } },
                 { "protocol", n => { Protocol = n.GetStringValue(); } },
-                { "traffic_type", n => { TrafficType = n.GetStringValue(); } },
+                { "traffic_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigPaygoAppConfigTrafficType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTrafficType = default; _explicitNullProperties?.Remove("traffic_type"); AdditionalData["traffic_type"] = unknown; } else { TrafficType = parsed; AdditionalData.Remove("traffic_type"); } } },
 
             };
         }
@@ -119,7 +119,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("origin_worker_name", OriginWorkerName);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigOriginWorkerStatus>("origin_worker_status", OriginWorkerStatus);
             writer.WriteStringValue("protocol", Protocol);
-            writer.WriteStringValue("traffic_type", TrafficType);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.SpectrumConfigPaygoAppConfigTrafficType>("traffic_type", TrafficType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

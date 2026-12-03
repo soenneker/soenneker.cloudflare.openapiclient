@@ -28,6 +28,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("content_converter") is { } nullNodeContentConverter && nullNodeContentConverter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContentConverter = null;
             if (parseNode.GetChildNode("disable_apps") is null) { _explicitNullValueDisableApps = default!; _explicitNullProperties?.Remove("disable_apps"); }
             else if (parseNode.GetChildNode("disable_apps") is { } nullNodeDisableApps && nullNodeDisableApps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableApps = null;
+            if (parseNode.GetChildNode("disable_google_tag_gateway") is null) { _explicitNullValueDisableGoogleTagGateway = default!; _explicitNullProperties?.Remove("disable_google_tag_gateway"); }
+            else if (parseNode.GetChildNode("disable_google_tag_gateway") is { } nullNodeDisableGoogleTagGateway && nullNodeDisableGoogleTagGateway.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableGoogleTagGateway = null;
             if (parseNode.GetChildNode("disable_pay_per_crawl") is null) { _explicitNullValueDisablePayPerCrawl = default!; _explicitNullProperties?.Remove("disable_pay_per_crawl"); }
             else if (parseNode.GetChildNode("disable_pay_per_crawl") is { } nullNodeDisablePayPerCrawl && nullNodeDisablePayPerCrawl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisablePayPerCrawl = null;
             if (parseNode.GetChildNode("disable_rum") is null) { _explicitNullValueDisableRum = default!; _explicitNullProperties?.Remove("disable_rum"); }
@@ -93,6 +95,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         [Obsolete("")]
         public bool? DisableApps { get => _explicitNullValueDisableApps; set { _explicitNullValueDisableApps = value; AdditionalData?.Remove("disable_apps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_apps"); else _explicitNullProperties?.Remove("disable_apps"); } }
         private bool? _explicitNullValueDisableApps = default!;
+        /// <summary>Whether to disable Google tag gateway for advertisers.</summary>
+        public bool? DisableGoogleTagGateway { get => _explicitNullValueDisableGoogleTagGateway; set { _explicitNullValueDisableGoogleTagGateway = value; AdditionalData?.Remove("disable_google_tag_gateway"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_google_tag_gateway"); else _explicitNullProperties?.Remove("disable_google_tag_gateway"); } }
+        private bool? _explicitNullValueDisableGoogleTagGateway = default!;
         /// <summary>Whether to disable Pay Per Crawl.</summary>
         public bool? DisablePayPerCrawl { get => _explicitNullValueDisablePayPerCrawl; set { _explicitNullValueDisablePayPerCrawl = value; AdditionalData?.Remove("disable_pay_per_crawl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_pay_per_crawl"); else _explicitNullProperties?.Remove("disable_pay_per_crawl"); } }
         private bool? _explicitNullValueDisablePayPerCrawl = default!;
@@ -182,13 +187,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "automatic_https_rewrites", n => { AutomaticHttpsRewrites = n.GetBoolValue(); } },
                 { "autominify", n => { Autominify = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigAutominify>(global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigAutominify.CreateFromDiscriminatorValue); } },
                 { "bic", n => { Bic = n.GetBoolValue(); } },
                 { "content_converter", n => { ContentConverter = n.GetBoolValue(); } },
                 { "disable_apps", n => { DisableApps = n.GetBoolValue(); } },
+                { "disable_google_tag_gateway", n => { DisableGoogleTagGateway = n.GetBoolValue(); } },
                 { "disable_pay_per_crawl", n => { DisablePayPerCrawl = n.GetBoolValue(); } },
                 { "disable_rum", n => { DisableRum = n.GetBoolValue(); } },
                 { "disable_zaraz", n => { DisableZaraz = n.GetBoolValue(); } },
@@ -222,6 +228,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("bic", Bic);
             writer.WriteBoolValue("content_converter", ContentConverter);
             writer.WriteBoolValue("disable_apps", DisableApps);
+            writer.WriteBoolValue("disable_google_tag_gateway", DisableGoogleTagGateway);
             writer.WriteBoolValue("disable_pay_per_crawl", DisablePayPerCrawl);
             writer.WriteBoolValue("disable_rum", DisableRum);
             writer.WriteBoolValue("disable_zaraz", DisableZaraz);

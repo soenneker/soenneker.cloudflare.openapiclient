@@ -46,7 +46,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Item
         {
         }
         /// <summary>
-        /// Gets the risk level, the last reset time, and the risk events of one user. The server readsrisk events from at most 180 days before the current time, and after the last reset of the user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the highest recorded risk level after the user&apos;s last reset, the reset time, and theuser&apos;s event history. History can include events before the reset, up to 180 days ago.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskEventsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskEventsResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskEventsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the risk level, the last reset time, and the risk events of one user. The server readsrisk events from at most 180 days before the current time, and after the last reset of the user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the highest recorded risk level after the user&apos;s last reset, the reset time, and theuser&apos;s event history. History can include events before the reset, up to 180 days ago.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +98,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Item
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Item.WithUserItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Gets the risk level, the last reset time, and the risk events of one user. The server readsrisk events from at most 180 days before the current time, and after the last reset of the user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the highest recorded risk level after the user&apos;s last reset, the reset time, and theuser&apos;s event history. History can include events before the reset, up to 180 days ago.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithUserItemRequestBuilderGetQueryParameters 

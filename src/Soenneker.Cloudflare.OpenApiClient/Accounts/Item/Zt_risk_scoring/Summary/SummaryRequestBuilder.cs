@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Summa
         {
         }
         /// <summary>
-        /// Gets the users in an account that have risk events, with the highest risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskSummaryResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +58,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Summa
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskSummaryResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringRiskSummaryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the users in an account that have risk events, with the highest risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -86,7 +86,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Summa
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Gets the users in an account that have risk events, with the highest risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SummaryRequestBuilderGetQueryParameters 

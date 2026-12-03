@@ -34,11 +34,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Bran
         {
         }
         /// <summary>
-        /// Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+        /// DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostBrandProtectionUrlSubmit201Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.PostBrandProtectionUrlSubmit201Response?> PostAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder.SubmitRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,10 +53,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Bran
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PostBrandProtectionUrlSubmit201Response>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PostBrandProtectionUrlSubmit201Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+        /// DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder.SubmitRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -75,12 +77,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Bran
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+        /// DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SubmitRequestBuilderPostQueryParameters 

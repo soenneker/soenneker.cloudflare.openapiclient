@@ -17,11 +17,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Bran
     public partial class UrlRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The info property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Info.InfoRequestBuilder Info
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Info.InfoRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The submit property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder Submit
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.BrandProtection.Url.Submit.SubmitRequestBuilder(PathParameters, RequestAdapter);

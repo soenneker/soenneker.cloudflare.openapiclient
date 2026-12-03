@@ -18,6 +18,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("device_authorization") is null) { _explicitNullValueDeviceAuthorization = default!; _explicitNullProperties?.Remove("device_authorization"); }
+            else if (parseNode.GetChildNode("device_authorization") is { } nullNodeDeviceAuthorization && nullNodeDeviceAuthorization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeviceAuthorization = null;
             if (parseNode.GetChildNode("dynamic_client_registration") is null) { _explicitNullValueDynamicClientRegistration = default!; _explicitNullProperties?.Remove("dynamic_client_registration"); }
             else if (parseNode.GetChildNode("dynamic_client_registration") is { } nullNodeDynamicClientRegistration && nullNodeDynamicClientRegistration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DynamicClientRegistration = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
@@ -28,6 +30,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization? DeviceAuthorization { get => _explicitNullValueDeviceAuthorization; set { _explicitNullValueDeviceAuthorization = value; AdditionalData?.Remove("device_authorization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device_authorization"); else _explicitNullProperties?.Remove("device_authorization"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization? _explicitNullValueDeviceAuthorization = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization DeviceAuthorization { get => _explicitNullValueDeviceAuthorization; set { _explicitNullValueDeviceAuthorization = value; AdditionalData?.Remove("device_authorization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device_authorization"); else _explicitNullProperties?.Remove("device_authorization"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization _explicitNullValueDeviceAuthorization = default!;
+#endif
         /// <summary>Settings for OAuth dynamic client registration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,8 +87,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "device_authorization", n => { DeviceAuthorization = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization>(global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization.CreateFromDiscriminatorValue); } },
                 { "dynamic_client_registration", n => { DynamicClientRegistration = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDynamicClientRegistration>(global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDynamicClientRegistration.CreateFromDiscriminatorValue); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "grant", n => { Grant = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationGrant>(global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationGrant.CreateFromDiscriminatorValue); } },
@@ -89,6 +102,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDeviceAuthorization>("device_authorization", DeviceAuthorization);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationDynamicClientRegistration>("dynamic_client_registration", DynamicClientRegistration);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessOAuthConfigurationGrant>("grant", Grant);

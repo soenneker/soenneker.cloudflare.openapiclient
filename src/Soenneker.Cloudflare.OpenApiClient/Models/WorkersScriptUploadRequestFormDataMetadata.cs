@@ -68,12 +68,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Annotations for the version created by this upload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations? Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations? _explicitNullValueAnnotations = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations? Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations? _explicitNullValueAnnotations = default!;
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations _explicitNullValueAnnotations = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations Annotations { get => _explicitNullValueAnnotations; set { _explicitNullValueAnnotations = value; AdditionalData?.Remove("annotations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annotations"); else _explicitNullProperties?.Remove("annotations"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations _explicitNullValueAnnotations = default!;
 #endif
         /// <summary>Configuration for assets within a Worker.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -290,7 +290,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(22)
             {
-                { "annotations", n => { Annotations = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations.CreateFromDiscriminatorValue); } },
+                { "annotations", n => { Annotations = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations.CreateFromDiscriminatorValue); } },
                 { "assets", n => { Assets = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersAssets2>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersAssets2.CreateFromDiscriminatorValue); } },
                 { "bindings", n => { Bindings = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "body_part", n => { BodyPart = n.GetStringValue(); } },
@@ -321,7 +321,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataAllOf2MetadataAnnotations>("annotations", Annotations);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersScriptUploadRequestFormDataMetadataAllOf2Annotations>("annotations", Annotations);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersAssets2>("assets", Assets);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem>("bindings", Bindings);
             writer.WriteStringValue("body_part", BodyPart);

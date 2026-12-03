@@ -17,6 +17,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("articles") is null) { _explicitNullValueArticles = default!; _explicitNullProperties?.Remove("articles"); }
+            else if (parseNode.GetChildNode("articles") is { } nullNodeArticles && nullNodeArticles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Articles = null;
             if (parseNode.GetChildNode("category_id") is null) { _explicitNullValueCategoryId = default!; _explicitNullProperties?.Remove("category_id"); }
             else if (parseNode.GetChildNode("category_id") is { } nullNodeCategoryId && nullNodeCategoryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CategoryId = null;
             if (parseNode.GetChildNode("category_name") is null) { _explicitNullValueCategoryName = default!; _explicitNullProperties?.Remove("category_name"); }
@@ -31,8 +33,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("issues") is null) { _explicitNullValueIssues = default!; _explicitNullProperties?.Remove("issues"); }
+            else if (parseNode.GetChildNode("issues") is { } nullNodeIssues && nullNodeIssues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Issues = null;
             if (parseNode.GetChildNode("last_polled_at") is null) { _explicitNullValueLastPolledAt = default!; _explicitNullProperties?.Remove("last_polled_at"); }
             else if (parseNode.GetChildNode("last_polled_at") is { } nullNodeLastPolledAt && nullNodeLastPolledAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastPolledAt = null;
+            if (parseNode.GetChildNode("poll") is null) { _explicitNullValuePoll = default!; _explicitNullProperties?.Remove("poll"); }
+            else if (parseNode.GetChildNode("poll") is { } nullNodePoll && nullNodePoll.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Poll = null;
             if (parseNode.GetChildNode("poll_interval_s") is null) { _explicitNullValuePollIntervalS = default!; _explicitNullProperties?.Remove("poll_interval_s"); }
             else if (parseNode.GetChildNode("poll_interval_s") is { } nullNodePollIntervalS && nullNodePollIntervalS.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PollIntervalS = null;
             if (parseNode.GetChildNode("source_type") is null) { _explicitNullValueSourceType = default!; _explicitNullProperties?.Remove("source_type"); }
@@ -53,6 +59,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Beta. Article stats of the feed, counted when the feed is read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles? Articles { get => _explicitNullValueArticles; set { _explicitNullValueArticles = value; AdditionalData?.Remove("articles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("articles"); else _explicitNullProperties?.Remove("articles"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles? _explicitNullValueArticles = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles Articles { get => _explicitNullValueArticles; set { _explicitNullValueArticles = value; AdditionalData?.Remove("articles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("articles"); else _explicitNullProperties?.Remove("articles"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles _explicitNullValueArticles = default!;
+#endif
         /// <summary>Feed category identifier. Null when unset.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,6 +125,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The id property</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
+        /// <summary>Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem>? Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem>? _explicitNullValueIssues = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem> Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem> _explicitNullValueIssues = default!;
+#endif
         /// <summary>The last_polled_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -118,6 +144,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string LastPolledAt { get => _explicitNullValueLastPolledAt; set { _explicitNullValueLastPolledAt = value; AdditionalData?.Remove("last_polled_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_polled_at"); else _explicitNullProperties?.Remove("last_polled_at"); } }
         private string _explicitNullValueLastPolledAt = default!;
+#endif
+        /// <summary>Beta. Polling health of the feed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll? Poll { get => _explicitNullValuePoll; set { _explicitNullValuePoll = value; AdditionalData?.Remove("poll"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("poll"); else _explicitNullProperties?.Remove("poll"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll? _explicitNullValuePoll = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll Poll { get => _explicitNullValuePoll; set { _explicitNullValuePoll = value; AdditionalData?.Remove("poll"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("poll"); else _explicitNullProperties?.Remove("poll"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll _explicitNullValuePoll = default!;
 #endif
         /// <summary>The poll_interval_s property</summary>
         public int? PollIntervalS { get => _explicitNullValuePollIntervalS; set { _explicitNullValuePollIntervalS = value; AdditionalData?.Remove("poll_interval_s"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("poll_interval_s"); else _explicitNullProperties?.Remove("poll_interval_s"); } }
@@ -208,8 +244,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
+                { "articles", n => { Articles = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles.CreateFromDiscriminatorValue); } },
                 { "category_id", n => { CategoryId = n.GetStringValue(); } },
                 { "category_name", n => { CategoryName = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
@@ -217,7 +254,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "issues", n => { Issues = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "last_polled_at", n => { LastPolledAt = n.GetStringValue(); } },
+                { "poll", n => { Poll = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll.CreateFromDiscriminatorValue); } },
                 { "poll_interval_s", n => { PollIntervalS = n.GetIntValue(); } },
                 { "source_type", n => { SourceType = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -235,6 +274,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultArticles>("articles", Articles);
             writer.WriteStringValue("category_id", CategoryId);
             writer.WriteStringValue("category_name", CategoryName);
             writer.WriteStringValue("created_at", CreatedAt);
@@ -242,7 +282,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteGuidValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultIssuesItem>("issues", Issues);
             writer.WriteStringValue("last_polled_at", LastPolledAt);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssFeedCreate201ResponseResultPoll>("poll", Poll);
             writer.WriteIntValue("poll_interval_s", PollIntervalS);
             writer.WriteStringValue("source_type", SourceType);
             writer.WriteStringValue("status", Status);

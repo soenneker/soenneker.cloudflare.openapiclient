@@ -57,7 +57,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Time of the first event in the cluster.</summary>
         public DateTimeOffset? FirstEventTime { get => _explicitNullValueFirstEventTime; set { _explicitNullValueFirstEventTime = value; AdditionalData?.Remove("first_event_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_event_time"); else _explicitNullProperties?.Remove("first_event_time"); } }
         private DateTimeOffset? _explicitNullValueFirstEventTime = default!;
-        /// <summary>Highest risk level. The value is unset when no event maps to a configured behavior.</summary>
+        /// <summary>Highest recorded risk level. The value is unset when no event has a recognized level.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringMaxRiskLevel? HighestRiskLevel { get => _explicitNullValueHighestRiskLevel; set { _explicitNullValueHighestRiskLevel = value; AdditionalData?.Remove("highest_risk_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("highest_risk_level"); else _explicitNullProperties?.Remove("highest_risk_level"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringMaxRiskLevel? _explicitNullValueHighestRiskLevel = default!;
         /// <summary>Time of the last event in the cluster.</summary>

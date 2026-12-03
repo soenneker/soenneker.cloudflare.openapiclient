@@ -124,6 +124,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Urlscanner;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Vectorize;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Vuln_scanner;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Waiting_rooms;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workflows;
@@ -751,6 +752,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder Waiting_rooms
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The warp property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp.WarpRequestBuilder Warp
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp.WarpRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The warp_connector property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Warp_connectorRequestBuilder Warp_connector

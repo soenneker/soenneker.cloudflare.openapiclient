@@ -35,6 +35,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("link") is { } nullNodeLink && nullNodeLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Link = null;
             if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
             else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
+            if (parseNode.GetChildNode("processing") is null) { _explicitNullValueProcessing = default!; _explicitNullProperties?.Remove("processing"); }
+            else if (parseNode.GetChildNode("processing") is { } nullNodeProcessing && nullNodeProcessing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Processing = null;
             if (parseNode.GetChildNode("published_at") is null) { _explicitNullValuePublishedAt = default!; _explicitNullProperties?.Remove("published_at"); }
             else if (parseNode.GetChildNode("published_at") is { } nullNodePublishedAt && nullNodePublishedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublishedAt = null;
             if (parseNode.GetChildNode("read") is null) { _explicitNullValueRead = default!; _explicitNullProperties?.Remove("read"); }
@@ -133,6 +135,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultMetadata Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultMetadata _explicitNullValueMetadata = default!;
+#endif
+        /// <summary>Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing? Processing { get => _explicitNullValueProcessing; set { _explicitNullValueProcessing = value; AdditionalData?.Remove("processing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("processing"); else _explicitNullProperties?.Remove("processing"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing? _explicitNullValueProcessing = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing Processing { get => _explicitNullValueProcessing; set { _explicitNullValueProcessing = value; AdditionalData?.Remove("processing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("processing"); else _explicitNullProperties?.Remove("processing"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing _explicitNullValueProcessing = default!;
 #endif
         /// <summary>The published_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -259,7 +271,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "bullet_points", n => { BulletPoints = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultBulletPoints>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultBulletPoints.CreateFromDiscriminatorValue); } },
                 { "content_r2_key", n => { ContentR2Key = n.GetStringValue(); } },
@@ -270,6 +282,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "indicator_extraction_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultIndicatorExtractionStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueIndicatorExtractionStatus = default; _explicitNullProperties?.Remove("indicator_extraction_status"); AdditionalData["indicator_extraction_status"] = unknown; } else { IndicatorExtractionStatus = parsed; AdditionalData.Remove("indicator_extraction_status"); } } },
                 { "link", n => { Link = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultMetadata>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultMetadata.CreateFromDiscriminatorValue); } },
+                { "processing", n => { Processing = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing>(global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing.CreateFromDiscriminatorValue); } },
                 { "published_at", n => { PublishedAt = n.GetStringValue(); } },
                 { "read", n => { Read = n.GetBoolValue(); } },
                 { "read_at", n => { ReadAt = n.GetStringValue(); } },
@@ -301,6 +314,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultIndicatorExtractionStatus>("indicator_extraction_status", IndicatorExtractionStatus);
             writer.WriteStringValue("link", Link);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultMetadata>("metadata", Metadata);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RssArticleGet200ResponseResultProcessing>("processing", Processing);
             writer.WriteStringValue("published_at", PublishedAt);
             writer.WriteBoolValue("read", Read);
             writer.WriteStringValue("read_at", ReadAt);

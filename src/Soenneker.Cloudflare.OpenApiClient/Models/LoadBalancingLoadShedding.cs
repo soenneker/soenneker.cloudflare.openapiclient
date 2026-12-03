@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Configures load shedding policies and percentages for the pool.
+    /// Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool&apos;s origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LoadBalancingLoadShedding : IAdditionalDataHolder, IParsable
@@ -22,34 +22,47 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("default_percent") is { } nullNodeDefaultPercent && nullNodeDefaultPercent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultPercent = null;
             if (parseNode.GetChildNode("default_policy") is null) { _explicitNullValueDefaultPolicy = default!; _explicitNullProperties?.Remove("default_policy"); }
             else if (parseNode.GetChildNode("default_policy") is { } nullNodeDefaultPolicy && nullNodeDefaultPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultPolicy = null;
+            if (parseNode.GetChildNode("mode") is null) { _explicitNullValueMode = default!; _explicitNullProperties?.Remove("mode"); }
+            else if (parseNode.GetChildNode("mode") is { } nullNodeMode && nullNodeMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mode = null;
+            if (parseNode.GetChildNode("scaling_factor") is null) { _explicitNullValueScalingFactor = default!; _explicitNullProperties?.Remove("scaling_factor"); }
+            else if (parseNode.GetChildNode("scaling_factor") is { } nullNodeScalingFactor && nullNodeScalingFactor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScalingFactor = null;
             if (parseNode.GetChildNode("session_percent") is null) { _explicitNullValueSessionPercent = default!; _explicitNullProperties?.Remove("session_percent"); }
             else if (parseNode.GetChildNode("session_percent") is { } nullNodeSessionPercent && nullNodeSessionPercent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionPercent = null;
             if (parseNode.GetChildNode("session_policy") is null) { _explicitNullValueSessionPolicy = default!; _explicitNullProperties?.Remove("session_policy"); }
             else if (parseNode.GetChildNode("session_policy") is { } nullNodeSessionPolicy && nullNodeSessionPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionPolicy = null;
+            if (parseNode.GetChildNode("target_load") is null) { _explicitNullValueTargetLoad = default!; _explicitNullProperties?.Remove("target_load"); }
+            else if (parseNode.GetChildNode("target_load") is { } nullNodeTargetLoad && nullNodeTargetLoad.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetLoad = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.</summary>
+        /// <summary>The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.</summary>
         public double? DefaultPercent { get => _explicitNullValueDefaultPercent; set { _explicitNullValueDefaultPercent = value; AdditionalData?.Remove("default_percent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_percent"); else _explicitNullProperties?.Remove("default_percent"); } }
         private double? _explicitNullValueDefaultPercent = default!;
-        /// <summary>The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.</summary>
+        /// <summary>The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.LoadBalancingLoadSheddingDefaultPolicy? DefaultPolicy { get => _explicitNullValueDefaultPolicy; set { _explicitNullValueDefaultPolicy = value; AdditionalData?.Remove("default_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_policy"); else _explicitNullProperties?.Remove("default_policy"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.LoadBalancingLoadSheddingDefaultPolicy? _explicitNullValueDefaultPolicy = default!;
-        /// <summary>The percent of existing sessions to shed from the pool, according to the session policy.</summary>
+        /// <summary>How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool&apos;s origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.DynamicMode? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; AdditionalData?.Remove("mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.DynamicMode? _explicitNullValueMode = default!;
+        /// <summary>Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.</summary>
+        public double? ScalingFactor { get => _explicitNullValueScalingFactor; set { _explicitNullValueScalingFactor = value; AdditionalData?.Remove("scaling_factor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scaling_factor"); else _explicitNullProperties?.Remove("scaling_factor"); } }
+        private double? _explicitNullValueScalingFactor = default!;
+        /// <summary>The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.</summary>
         public double? SessionPercent { get => _explicitNullValueSessionPercent; set { _explicitNullValueSessionPercent = value; AdditionalData?.Remove("session_percent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("session_percent"); else _explicitNullProperties?.Remove("session_percent"); } }
         private double? _explicitNullValueSessionPercent = default!;
-        /// <summary>Only the hash policy is supported for existing sessions (to avoid exponential decay).</summary>
+        /// <summary>Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.HashSessionPolicy? SessionPolicy { get => _explicitNullValueSessionPolicy; set { _explicitNullValueSessionPolicy = value; AdditionalData?.Remove("session_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("session_policy"); else _explicitNullProperties?.Remove("session_policy"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.HashSessionPolicy? _explicitNullValueSessionPolicy = default!;
+        /// <summary>The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header.</summary>
+        public double? TargetLoad { get => _explicitNullValueTargetLoad; set { _explicitNullValueTargetLoad = value; AdditionalData?.Remove("target_load"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_load"); else _explicitNullProperties?.Remove("target_load"); } }
+        private double? _explicitNullValueTargetLoad = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.LoadBalancingLoadShedding"/> and sets the default values.
         /// </summary>
         public LoadBalancingLoadShedding()
         {
             AdditionalData = new Dictionary<string, object>();
-            DefaultPercent = 0;
-            SessionPercent = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -69,12 +82,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "default_percent", n => { DefaultPercent = n.GetDoubleValue(); } },
                 { "default_policy", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.LoadBalancingLoadSheddingDefaultPolicy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultPolicy = default; _explicitNullProperties?.Remove("default_policy"); AdditionalData["default_policy"] = unknown; } else { DefaultPolicy = parsed; AdditionalData.Remove("default_policy"); } } },
+                { "mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.DynamicMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMode = default; _explicitNullProperties?.Remove("mode"); AdditionalData["mode"] = unknown; } else { Mode = parsed; AdditionalData.Remove("mode"); } } },
+                { "scaling_factor", n => { ScalingFactor = n.GetDoubleValue(); } },
                 { "session_percent", n => { SessionPercent = n.GetDoubleValue(); } },
                 { "session_policy", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HashSessionPolicy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSessionPolicy = default; _explicitNullProperties?.Remove("session_policy"); AdditionalData["session_policy"] = unknown; } else { SessionPolicy = parsed; AdditionalData.Remove("session_policy"); } } },
+                { "target_load", n => { TargetLoad = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -86,8 +102,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("default_percent", DefaultPercent);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.LoadBalancingLoadSheddingDefaultPolicy>("default_policy", DefaultPolicy);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.DynamicMode>("mode", Mode);
+            writer.WriteDoubleValue("scaling_factor", ScalingFactor);
             writer.WriteDoubleValue("session_percent", SessionPercent);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HashSessionPolicy>("session_policy", SessionPolicy);
+            writer.WriteDoubleValue("target_load", TargetLoad);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -27,6 +27,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("account_migration") is { } nullNodeAccountMigration && nullNodeAccountMigration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountMigration = null;
             if (parseNode.GetChildNode("account_mobility") is null) { _explicitNullValueAccountMobility = default!; _explicitNullProperties?.Remove("account_mobility"); }
             else if (parseNode.GetChildNode("account_mobility") is { } nullNodeAccountMobility && nullNodeAccountMobility.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountMobility = null;
+            if (parseNode.GetChildNode("enterprise_account_creation") is null) { _explicitNullValueEnterpriseAccountCreation = default!; _explicitNullProperties?.Remove("enterprise_account_creation"); }
+            else if (parseNode.GetChildNode("enterprise_account_creation") is { } nullNodeEnterpriseAccountCreation && nullNodeEnterpriseAccountCreation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnterpriseAccountCreation = null;
             if (parseNode.GetChildNode("enterprise_capability") is null) { _explicitNullValueEnterpriseCapability = default!; _explicitNullProperties?.Remove("enterprise_capability"); }
             else if (parseNode.GetChildNode("enterprise_capability") is { } nullNodeEnterpriseCapability && nullNodeEnterpriseCapability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnterpriseCapability = null;
             if (parseNode.GetChildNode("member_management") is null) { _explicitNullValueMemberManagement = default!; _explicitNullProperties?.Remove("member_management"); }
@@ -87,6 +89,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The enterprise_account_creation property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EnterpriseAccountCreation { get => _explicitNullValueEnterpriseAccountCreation; set { _explicitNullValueEnterpriseAccountCreation = value; AdditionalData?.Remove("enterprise_account_creation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_account_creation"); else _explicitNullProperties?.Remove("enterprise_account_creation"); } }
+        private string? _explicitNullValueEnterpriseAccountCreation = default!;
+#nullable restore
+#else
+        public string EnterpriseAccountCreation { get => _explicitNullValueEnterpriseAccountCreation; set { _explicitNullValueEnterpriseAccountCreation = value; AdditionalData?.Remove("enterprise_account_creation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_account_creation"); else _explicitNullProperties?.Remove("enterprise_account_creation"); } }
+        private string _explicitNullValueEnterpriseAccountCreation = default!;
+#endif
         /// <summary>The enterprise_capability property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,13 +152,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "account_creation", n => { AccountCreation = n.GetStringValue(); } },
                 { "account_creation_applies_tenant_defaults", n => { AccountCreationAppliesTenantDefaults = n.GetStringValue(); } },
                 { "account_deletion", n => { AccountDeletion = n.GetStringValue(); } },
                 { "account_migration", n => { AccountMigration = n.GetStringValue(); } },
                 { "account_mobility", n => { AccountMobility = n.GetStringValue(); } },
+                { "enterprise_account_creation", n => { EnterpriseAccountCreation = n.GetStringValue(); } },
                 { "enterprise_capability", n => { EnterpriseCapability = n.GetStringValue(); } },
                 { "member_management", n => { MemberManagement = n.GetStringValue(); } },
                 { "sub_org_creation", n => { SubOrgCreation = n.GetStringValue(); } },
@@ -164,6 +177,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("account_deletion", AccountDeletion);
             writer.WriteStringValue("account_migration", AccountMigration);
             writer.WriteStringValue("account_mobility", AccountMobility);
+            writer.WriteStringValue("enterprise_account_creation", EnterpriseAccountCreation);
             writer.WriteStringValue("enterprise_capability", EnterpriseCapability);
             writer.WriteStringValue("member_management", MemberManagement);
             writer.WriteStringValue("sub_org_creation", SubOrgCreation);

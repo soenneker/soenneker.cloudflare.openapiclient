@@ -22,6 +22,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
             if (parseNode.GetChildNode("endpoint") is null) { _explicitNullValueEndpoint = default!; _explicitNullProperties?.Remove("endpoint"); }
             else if (parseNode.GetChildNode("endpoint") is { } nullNodeEndpoint && nullNodeEndpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Endpoint = null;
+            if (parseNode.GetChildNode("forwardClientIpHeaders") is null) { _explicitNullValueForwardClientIpHeaders = default!; _explicitNullProperties?.Remove("forwardClientIpHeaders"); }
+            else if (parseNode.GetChildNode("forwardClientIpHeaders") is { } nullNodeForwardClientIpHeaders && nullNodeForwardClientIpHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForwardClientIpHeaders = null;
             if (parseNode.GetChildNode("hideOriginalIp") is null) { _explicitNullValueHideOriginalIp = default!; _explicitNullProperties?.Remove("hideOriginalIp"); }
             else if (parseNode.GetChildNode("hideOriginalIp") is { } nullNodeHideOriginalIp && nullNodeHideOriginalIp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HideOriginalIp = null;
             if (parseNode.GetChildNode("measurementId") is null) { _explicitNullValueMeasurementId = default!; _explicitNullProperties?.Remove("measurementId"); }
@@ -45,7 +47,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Endpoint { get => _explicitNullValueEndpoint; set { _explicitNullValueEndpoint = value; AdditionalData?.Remove("endpoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpoint"); else _explicitNullProperties?.Remove("endpoint"); } }
         private string _explicitNullValueEndpoint = default!;
 #endif
-        /// <summary>Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.</summary>
+        /// <summary>Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.</summary>
+        public bool? ForwardClientIpHeaders { get => _explicitNullValueForwardClientIpHeaders; set { _explicitNullValueForwardClientIpHeaders = value; AdditionalData?.Remove("forwardClientIpHeaders"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forwardClientIpHeaders"); else _explicitNullProperties?.Remove("forwardClientIpHeaders"); } }
+        private bool? _explicitNullValueForwardClientIpHeaders = default!;
+        /// <summary>Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.</summary>
         [Obsolete("")]
         public bool? HideOriginalIp { get => _explicitNullValueHideOriginalIp; set { _explicitNullValueHideOriginalIp = value; AdditionalData?.Remove("hideOriginalIp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hideOriginalIp"); else _explicitNullProperties?.Remove("hideOriginalIp"); } }
         private bool? _explicitNullValueHideOriginalIp = default!;
@@ -85,10 +90,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
+                { "forwardClientIpHeaders", n => { ForwardClientIpHeaders = n.GetBoolValue(); } },
                 { "hideOriginalIp", n => { HideOriginalIp = n.GetBoolValue(); } },
                 { "measurementId", n => { MeasurementId = n.GetStringValue(); } },
                 { "setUpTag", n => { SetUpTag = n.GetBoolValue(); } },
@@ -103,6 +109,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("endpoint", Endpoint);
+            writer.WriteBoolValue("forwardClientIpHeaders", ForwardClientIpHeaders);
             writer.WriteBoolValue("hideOriginalIp", HideOriginalIp);
             writer.WriteStringValue("measurementId", MeasurementId);
             writer.WriteBoolValue("setUpTag", SetUpTag);

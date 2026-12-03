@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
-    /// <summary>Highest risk level. The value is unset when no event maps to a configured behavior.</summary>
+    /// <summary>Highest recorded risk level. The value is unset when no event has a recognized level.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum RiskScoringMaxRiskLevel
     {

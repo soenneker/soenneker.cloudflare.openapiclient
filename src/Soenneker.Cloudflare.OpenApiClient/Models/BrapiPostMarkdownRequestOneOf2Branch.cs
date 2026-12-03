@@ -145,7 +145,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostMarkdownRequestGotoOptions GotoOptions { get => _explicitNullValueGotoOptions; set { _explicitNullValueGotoOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gotoOptions"); else _explicitNullProperties?.Remove("gotoOptions"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostMarkdownRequestGotoOptions _explicitNullValueGotoOptions = default!;
 #endif
-        /// <summary>Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.</summary>
+        /// <summary>Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Html { get => _explicitNullValueHtml; set { _explicitNullValueHtml = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("html"); else _explicitNullProperties?.Remove("html"); } }
