@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.
+    /// Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MagicUpdateBgpSettingsRedistributeSources : IAdditionalDataHolder, IParsable
@@ -24,7 +24,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Redistribute static WAN routes into BGP</summary>
+        /// <summary>Whether the account&apos;s static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.</summary>
         public bool? StaticWan { get => _explicitNullValueStaticWan; set { _explicitNullValueStaticWan = value; AdditionalData?.Remove("static:wan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("static:wan"); else _explicitNullProperties?.Remove("static:wan"); } }
         private bool? _explicitNullValueStaticWan = default!;
         /// <summary>

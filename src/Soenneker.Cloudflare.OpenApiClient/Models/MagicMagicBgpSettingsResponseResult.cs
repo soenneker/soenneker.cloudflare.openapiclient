@@ -27,10 +27,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Route advertisements from Cloudflare to ramps in this account will use this ASN.</summary>
+        /// <summary>The ASN Cloudflare uses for BGP sessions with all of the account&apos;s BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.</summary>
         public long? CloudflareAsn { get => _explicitNullValueCloudflareAsn; set { _explicitNullValueCloudflareAsn = value; AdditionalData?.Remove("cloudflare_asn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cloudflare_asn"); else _explicitNullProperties?.Remove("cloudflare_asn"); } }
         private long? _explicitNullValueCloudflareAsn = default!;
-        /// <summary>The modified_on property</summary>
+        /// <summary>When the BGP settings were last modified. Absent if the account&apos;s BGP settings have never been updated.</summary>
         public DateTimeOffset? ModifiedOn { get => _explicitNullValueModifiedOn; set { _explicitNullValueModifiedOn = value; AdditionalData?.Remove("modified_on"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modified_on"); else _explicitNullProperties?.Remove("modified_on"); } }
         private DateTimeOffset? _explicitNullValueModifiedOn = default!;
         /// <summary>Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.</summary>
@@ -49,6 +49,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public MagicMagicBgpSettingsResponseResult()
         {
             AdditionalData = new Dictionary<string, object>();
+            CloudflareAsn = 13335L;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

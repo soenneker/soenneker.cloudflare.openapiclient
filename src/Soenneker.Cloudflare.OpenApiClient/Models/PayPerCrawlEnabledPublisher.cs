@@ -17,14 +17,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("deal_id") is null) { _explicitNullValueDealId = default!; _explicitNullProperties?.Remove("deal_id"); }
+            else if (parseNode.GetChildNode("deal_id") is { } nullNodeDealId && nullNodeDealId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DealId = null;
             if (parseNode.GetChildNode("domains") is null) { _explicitNullValueDomains = default!; _explicitNullProperties?.Remove("domains"); }
             else if (parseNode.GetChildNode("domains") is { } nullNodeDomains && nullNodeDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Domains = null;
             if (parseNode.GetChildNode("license_expires_at") is null) { _explicitNullValueLicenseExpiresAt = default!; _explicitNullProperties?.Remove("license_expires_at"); }
             else if (parseNode.GetChildNode("license_expires_at") is { } nullNodeLicenseExpiresAt && nullNodeLicenseExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LicenseExpiresAt = null;
             if (parseNode.GetChildNode("license_status") is null) { _explicitNullValueLicenseStatus = default!; _explicitNullProperties?.Remove("license_status"); }
             else if (parseNode.GetChildNode("license_status") is { } nullNodeLicenseStatus && nullNodeLicenseStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LicenseStatus = null;
-            if (parseNode.GetChildNode("price_usd_microcents") is null) { _explicitNullValuePriceUsdMicrocents = default!; _explicitNullProperties?.Remove("price_usd_microcents"); }
-            else if (parseNode.GetChildNode("price_usd_microcents") is { } nullNodePriceUsdMicrocents && nullNodePriceUsdMicrocents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PriceUsdMicrocents = null;
+            if (parseNode.GetChildNode("prices") is null) { _explicitNullValuePrices = default!; _explicitNullProperties?.Remove("prices"); }
+            else if (parseNode.GetChildNode("prices") is { } nullNodePrices && nullNodePrices.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prices = null;
             if (parseNode.GetChildNode("publisher_id") is null) { _explicitNullValuePublisherId = default!; _explicitNullProperties?.Remove("publisher_id"); }
             else if (parseNode.GetChildNode("publisher_id") is { } nullNodePublisherId && nullNodePublisherId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublisherId = null;
             if (parseNode.GetChildNode("publisher_name") is null) { _explicitNullValuePublisherName = default!; _explicitNullProperties?.Remove("publisher_name"); }
@@ -33,6 +35,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Identifier of the selected accepted deal.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DealId { get => _explicitNullValueDealId; set { _explicitNullValueDealId = value; AdditionalData?.Remove("deal_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deal_id"); else _explicitNullProperties?.Remove("deal_id"); } }
+        private string? _explicitNullValueDealId = default!;
+#nullable restore
+#else
+        public string DealId { get => _explicitNullValueDealId; set { _explicitNullValueDealId = value; AdditionalData?.Remove("deal_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deal_id"); else _explicitNullProperties?.Remove("deal_id"); } }
+        private string _explicitNullValueDealId = default!;
+#endif
         /// <summary>Domains the publisher covers, sorted. Empty when the publisher covers no domains.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -43,16 +55,23 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<string> Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }
         private List<string> _explicitNullValueDomains = default!;
 #endif
-        /// <summary>Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires</summary>
+        /// <summary>Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires</summary>
         public DateTimeOffset? LicenseExpiresAt { get => _explicitNullValueLicenseExpiresAt; set { _explicitNullValueLicenseExpiresAt = value; AdditionalData?.Remove("license_expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("license_expires_at"); else _explicitNullProperties?.Remove("license_expires_at"); } }
         private DateTimeOffset? _explicitNullValueLicenseExpiresAt = default!;
-        /// <summary>Whether the selected accepted offer is currently active or retained after expiration</summary>
+        /// <summary>Whether the selected accepted deal is currently active or retained after expiration</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledPublisherLicenseStatus? LicenseStatus { get => _explicitNullValueLicenseStatus; set { _explicitNullValueLicenseStatus = value; AdditionalData?.Remove("license_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("license_status"); else _explicitNullProperties?.Remove("license_status"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledPublisherLicenseStatus? _explicitNullValueLicenseStatus = default!;
-        /// <summary>Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
-        public long? PriceUsdMicrocents { get => _explicitNullValuePriceUsdMicrocents; set { _explicitNullValuePriceUsdMicrocents = value; AdditionalData?.Remove("price_usd_microcents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("price_usd_microcents"); else _explicitNullProperties?.Remove("price_usd_microcents"); } }
-        private long? _explicitNullValuePriceUsdMicrocents = default!;
-        /// <summary>Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id.</summary>
+        /// <summary>The deal&apos;s accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement>? Prices { get => _explicitNullValuePrices; set { _explicitNullValuePrices = value; AdditionalData?.Remove("prices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prices"); else _explicitNullProperties?.Remove("prices"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement>? _explicitNullValuePrices = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement> Prices { get => _explicitNullValuePrices; set { _explicitNullValuePrices = value; AdditionalData?.Remove("prices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prices"); else _explicitNullProperties?.Remove("prices"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement> _explicitNullValuePrices = default!;
+#endif
+        /// <summary>Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublisherId { get => _explicitNullValuePublisherId; set { _explicitNullValuePublisherId = value; AdditionalData?.Remove("publisher_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publisher_id"); else _explicitNullProperties?.Remove("publisher_id"); } }
@@ -95,12 +114,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "deal_id", n => { DealId = n.GetStringValue(); } },
                 { "domains", n => { Domains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "license_expires_at", n => { LicenseExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "license_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledPublisherLicenseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLicenseStatus = default; _explicitNullProperties?.Remove("license_status"); AdditionalData["license_status"] = unknown; } else { LicenseStatus = parsed; AdditionalData.Remove("license_status"); } } },
-                { "price_usd_microcents", n => { PriceUsdMicrocents = n.GetLongValue(); } },
+                { "prices", n => { Prices = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement>(global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "publisher_id", n => { PublisherId = n.GetStringValue(); } },
                 { "publisher_name", n => { PublisherName = n.GetStringValue(); } },
             };
@@ -112,10 +132,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("deal_id", DealId);
             writer.WriteCollectionOfPrimitiveValues<string>("domains", Domains);
             writer.WriteDateTimeOffsetValue("license_expires_at", LicenseExpiresAt);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledPublisherLicenseStatus>("license_status", LicenseStatus);
-            writer.WriteLongValue("price_usd_microcents", PriceUsdMicrocents);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuEnabledAgreement>("prices", Prices);
             writer.WriteStringValue("publisher_id", PublisherId);
             writer.WriteStringValue("publisher_name", PublisherName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

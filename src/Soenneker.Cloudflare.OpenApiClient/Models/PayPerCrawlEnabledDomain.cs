@@ -45,7 +45,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether the selected accepted price agreement is currently active or retained after expiration</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledDomainLicenseStatus? LicenseStatus { get => _explicitNullValueLicenseStatus; set { _explicitNullValueLicenseStatus = value; AdditionalData?.Remove("license_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("license_status"); else _explicitNullProperties?.Remove("license_status"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlEnabledDomainLicenseStatus? _explicitNullValueLicenseStatus = default!;
-        /// <summary>Price of the selected accepted agreement in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
+        /// <summary>Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
         public long? PriceUsdMicrocents { get => _explicitNullValuePriceUsdMicrocents; set { _explicitNullValuePriceUsdMicrocents = value; AdditionalData?.Remove("price_usd_microcents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("price_usd_microcents"); else _explicitNullProperties?.Remove("price_usd_microcents"); } }
         private long? _explicitNullValuePriceUsdMicrocents = default!;
         /// <summary>

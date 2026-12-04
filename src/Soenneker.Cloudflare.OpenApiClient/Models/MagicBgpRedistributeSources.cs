@@ -24,7 +24,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Redistribute static WAN routes into BGP</summary>
+        /// <summary>Whether the account&apos;s static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.</summary>
         public bool? StaticWan { get => _explicitNullValueStaticWan; set { _explicitNullValueStaticWan = value; AdditionalData?.Remove("static:wan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("static:wan"); else _explicitNullProperties?.Remove("static:wan"); } }
         private bool? _explicitNullValueStaticWan = default!;
         /// <summary>
@@ -33,6 +33,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public MagicBgpRedistributeSources()
         {
             AdditionalData = new Dictionary<string, object>();
+            StaticWan = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

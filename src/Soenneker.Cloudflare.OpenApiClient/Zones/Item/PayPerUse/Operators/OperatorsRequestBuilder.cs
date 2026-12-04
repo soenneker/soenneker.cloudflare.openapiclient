@@ -47,7 +47,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.Operators
         {
         }
         /// <summary>
-        /// Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+        /// Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorPricesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.Operators
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorPricesResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorPricesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+        /// Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,7 +104,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.Operators
             return new global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.Operators.OperatorsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+        /// Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OperatorsRequestBuilderGetQueryParameters 

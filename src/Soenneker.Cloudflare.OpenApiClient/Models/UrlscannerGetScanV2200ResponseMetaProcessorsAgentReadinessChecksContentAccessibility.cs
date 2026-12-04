@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("markdownNegotiation") is null) { _explicitNullValueMarkdownNegotiation = default!; _explicitNullProperties?.Remove("markdownNegotiation"); }
             else if (parseNode.GetChildNode("markdownNegotiation") is { } nullNodeMarkdownNegotiation && nullNodeMarkdownNegotiation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MarkdownNegotiation = null;
+            if (parseNode.GetChildNode("searchForAgents") is null) { _explicitNullValueSearchForAgents = default!; _explicitNullProperties?.Remove("searchForAgents"); }
+            else if (parseNode.GetChildNode("searchForAgents") is { } nullNodeSearchForAgents && nullNodeSearchForAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchForAgents = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -32,6 +34,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation MarkdownNegotiation { get => _explicitNullValueMarkdownNegotiation; set { _explicitNullValueMarkdownNegotiation = value; AdditionalData?.Remove("markdownNegotiation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("markdownNegotiation"); else _explicitNullProperties?.Remove("markdownNegotiation"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation _explicitNullValueMarkdownNegotiation = default!;
+#endif
+        /// <summary>The searchForAgents property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents? SearchForAgents { get => _explicitNullValueSearchForAgents; set { _explicitNullValueSearchForAgents = value; AdditionalData?.Remove("searchForAgents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("searchForAgents"); else _explicitNullProperties?.Remove("searchForAgents"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents? _explicitNullValueSearchForAgents = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents SearchForAgents { get => _explicitNullValueSearchForAgents; set { _explicitNullValueSearchForAgents = value; AdditionalData?.Remove("searchForAgents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("searchForAgents"); else _explicitNullProperties?.Remove("searchForAgents"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents _explicitNullValueSearchForAgents = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibility"/> and sets the default values.
@@ -59,6 +71,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "markdownNegotiation", n => { MarkdownNegotiation = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation>(global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation.CreateFromDiscriminatorValue); } },
+                { "searchForAgents", n => { SearchForAgents = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents>(global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,6 +82,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation>("markdownNegotiation", MarkdownNegotiation);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlscannerGetScanV2200ResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents>("searchForAgents", SearchForAgents);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

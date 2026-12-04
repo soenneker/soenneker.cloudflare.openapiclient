@@ -3,13 +3,14 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
-    /// <summary>Open offers are proposed.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum ProposedStatus
+    #pragma warning disable CS1591
+    public enum EmailSendingErrorAuthenticationUpstreamMessage
+    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "proposed")]
+        [EnumMember(Value = "email.sending.error.authentication.upstream")]
         #pragma warning disable CS1591
-        Proposed,
+        EmailSendingErrorAuthenticationUpstream,
         #pragma warning restore CS1591
     }
 }

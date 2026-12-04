@@ -23,6 +23,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         #pragma warning disable CS1591
         Domain,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workers_script")]
+        #pragma warning disable CS1591
+        WorkersScript,
+        #pragma warning restore CS1591
         [EnumMember(Value = "custom_expression")]
         #pragma warning disable CS1591
         CustomExpression,

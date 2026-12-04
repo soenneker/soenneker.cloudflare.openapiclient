@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("total_price_usd_microcents") is null) { _explicitNullValueTotalPriceUsdMicrocents = default!; _explicitNullProperties?.Remove("total_price_usd_microcents"); }
             else if (parseNode.GetChildNode("total_price_usd_microcents") is { } nullNodeTotalPriceUsdMicrocents && nullNodeTotalPriceUsdMicrocents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalPriceUsdMicrocents = null;
+            if (parseNode.GetChildNode("unit_count") is null) { _explicitNullValueUnitCount = default!; _explicitNullProperties?.Remove("unit_count"); }
+            else if (parseNode.GetChildNode("unit_count") is { } nullNodeUnitCount && nullNodeUnitCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnitCount = null;
             if (parseNode.GetChildNode("usage_count") is null) { _explicitNullValueUsageCount = default!; _explicitNullProperties?.Remove("usage_count"); }
             else if (parseNode.GetChildNode("usage_count") is { } nullNodeUsageCount && nullNodeUsageCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsageCount = null;
         }
@@ -28,7 +30,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents.</summary>
         public long? TotalPriceUsdMicrocents { get => _explicitNullValueTotalPriceUsdMicrocents; set { _explicitNullValueTotalPriceUsdMicrocents = value; AdditionalData?.Remove("total_price_usd_microcents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_price_usd_microcents"); else _explicitNullProperties?.Remove("total_price_usd_microcents"); } }
         private long? _explicitNullValueTotalPriceUsdMicrocents = default!;
-        /// <summary>Number of reported usage events in the selected window.</summary>
+        /// <summary>Number of units reported by those usage events. A zone usage event contributes one unit.</summary>
+        public long? UnitCount { get => _explicitNullValueUnitCount; set { _explicitNullValueUnitCount = value; AdditionalData?.Remove("unit_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unit_count"); else _explicitNullProperties?.Remove("unit_count"); } }
+        private long? _explicitNullValueUnitCount = default!;
+        /// <summary>Number of reported usage events in the selected window. An event counts once, however many units it reports.</summary>
         public long? UsageCount { get => _explicitNullValueUsageCount; set { _explicitNullValueUsageCount = value; AdditionalData?.Remove("usage_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_count"); else _explicitNullProperties?.Remove("usage_count"); } }
         private long? _explicitNullValueUsageCount = default!;
         /// <summary>
@@ -57,6 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "total_price_usd_microcents", n => { TotalPriceUsdMicrocents = n.GetLongValue(); } },
+                { "unit_count", n => { UnitCount = n.GetLongValue(); } },
                 { "usage_count", n => { UsageCount = n.GetLongValue(); } },
             };
         }
@@ -68,6 +74,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("total_price_usd_microcents", TotalPriceUsdMicrocents);
+            writer.WriteLongValue("unit_count", UnitCount);
             writer.WriteLongValue("usage_count", UsageCount);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -2,11 +2,13 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Agreements;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Deals;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledDomains;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledPublishers;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Operator;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publisher;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageReports;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageStats;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Zones_can_be_enabled;
@@ -22,10 +24,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PayPerUseRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The agreements property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Agreements.AgreementsRequestBuilder Agreements
+        /// <summary>The buyer property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.BuyerRequestBuilder Buyer
         {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Agreements.AgreementsRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.BuyerRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The deals property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Deals.DealsRequestBuilder Deals
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Deals.DealsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The enabledDomains property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledDomains.EnabledDomainsRequestBuilder EnabledDomains
@@ -37,15 +44,20 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledPublishers.EnabledPublishersRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The operator property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Operator.OperatorRequestBuilder Operator
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Operator.OperatorRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The proposals property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder Proposals
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publisher property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publisher.PublisherRequestBuilder Publisher
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publisher.PublisherRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publishers property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers.PublishersRequestBuilder Publishers
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers.PublishersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The usageReports property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageReports.UsageReportsRequestBuilder UsageReports

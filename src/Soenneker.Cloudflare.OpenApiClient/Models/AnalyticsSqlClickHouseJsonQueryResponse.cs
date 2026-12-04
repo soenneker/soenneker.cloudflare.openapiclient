@@ -55,7 +55,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>ClickHouse pre-limit count, or rows when unavailable.</summary>
         public long? RowsBeforeLimitAtLeast { get => _explicitNullValueRowsBeforeLimitAtLeast; set { _explicitNullValueRowsBeforeLimitAtLeast = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rows_before_limit_at_least"); else _explicitNullProperties?.Remove("rows_before_limit_at_least"); } }
         private long? _explicitNullValueRowsBeforeLimitAtLeast = default!;
-        /// <summary>The statistics property</summary>
+        /// <summary>Execution statistics. All counters are zero for queries authorized through Worker script grants.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlSqlQueryStatistics? Statistics { get => _explicitNullValueStatistics; set { _explicitNullValueStatistics = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("statistics"); else _explicitNullProperties?.Remove("statistics"); } }
