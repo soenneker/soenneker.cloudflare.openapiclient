@@ -230628,10 +230628,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "stream.webhooks",
-        "x-fern-sdk-method-name": "update",
+        "x-fern-sdk-method-name": "replace",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "stream.webhooks",
-        "x-forge-method-name": "update",
+        "x-forge-method-name": "replace",
         "x-forge-oauth-scopes": [
           "stream.write"
         ],
@@ -526986,7 +526986,7 @@
               "type": "string",
               "x-auditable": true
             },
-            "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. Use \u0060[\u0022*\u0022]\u0060 to allow any origin. Ignored when \u0060enabled\u0060 is \u0060false\u0060.\n",
+            "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. To allow any origin, set a single \u0060*\u0060 entry. Ignored when \u0060enabled\u0060 is\n\u0060false\u0060.\n",
             "example": [
               "images.example.com"
             ]
@@ -527017,7 +527017,7 @@
               "type": "string",
               "x-auditable": true
             },
-            "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. Use \u0060[\u0022*\u0022]\u0060 to allow any origin. Ignored when \u0060enabled\u0060 is \u0060false\u0060.\n",
+            "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. To allow any origin, set a single \u0060*\u0060 entry. Ignored when \u0060enabled\u0060 is\n\u0060false\u0060.\n",
             "example": [
               "images.example.com"
             ]
@@ -1242426,7 +1242426,7 @@
         "type": "string",
         "x-auditable": true
       },
-      "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. Use \u0060[\u0022*\u0022]\u0060 to allow any origin. Ignored when \u0060enabled\u0060 is \u0060false\u0060.\n",
+      "description": "Origins that source images may be fetched from, without a protocol, e.g. \u0060images.example.com\u0060,\n\u0060*.example.com\u0060 or \u0060images.example.com/uploads/\u0060. When set, only these origins are allowed, so\ninclude the Worker\u0027s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. To allow any origin, set a single \u0060*\u0060 entry. Ignored when \u0060enabled\u0060 is\n\u0060false\u0060.\n",
       "example": [
         "images.example.com"
       ]

@@ -26,7 +26,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, soinclude the Worker&apos;s own hostname if it serves the images. Omit to allow only images from thezone of the request. Use `[&quot;*&quot;]` to allow any origin. Ignored when `enabled` is `false`.</summary>
+        /// <summary>Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, soinclude the Worker&apos;s own hostname if it serves the images. Omit to allow only images from thezone of the request. To allow any origin, set a single `*` entry. Ignored when `enabled` is`false`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AllowedOrigins { get => _explicitNullValueAllowedOrigins; set { _explicitNullValueAllowedOrigins = value; AdditionalData?.Remove("allowed_origins"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_origins"); else _explicitNullProperties?.Remove("allowed_origins"); } }
