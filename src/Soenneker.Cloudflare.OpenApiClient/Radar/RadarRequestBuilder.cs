@@ -10,6 +10,7 @@ using Soenneker.Cloudflare.OpenApiClient.Radar.Attacks;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Bgp;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Bots;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Ct;
+using Soenneker.Cloudflare.OpenApiClient.Radar.Cves;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Datasets;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Dns;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Email;
@@ -28,6 +29,7 @@ using Soenneker.Cloudflare.OpenApiClient.Radar.Tcp_resets_timeouts;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Tlds;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Traffic_anomalies;
 using Soenneker.Cloudflare.OpenApiClient.Radar.Verified_bots;
+using Soenneker.Cloudflare.OpenApiClient.Radar.Zero_wire;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -79,6 +81,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Radar
         public global::Soenneker.Cloudflare.OpenApiClient.Radar.Ct.CtRequestBuilder Ct
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Radar.Ct.CtRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The cves property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Radar.Cves.CvesRequestBuilder Cves
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Radar.Cves.CvesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The datasets property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Radar.Datasets.DatasetsRequestBuilder Datasets
@@ -169,6 +176,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Radar
         public global::Soenneker.Cloudflare.OpenApiClient.Radar.Verified_bots.Verified_botsRequestBuilder Verified_bots
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Radar.Verified_bots.Verified_botsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The zero_wire property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Radar.Zero_wire.Zero_wireRequestBuilder Zero_wire
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Radar.Zero_wire.Zero_wireRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Radar.RadarRequestBuilder"/> and sets the default values.

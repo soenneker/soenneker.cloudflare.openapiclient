@@ -39,7 +39,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsMitigationAppeal> Appeals { get => _explicitNullValueAppeals; set { _explicitNullValueAppeals = value; AdditionalData?.Remove("appeals"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("appeals"); else _explicitNullProperties?.Remove("appeals"); } }
         private List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsMitigationAppeal> _explicitNullValueAppeals = default!;
 #endif
-        /// <summary>Counter-notice details supporting an appeal.</summary>
+        /// <summary>Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsDmcaCounterNotice? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
@@ -49,7 +49,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsDmcaCounterNotice Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsDmcaCounterNotice _explicitNullValueData = default!;
 #endif
-        /// <summary>Optional explanation for a &quot;content_removed&quot; appeal, such as how the content was removed. Not accepted for other appeal types.</summary>
+        /// <summary>Optional explanation for a &quot;content_removed&quot; appeal, such as how the content was removed, or for a &quot;misclassified&quot; appeal, such as why the report is a mistake. Not accepted for &quot;counter_notice&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Explanation { get => _explicitNullValueExplanation; set { _explicitNullValueExplanation = value; AdditionalData?.Remove("explanation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explanation"); else _explicitNullProperties?.Remove("explanation"); } }
@@ -59,7 +59,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Explanation { get => _explicitNullValueExplanation; set { _explicitNullValueExplanation = value; AdditionalData?.Remove("explanation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explanation"); else _explicitNullProperties?.Remove("explanation"); } }
         private string _explicitNullValueExplanation = default!;
 #endif
-        /// <summary>The type of appeal being submitted.</summary>
+        /// <summary>The type of appeal being submitted. &quot;misclassified&quot; says the report is a mistake (shown as &quot;False positive&quot;).</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType? _explicitNullValueType = default!;
         /// <summary>

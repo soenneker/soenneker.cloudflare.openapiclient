@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.References;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.Tags;
 using Soenneker.Cloudflare.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -22,6 +23,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Appli
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.References.ReferencesRequestBuilder References
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.References.ReferencesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The tags property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.Tags.TagsRequestBuilder Tags
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.Tags.TagsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.ResourceLibrary.Applications.Item.ApplicationsItemRequestBuilder"/> and sets the default values.

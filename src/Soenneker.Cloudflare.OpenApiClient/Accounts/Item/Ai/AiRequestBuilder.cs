@@ -8,6 +8,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.ModelsRequests;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Run;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Tasks;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Tomarkdown;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.V1;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Websearch;
 using System.Collections.Generic;
 using System.IO;
@@ -50,6 +51,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Tomarkdown.TomarkdownRequestBuilder Tomarkdown
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Tomarkdown.TomarkdownRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The v1 property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.V1.V1RequestBuilder V1
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.V1.V1RequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The websearch property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Ai.Websearch.WebsearchRequestBuilder Websearch

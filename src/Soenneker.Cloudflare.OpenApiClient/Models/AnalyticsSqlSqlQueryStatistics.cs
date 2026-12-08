@@ -18,6 +18,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("abr_multiplier") is null) { _explicitNullValueAbrMultiplier = default!; _explicitNullProperties?.Remove("abr_multiplier"); }
+            else if (parseNode.GetChildNode("abr_multiplier") is { } nullNodeAbrMultiplier && nullNodeAbrMultiplier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AbrMultiplier = null;
             if (parseNode.GetChildNode("bytes_read") is null) { _explicitNullValueBytesRead = default!; _explicitNullProperties?.Remove("bytes_read"); }
             else if (parseNode.GetChildNode("bytes_read") is { } nullNodeBytesRead && nullNodeBytesRead.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BytesRead = null;
             if (parseNode.GetChildNode("elapsed_ms") is null) { _explicitNullValueElapsedMs = default!; _explicitNullProperties?.Remove("elapsed_ms"); }
@@ -26,6 +28,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("rows_read") is { } nullNodeRowsRead && nullNodeRowsRead.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RowsRead = null;
         }
 
+        /// <summary>Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope.</summary>
+        public double? AbrMultiplier { get => _explicitNullValueAbrMultiplier; set { _explicitNullValueAbrMultiplier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("abr_multiplier"); else _explicitNullProperties?.Remove("abr_multiplier"); } }
+        private double? _explicitNullValueAbrMultiplier = default!;
         /// <summary>Number of source bytes read while executing the query.</summary>
         public long? BytesRead { get => _explicitNullValueBytesRead; set { _explicitNullValueBytesRead = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bytes_read"); else _explicitNullProperties?.Remove("bytes_read"); } }
         private long? _explicitNullValueBytesRead = default!;
@@ -51,8 +56,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "abr_multiplier", n => { AbrMultiplier = n.GetDoubleValue(); } },
                 { "bytes_read", n => { BytesRead = n.GetLongValue(); } },
                 { "elapsed_ms", n => { ElapsedMs = n.GetLongValue(); } },
                 { "rows_read", n => { RowsRead = n.GetLongValue(); } },
@@ -65,6 +71,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("abr_multiplier", AbrMultiplier);
             writer.WriteLongValue("bytes_read", BytesRead);
             writer.WriteLongValue("elapsed_ms", ElapsedMs);
             writer.WriteLongValue("rows_read", RowsRead);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

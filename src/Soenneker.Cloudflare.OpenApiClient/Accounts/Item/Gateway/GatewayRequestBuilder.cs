@@ -16,6 +16,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Locations;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Logging;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Operations;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Pacfiles;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Profiles;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Proxy_endpoints;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Rules;
 using Soenneker.Cloudflare.OpenApiClient.Models;
@@ -96,6 +97,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Pacfiles.PacfilesRequestBuilder Pacfiles
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Pacfiles.PacfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The profiles property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Profiles.ProfilesRequestBuilder Profiles
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Profiles.ProfilesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The proxy_endpoints property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Gateway.Proxy_endpoints.Proxy_endpointsRequestBuilder Proxy_endpoints
