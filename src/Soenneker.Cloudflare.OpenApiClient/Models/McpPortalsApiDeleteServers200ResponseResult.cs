@@ -184,7 +184,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public McpPortalsApiDeleteServers200ResponseResult()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>

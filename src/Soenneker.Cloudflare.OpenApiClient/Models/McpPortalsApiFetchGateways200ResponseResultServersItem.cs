@@ -206,7 +206,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public McpPortalsApiFetchGateways200ResponseResultServersItem()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>

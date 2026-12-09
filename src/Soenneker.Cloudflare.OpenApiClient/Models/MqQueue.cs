@@ -84,15 +84,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string QueueName { get => _explicitNullValueQueueName; set { _explicitNullValueQueueName = value; AdditionalData?.Remove("queue_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_name"); else _explicitNullProperties?.Remove("queue_name"); } }
         private string _explicitNullValueQueueName = default!;
 #endif
-        /// <summary>The settings property</summary>
+        /// <summary>Delivery and message retention settings for the queue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings? Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings? _explicitNullValueSettings = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed? Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed? _explicitNullValueSettings = default!;
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings _explicitNullValueSettings = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed _explicitNullValueSettings = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueue"/> and sets the default values.
@@ -128,7 +128,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "producers_total_count", n => { ProducersTotalCount = n.GetDoubleValue(); } },
                 { "queue_id", n => { QueueId = n.GetStringValue(); } },
                 { "queue_name", n => { QueueName = n.GetStringValue(); } },
-                { "settings", n => { Settings = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings>(global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings.CreateFromDiscriminatorValue); } },
+                { "settings", n => { Settings = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed>(global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -140,7 +140,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqJurisdiction>("jurisdiction", Jurisdiction);
             writer.WriteStringValue("queue_name", QueueName);
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings>("settings", Settings);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed>("settings", Settings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

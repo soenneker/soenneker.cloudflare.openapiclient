@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
         {
         }
         /// <summary>
-        /// Disables all Managed Transforms.
+        /// Disables all Managed Transforms for a zone.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -57,7 +57,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetches a list of all Managed Transforms.
+        /// Lists the available Managed Transforms for a zone, including their enabled state, grouped by request and response headers.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -81,7 +81,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the status of one or more Managed Transforms.
+        /// Updates the enabled state of one or more Managed Transforms for a zone. Returns the available Managed Transforms and their updated state, grouped by request and response headers.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse"/></returns>
         /// <param name="body">A Managed Transforms patch object. Both fields are optional; only the sections provided will be updated.</param>
@@ -107,7 +107,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedTransformsManagedTransformsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Disables all Managed Transforms.
+        /// Disables all Managed Transforms for a zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
             return requestInfo;
         }
         /// <summary>
-        /// Fetches a list of all Managed Transforms.
+        /// Lists the available Managed Transforms for a zone, including their enabled state, grouped by request and response headers.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -145,7 +145,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Managed_headers
             return requestInfo;
         }
         /// <summary>
-        /// Updates the status of one or more Managed Transforms.
+        /// Updates the enabled state of one or more Managed Transforms for a zone. Returns the available Managed Transforms and their updated state, grouped by request and response headers.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">A Managed Transforms patch object. Both fields are optional; only the sections provided will be updated.</param>

@@ -109,7 +109,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public McpPortalsApiUpdateServersRequest()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>

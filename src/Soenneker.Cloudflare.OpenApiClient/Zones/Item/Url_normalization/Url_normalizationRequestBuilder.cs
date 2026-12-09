@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
         {
         }
         /// <summary>
-        /// Deletes the URL Normalization settings.
+        /// Deletes the URL normalization settings for the zone.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -57,7 +57,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetches the current URL Normalization settings.
+        /// Returns the URL normalization type and scope configured for the zone.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -81,7 +81,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the URL Normalization settings.
+        /// Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare&apos;s baseline URL normalization still applies when the scope is none.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse"/></returns>
         /// <param name="body">A URL Normalization object.</param>
@@ -107,7 +107,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.UrlNormalizationUrlNormalizationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the URL Normalization settings.
+        /// Deletes the URL normalization settings for the zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
             return requestInfo;
         }
         /// <summary>
-        /// Fetches the current URL Normalization settings.
+        /// Returns the URL normalization type and scope configured for the zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -145,7 +145,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item.Url_normalization
             return requestInfo;
         }
         /// <summary>
-        /// Updates the URL Normalization settings.
+        /// Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare&apos;s baseline URL normalization still applies when the scope is none.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">A URL Normalization object.</param>

@@ -76,7 +76,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #endif
         /// <summary>The number of items in the list.</summary>
         public double? NumItems { get; private set; }
-        /// <summary>The number of [filters](/api/resources/filters/) referencing the list.</summary>
+        /// <summary>Deprecated. Always returns 0. This field does not count Rulesets references.</summary>
+        [Obsolete("")]
         public double? NumReferencingFilters { get; private set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ListsList"/> and sets the default values.

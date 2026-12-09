@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
+    /// <summary>
+    /// Delivery and message retention settings for the queue.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class MqQueueSettings : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class MqQueueSettingsComposed : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -28,30 +29,30 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of seconds to delay delivery of all messages to consumers.</summary>
-        public double? DeliveryDelay { get => _explicitNullValueDeliveryDelay; set { _explicitNullValueDeliveryDelay = value; AdditionalData?.Remove("delivery_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_delay"); else _explicitNullProperties?.Remove("delivery_delay"); } }
-        private double? _explicitNullValueDeliveryDelay = default!;
-        /// <summary>Indicates if message delivery to consumers is currently paused.</summary>
+        public int? DeliveryDelay { get => _explicitNullValueDeliveryDelay; set { _explicitNullValueDeliveryDelay = value; AdditionalData?.Remove("delivery_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_delay"); else _explicitNullProperties?.Remove("delivery_delay"); } }
+        private int? _explicitNullValueDeliveryDelay = default!;
+        /// <summary>Indicates if this queue will attempt delivery of messages to any attached consumers.</summary>
         public bool? DeliveryPaused { get => _explicitNullValueDeliveryPaused; set { _explicitNullValueDeliveryPaused = value; AdditionalData?.Remove("delivery_paused"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_paused"); else _explicitNullProperties?.Remove("delivery_paused"); } }
         private bool? _explicitNullValueDeliveryPaused = default!;
-        /// <summary>Number of seconds after which an unconsumed message will be delayed.</summary>
-        public double? MessageRetentionPeriod { get => _explicitNullValueMessageRetentionPeriod; set { _explicitNullValueMessageRetentionPeriod = value; AdditionalData?.Remove("message_retention_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message_retention_period"); else _explicitNullProperties?.Remove("message_retention_period"); } }
-        private double? _explicitNullValueMessageRetentionPeriod = default!;
+        /// <summary>Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.</summary>
+        public int? MessageRetentionPeriod { get => _explicitNullValueMessageRetentionPeriod; set { _explicitNullValueMessageRetentionPeriod = value; AdditionalData?.Remove("message_retention_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message_retention_period"); else _explicitNullProperties?.Remove("message_retention_period"); } }
+        private int? _explicitNullValueMessageRetentionPeriod = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed"/> and sets the default values.
         /// </summary>
-        public MqQueueSettings()
+        public MqQueueSettingsComposed()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettings(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqQueueSettingsComposed(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -61,9 +62,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "delivery_delay", n => { DeliveryDelay = n.GetDoubleValue(); } },
+                { "delivery_delay", n => { DeliveryDelay = n.GetIntValue(); } },
                 { "delivery_paused", n => { DeliveryPaused = n.GetBoolValue(); } },
-                { "message_retention_period", n => { MessageRetentionPeriod = n.GetDoubleValue(); } },
+                { "message_retention_period", n => { MessageRetentionPeriod = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -73,9 +74,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("delivery_delay", DeliveryDelay);
+            writer.WriteIntValue("delivery_delay", DeliveryDelay);
             writer.WriteBoolValue("delivery_paused", DeliveryPaused);
-            writer.WriteDoubleValue("message_retention_period", MessageRetentionPeriod);
+            writer.WriteIntValue("message_retention_period", MessageRetentionPeriod);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
