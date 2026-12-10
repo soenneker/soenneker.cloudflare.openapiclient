@@ -19,8 +19,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("ai_agents") is null) { _explicitNullValueAiAgents = default!; _explicitNullProperties?.Remove("ai_agents"); }
             else if (parseNode.GetChildNode("ai_agents") is { } nullNodeAiAgents && nullNodeAiAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiAgents = null;
-            if (parseNode.GetChildNode("ai_bots_migration_opt_out") is null) { _explicitNullValueAiBotsMigrationOptOut = default!; _explicitNullProperties?.Remove("ai_bots_migration_opt_out"); }
-            else if (parseNode.GetChildNode("ai_bots_migration_opt_out") is { } nullNodeAiBotsMigrationOptOut && nullNodeAiBotsMigrationOptOut.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiBotsMigrationOptOut = null;
             if (parseNode.GetChildNode("ai_bots_protection") is null) { _explicitNullValueAiBotsProtection = default!; _explicitNullProperties?.Remove("ai_bots_protection"); }
             else if (parseNode.GetChildNode("ai_bots_protection") is { } nullNodeAiBotsProtection && nullNodeAiBotsProtection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiBotsProtection = null;
             if (parseNode.GetChildNode("ai_search") is null) { _explicitNullValueAiSearch = default!; _explicitNullProperties?.Remove("ai_search"); }
@@ -67,9 +65,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents AiAgents { get => _explicitNullValueAiAgents; set { _explicitNullValueAiAgents = value; AdditionalData?.Remove("ai_agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_agents"); else _explicitNullProperties?.Remove("ai_agents"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents _explicitNullValueAiAgents = default!;
 #endif
-        /// <summary>Temporary migration flag tracking zones opted out of AI bots managed-rule updates.</summary>
-        public bool? AiBotsMigrationOptOut { get => _explicitNullValueAiBotsMigrationOptOut; set { _explicitNullValueAiBotsMigrationOptOut = value; AdditionalData?.Remove("ai_bots_migration_opt_out"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_bots_migration_opt_out"); else _explicitNullProperties?.Remove("ai_bots_migration_opt_out"); } }
-        private bool? _explicitNullValueAiBotsMigrationOptOut = default!;
         /// <summary>Enable rule to block AI Scrapers and Crawlers.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiBotsProtection? AiBotsProtection { get => _explicitNullValueAiBotsProtection; set { _explicitNullValueAiBotsProtection = value; AdditionalData?.Remove("ai_bots_protection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_bots_protection"); else _explicitNullProperties?.Remove("ai_bots_protection"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiBotsProtection? _explicitNullValueAiBotsProtection = default!;
@@ -134,7 +129,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public BotManagementSbfmLikelyConfig()
         {
             AdditionalData = new Dictionary<string, object>();
-            AiBotsMigrationOptOut = false;
             BotPreferenceSyncEnabled = false;
             IsRobotsTxtManaged = false;
         }
@@ -154,10 +148,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "ai_agents", n => { AiAgents = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents>(global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents.CreateFromDiscriminatorValue); } },
-                { "ai_bots_migration_opt_out", n => { AiBotsMigrationOptOut = n.GetBoolValue(); } },
                 { "ai_bots_protection", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiBotsProtection>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAiBotsProtection = default; _explicitNullProperties?.Remove("ai_bots_protection"); AdditionalData["ai_bots_protection"] = unknown; } else { AiBotsProtection = parsed; AdditionalData.Remove("ai_bots_protection"); } } },
                 { "ai_search", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiSearch>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAiSearch = default; _explicitNullProperties?.Remove("ai_search"); AdditionalData["ai_search"] = unknown; } else { AiSearch = parsed; AdditionalData.Remove("ai_search"); } } },
                 { "ai_training", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiTraining>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAiTraining = default; _explicitNullProperties?.Remove("ai_training"); AdditionalData["ai_training"] = unknown; } else { AiTraining = parsed; AdditionalData.Remove("ai_training"); } } },
@@ -186,7 +179,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiAgents>("ai_agents", AiAgents);
-            writer.WriteBoolValue("ai_bots_migration_opt_out", AiBotsMigrationOptOut);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiBotsProtection>("ai_bots_protection", AiBotsProtection);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiSearch>("ai_search", AiSearch);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BotManagementAiTraining>("ai_training", AiTraining);

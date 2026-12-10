@@ -21,6 +21,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("alert_enabled") is { } nullNodeAlertEnabled && nullNodeAlertEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlertEnabled = null;
             if (parseNode.GetChildNode("alert_rollup_enabled") is null) { _explicitNullValueAlertRollupEnabled = default!; _explicitNullProperties?.Remove("alert_rollup_enabled"); }
             else if (parseNode.GetChildNode("alert_rollup_enabled") is { } nullNodeAlertRollupEnabled && nullNodeAlertRollupEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlertRollupEnabled = null;
+            if (parseNode.GetChildNode("display_json") is null) { _explicitNullValueDisplayJson = default!; _explicitNullProperties?.Remove("display_json"); }
+            else if (parseNode.GetChildNode("display_json") is { } nullNodeDisplayJson && nullNodeDisplayJson.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayJson = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("query_json") is null) { _explicitNullValueQueryJson = default!; _explicitNullProperties?.Remove("query_json"); }
@@ -40,6 +42,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         [Obsolete("")]
         public bool? AlertRollupEnabled { get => _explicitNullValueAlertRollupEnabled; set { _explicitNullValueAlertRollupEnabled = value; AdditionalData?.Remove("alert_rollup_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alert_rollup_enabled"); else _explicitNullProperties?.Remove("alert_rollup_enabled"); } }
         private bool? _explicitNullValueAlertRollupEnabled = default!;
+        /// <summary>Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {&quot;version&quot;:1,&quot;charts&quot;:[&quot;top:ATTACKER&quot;,&quot;time:ATTACKER:APT%2028&quot;]}. At most 16 KB (16,384 bytes).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayJson { get => _explicitNullValueDisplayJson; set { _explicitNullValueDisplayJson = value; AdditionalData?.Remove("display_json"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_json"); else _explicitNullProperties?.Remove("display_json"); } }
+        private string? _explicitNullValueDisplayJson = default!;
+#nullable restore
+#else
+        public string DisplayJson { get => _explicitNullValueDisplayJson; set { _explicitNullValueDisplayJson = value; AdditionalData?.Remove("display_json"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_json"); else _explicitNullProperties?.Remove("display_json"); } }
+        private string _explicitNullValueDisplayJson = default!;
+#endif
         /// <summary>Unique name for the saved query</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -101,10 +113,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "alert_enabled", n => { AlertEnabled = n.GetBoolValue(); } },
                 { "alert_rollup_enabled", n => { AlertRollupEnabled = n.GetBoolValue(); } },
+                { "display_json", n => { DisplayJson = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "query_json", n => { QueryJson = n.GetStringValue(); } },
                 { "rule_enabled", n => { RuleEnabled = n.GetBoolValue(); } },
@@ -120,6 +133,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("alert_enabled", AlertEnabled);
             writer.WriteBoolValue("alert_rollup_enabled", AlertRollupEnabled);
+            writer.WriteStringValue("display_json", DisplayJson);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("query_json", QueryJson);
             writer.WriteBoolValue("rule_enabled", RuleEnabled);

@@ -20,6 +20,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("alias") is null) { _explicitNullValueAlias = default!; _explicitNullProperties?.Remove("alias"); }
             else if (parseNode.GetChildNode("alias") is { } nullNodeAlias && nullNodeAlias.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Alias = null;
+            if (parseNode.GetChildNode("aws_role") is null) { _explicitNullValueAwsRole = default!; _explicitNullProperties?.Remove("aws_role"); }
+            else if (parseNode.GetChildNode("aws_role") is { } nullNodeAwsRole && nullNodeAwsRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AwsRole = null;
             if (parseNode.GetChildNode("default_config") is null) { _explicitNullValueDefaultConfig = default!; _explicitNullProperties?.Remove("default_config"); }
             else if (parseNode.GetChildNode("default_config") is { } nullNodeDefaultConfig && nullNodeDefaultConfig.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultConfig = null;
             if (parseNode.GetChildNode("gateway_id") is null) { _explicitNullValueGatewayId = default!; _explicitNullProperties?.Remove("gateway_id"); }
@@ -53,6 +55,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string Alias { get => _explicitNullValueAlias; set { _explicitNullValueAlias = value; AdditionalData?.Remove("alias"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alias"); else _explicitNullProperties?.Remove("alias"); } }
         private string _explicitNullValueAlias = default!;
+#endif
+        /// <summary>The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole? AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole? _explicitNullValueAwsRole = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole _explicitNullValueAwsRole = default!;
 #endif
         /// <summary>The default_config property</summary>
         public bool? DefaultConfig { get => _explicitNullValueDefaultConfig; set { _explicitNullValueDefaultConfig = value; AdditionalData?.Remove("default_config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_config"); else _explicitNullProperties?.Remove("default_config"); } }
@@ -143,9 +155,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "alias", n => { Alias = n.GetStringValue(); } },
+                { "aws_role", n => { AwsRole = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole.CreateFromDiscriminatorValue); } },
                 { "default_config", n => { DefaultConfig = n.GetBoolValue(); } },
                 { "gateway_id", n => { GatewayId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -166,6 +179,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("alias", Alias);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole>("aws_role", AwsRole);
             writer.WriteBoolValue("default_config", DefaultConfig);
             writer.WriteStringValue("gateway_id", GatewayId);
             writer.WriteStringValue("id", Id);

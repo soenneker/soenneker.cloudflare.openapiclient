@@ -66,7 +66,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>When true, executes the query without persisting the results. Useful for validation or previewing.</summary>
         public bool? Dry { get => _explicitNullValueDry; set { _explicitNullValueDry = value; AdditionalData?.Remove("dry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dry"); else _explicitNullProperties?.Remove("dry"); } }
         private bool? _explicitNullValueDry = default!;
-        /// <summary>Number of time-series buckets. Only used when view is &apos;calculations&apos;. Omit to let the system auto-detect an appropriate granularity.</summary>
+        /// <summary>Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).</summary>
         public double? Granularity { get => _explicitNullValueGranularity; set { _explicitNullValueGranularity = value; AdditionalData?.Remove("granularity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("granularity"); else _explicitNullProperties?.Remove("granularity"); } }
         private double? _explicitNullValueGranularity = default!;
         /// <summary>When true, omits time-series data from the response and returns only aggregated values. Reduces response size when series are not needed.</summary>

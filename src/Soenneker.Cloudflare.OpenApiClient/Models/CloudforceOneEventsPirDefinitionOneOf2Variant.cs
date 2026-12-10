@@ -18,6 +18,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("event_source") is null) { _explicitNullValueEventSource = default!; _explicitNullProperties?.Remove("event_source"); }
+            else if (parseNode.GetChildNode("event_source") is { } nullNodeEventSource && nullNodeEventSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventSource = null;
             if (parseNode.GetChildNode("question") is null) { _explicitNullValueQuestion = default!; _explicitNullProperties?.Remove("question"); }
             else if (parseNode.GetChildNode("question") is { } nullNodeQuestion && nullNodeQuestion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Question = null;
             if (parseNode.GetChildNode("relevance_criteria") is null) { _explicitNullValueRelevanceCriteria = default!; _explicitNullProperties?.Remove("relevance_criteria"); }
@@ -30,6 +32,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
         }
 
+        /// <summary>The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf2EventSource? EventSource { get => _explicitNullValueEventSource; set { _explicitNullValueEventSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_source"); else _explicitNullProperties?.Remove("event_source"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf2EventSource? _explicitNullValueEventSource = default!;
         /// <summary>The question property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +96,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "event_source", n => { EventSource = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf2EventSource>(); } },
                 { "question", n => { Question = n.GetStringValue(); } },
                 { "relevance_criteria", n => { RelevanceCriteria = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "schema_version", n => { SchemaVersion = n.GetDoubleValue(); } },
@@ -106,6 +112,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf2EventSource>("event_source", EventSource);
             writer.WriteStringValue("question", Question);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion>("relevance_criteria", RelevanceCriteria);
             writer.WriteDoubleValue("schema_version", SchemaVersion);

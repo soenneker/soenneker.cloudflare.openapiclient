@@ -27,6 +27,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("custom_threat_feed_id") is null) { _explicitNullValueCustomThreatFeedId = default!; _explicitNullProperties?.Remove("custom_threat_feed_id"); }
             else if (parseNode.GetChildNode("custom_threat_feed_id") is { } nullNodeCustomThreatFeedId && nullNodeCustomThreatFeedId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomThreatFeedId = null;
+            if (parseNode.GetChildNode("display_json") is null) { _explicitNullValueDisplayJson = default!; _explicitNullProperties?.Remove("display_json"); }
+            else if (parseNode.GetChildNode("display_json") is { } nullNodeDisplayJson && nullNodeDisplayJson.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayJson = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
@@ -71,6 +73,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         [Obsolete("")]
         public int? CustomThreatFeedId { get => _explicitNullValueCustomThreatFeedId; set { _explicitNullValueCustomThreatFeedId = value; AdditionalData?.Remove("custom_threat_feed_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_threat_feed_id"); else _explicitNullProperties?.Remove("custom_threat_feed_id"); } }
         private int? _explicitNullValueCustomThreatFeedId = default!;
+        /// <summary>Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {&quot;version&quot;:1,&quot;charts&quot;:[&quot;top:ATTACKER&quot;,&quot;time:ATTACKER:APT%2028&quot;]}. At most 16 KB (16,384 bytes). Null when unset.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayJson { get => _explicitNullValueDisplayJson; set { _explicitNullValueDisplayJson = value; AdditionalData?.Remove("display_json"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_json"); else _explicitNullProperties?.Remove("display_json"); } }
+        private string? _explicitNullValueDisplayJson = default!;
+#nullable restore
+#else
+        public string DisplayJson { get => _explicitNullValueDisplayJson; set { _explicitNullValueDisplayJson = value; AdditionalData?.Remove("display_json"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_json"); else _explicitNullProperties?.Remove("display_json"); } }
+        private string _explicitNullValueDisplayJson = default!;
+#endif
         /// <summary>Unique identifier for the saved query</summary>
         public int? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private int? _explicitNullValueId = default!;
@@ -163,13 +175,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "account_id", n => { AccountId = n.GetIntValue(); } },
                 { "alert_enabled", n => { AlertEnabled = n.GetBoolValue(); } },
                 { "alert_rollup_enabled", n => { AlertRollupEnabled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "custom_threat_feed_id", n => { CustomThreatFeedId = n.GetIntValue(); } },
+                { "display_json", n => { DisplayJson = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "query_json", n => { QueryJson = n.GetStringValue(); } },
@@ -192,6 +205,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("alert_rollup_enabled", AlertRollupEnabled);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteIntValue("custom_threat_feed_id", CustomThreatFeedId);
+            writer.WriteStringValue("display_json", DisplayJson);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("query_json", QueryJson);

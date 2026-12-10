@@ -25,6 +25,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("parent_organization_id") is null) { _explicitNullValueParentOrganizationId = default!; _explicitNullProperties?.Remove("parent_organization_id"); }
+            else if (parseNode.GetChildNode("parent_organization_id") is { } nullNodeParentOrganizationId && nullNodeParentOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentOrganizationId = null;
             if (parseNode.GetChildNode("provisioning_mode") is null) { _explicitNullValueProvisioningMode = default!; _explicitNullProperties?.Remove("provisioning_mode"); }
             else if (parseNode.GetChildNode("provisioning_mode") is { } nullNodeProvisioningMode && nullNodeProvisioningMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProvisioningMode = null;
             if (parseNode.GetChildNode("settings") is null) { _explicitNullValueSettings = default!; _explicitNullProperties?.Remove("settings"); }
@@ -62,6 +64,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>ID of the organization the account is directly attached to. Not included in theLegacyAccount representation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ParentOrganizationId { get => _explicitNullValueParentOrganizationId; set { _explicitNullValueParentOrganizationId = value; AdditionalData?.Remove("parent_organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_organization_id"); else _explicitNullProperties?.Remove("parent_organization_id"); } }
+        private string? _explicitNullValueParentOrganizationId = default!;
+#nullable restore
+#else
+        public string ParentOrganizationId { get => _explicitNullValueParentOrganizationId; set { _explicitNullValueParentOrganizationId = value; AdditionalData?.Remove("parent_organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_organization_id"); else _explicitNullProperties?.Remove("parent_organization_id"); } }
+        private string _explicitNullValueParentOrganizationId = default!;
 #endif
         /// <summary>The provisioning_mode property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AssistedProvisioningMode? ProvisioningMode { get => _explicitNullValueProvisioningMode; set { _explicitNullValueProvisioningMode = value; AdditionalData?.Remove("provisioning_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provisioning_mode"); else _explicitNullProperties?.Remove("provisioning_mode"); } }
@@ -112,12 +124,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "created_on", n => { CreatedOn = n.GetDateTimeOffsetValue(); } },
                 { "enterprise_provisioning_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountEnterpriseProvisioningStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEnterpriseProvisioningStatus = default; _explicitNullProperties?.Remove("enterprise_provisioning_status"); AdditionalData["enterprise_provisioning_status"] = unknown; } else { EnterpriseProvisioningStatus = parsed; AdditionalData.Remove("enterprise_provisioning_status"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "parent_organization_id", n => { ParentOrganizationId = n.GetStringValue(); } },
                 { "provisioning_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AssistedProvisioningMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProvisioningMode = default; _explicitNullProperties?.Remove("provisioning_mode"); AdditionalData["provisioning_mode"] = unknown; } else { ProvisioningMode = parsed; AdditionalData.Remove("provisioning_mode"); } } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountSettings>(global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountSettings.CreateFromDiscriminatorValue); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountTagsProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountTagsProperty.CreateFromDiscriminatorValue); } },
@@ -135,6 +148,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountEnterpriseProvisioningStatus>("enterprise_provisioning_status", EnterpriseProvisioningStatus);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("parent_organization_id", ParentOrganizationId);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AssistedProvisioningMode>("provisioning_mode", ProvisioningMode);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountSettings>("settings", Settings);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OrganizationsAccountTagsProperty>("tags", Tags);

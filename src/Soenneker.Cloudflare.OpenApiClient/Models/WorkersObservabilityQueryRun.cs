@@ -67,7 +67,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether this was a dry run (results not persisted).</summary>
         public bool? Dry { get => _explicitNullValueDry; set { _explicitNullValueDry = value; AdditionalData?.Remove("dry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dry"); else _explicitNullProperties?.Remove("dry"); } }
         private bool? _explicitNullValueDry = default!;
-        /// <summary>Number of time-series buckets used for the query. Higher values produce more detailed series data.</summary>
+        /// <summary>Time-series bucket size in milliseconds used for the query.</summary>
         public double? Granularity { get => _explicitNullValueGranularity; set { _explicitNullValueGranularity = value; AdditionalData?.Remove("granularity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("granularity"); else _explicitNullProperties?.Remove("granularity"); } }
         private double? _explicitNullValueGranularity = default!;
         /// <summary>Unique identifier for this query run.</summary>

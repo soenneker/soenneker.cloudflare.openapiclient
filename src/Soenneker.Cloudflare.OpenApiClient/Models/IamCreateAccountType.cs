@@ -3,9 +3,8 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
-    /// <summary>the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.</summary>
+    /// <summary>The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    [Obsolete("")]
     public enum IamCreateAccountType
     {
         [EnumMember(Value = "standard")]

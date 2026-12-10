@@ -240,7 +240,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostPdfRequestWaitForSelector WaitForSelector { get => _explicitNullValueWaitForSelector; set { _explicitNullValueWaitForSelector = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitForSelector"); else _explicitNullProperties?.Remove("waitForSelector"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostPdfRequestWaitForSelector _explicitNullValueWaitForSelector = default!;
 #endif
-        /// <summary>Waits for a specified timeout before continuing.</summary>
+        /// <summary>Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.</summary>
         public double? WaitForTimeout { get => _explicitNullValueWaitForTimeout; set { _explicitNullValueWaitForTimeout = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitForTimeout"); else _explicitNullProperties?.Remove("waitForTimeout"); } }
         private double? _explicitNullValueWaitForTimeout = default!;
         /// <summary>

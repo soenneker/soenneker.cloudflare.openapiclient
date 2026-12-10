@@ -21,6 +21,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("additional_criteria") is { } nullNodeAdditionalCriteria && nullNodeAdditionalCriteria.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalCriteria = null;
             if (parseNode.GetChildNode("criterion_selections") is null) { _explicitNullValueCriterionSelections = default!; _explicitNullProperties?.Remove("criterion_selections"); }
             else if (parseNode.GetChildNode("criterion_selections") is { } nullNodeCriterionSelections && nullNodeCriterionSelections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CriterionSelections = null;
+            if (parseNode.GetChildNode("event_source") is null) { _explicitNullValueEventSource = default!; _explicitNullProperties?.Remove("event_source"); }
+            else if (parseNode.GetChildNode("event_source") is { } nullNodeEventSource && nullNodeEventSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventSource = null;
             if (parseNode.GetChildNode("mode") is null) { _explicitNullValueMode = default!; _explicitNullProperties?.Remove("mode"); }
             else if (parseNode.GetChildNode("mode") is { } nullNodeMode && nullNodeMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mode = null;
             if (parseNode.GetChildNode("question") is null) { _explicitNullValueQuestion = default!; _explicitNullProperties?.Remove("question"); }
@@ -55,6 +57,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1CriterionSelections CriterionSelections { get => _explicitNullValueCriterionSelections; set { _explicitNullValueCriterionSelections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("criterion_selections"); else _explicitNullProperties?.Remove("criterion_selections"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1CriterionSelections _explicitNullValueCriterionSelections = default!;
 #endif
+        /// <summary>The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1EventSource? EventSource { get => _explicitNullValueEventSource; set { _explicitNullValueEventSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_source"); else _explicitNullProperties?.Remove("event_source"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1EventSource? _explicitNullValueEventSource = default!;
         /// <summary>The mode property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedMode? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedMode? _explicitNullValueMode = default!;
@@ -117,10 +122,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "additional_criteria", n => { AdditionalCriteria = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "criterion_selections", n => { CriterionSelections = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1CriterionSelections>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1CriterionSelections.CreateFromDiscriminatorValue); } },
+                { "event_source", n => { EventSource = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1EventSource>(); } },
                 { "mode", n => { Mode = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedMode>(); } },
                 { "question", n => { Question = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1Question>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1Question.CreateFromDiscriminatorValue); } },
                 { "schema_version", n => { SchemaVersion = n.GetDoubleValue(); } },
@@ -138,6 +144,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirRelevanceCriterion>("additional_criteria", AdditionalCriteria);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1CriterionSelections>("criterion_selections", CriterionSelections);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1EventSource>("event_source", EventSource);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ManagedMode>("mode", Mode);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirDefinitionOneOf1Question>("question", Question);
             writer.WriteDoubleValue("schema_version", SchemaVersion);

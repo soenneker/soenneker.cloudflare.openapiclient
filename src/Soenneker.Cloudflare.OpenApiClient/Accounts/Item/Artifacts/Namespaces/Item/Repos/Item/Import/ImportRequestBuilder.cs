@@ -47,6 +47,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport409Response">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport413Response">When receiving a 413 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport422Response">When receiving a 422 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport429Response">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport500Response">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport502Response">When receiving a 502 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport503Response">When receiving a 503 status code</exception>
@@ -71,6 +72,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.
                 { "409", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport409Response.CreateFromDiscriminatorValue },
                 { "413", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport413Response.CreateFromDiscriminatorValue },
                 { "422", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport422Response.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport429Response.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport500Response.CreateFromDiscriminatorValue },
                 { "502", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport502Response.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Cloudflare.OpenApiClient.Models.ArtifactsReposImport503Response.CreateFromDiscriminatorValue },

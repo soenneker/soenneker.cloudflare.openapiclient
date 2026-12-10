@@ -26,6 +26,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("image") is null) { _explicitNullValueImage = default!; _explicitNullProperties?.Remove("image"); }
             else if (parseNode.GetChildNode("image") is { } nullNodeImage && nullNodeImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Image = null;
+            if (parseNode.GetChildNode("last_termination") is null) { _explicitNullValueLastTermination = default!; _explicitNullProperties?.Remove("last_termination"); }
+            else if (parseNode.GetChildNode("last_termination") is { } nullNodeLastTermination && nullNodeLastTermination.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastTermination = null;
             if (parseNode.GetChildNode("location") is null) { _explicitNullValueLocation = default!; _explicitNullProperties?.Remove("location"); }
             else if (parseNode.GetChildNode("location") is { } nullNodeLocation && nullNodeLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Location = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
@@ -77,6 +79,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string Image { get => _explicitNullValueImage; set { _explicitNullValueImage = value; AdditionalData?.Remove("image"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image"); else _explicitNullProperties?.Remove("image"); } }
         private string _explicitNullValueImage = default!;
+#endif
+        /// <summary>The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination? LastTermination { get => _explicitNullValueLastTermination; set { _explicitNullValueLastTermination = value; AdditionalData?.Remove("last_termination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_termination"); else _explicitNullProperties?.Remove("last_termination"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination? _explicitNullValueLastTermination = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination LastTermination { get => _explicitNullValueLastTermination; set { _explicitNullValueLastTermination = value; AdditionalData?.Remove("last_termination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_termination"); else _explicitNullProperties?.Remove("last_termination"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination _explicitNullValueLastTermination = default!;
 #endif
         /// <summary>The location of the instance&apos;s current container placement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -141,12 +153,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "application_id", n => { ApplicationId = n.GetStringValue(); } },
                 { "configuration", n => { Configuration = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceConfiguration>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceConfiguration.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
+                { "last_termination", n => { LastTermination = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination.CreateFromDiscriminatorValue); } },
                 { "location", n => { Location = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceLocation>(global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceLocation.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
@@ -164,6 +177,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceConfiguration>("configuration", Configuration);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("image", Image);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceTermination>("last_termination", LastTermination);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CcContainerInstanceLocation>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("started_at", StartedAt);

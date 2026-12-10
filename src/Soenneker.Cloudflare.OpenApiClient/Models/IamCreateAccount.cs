@@ -42,8 +42,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`.</summary>
         public bool? Standalone { get => _explicitNullValueStandalone; set { _explicitNullValueStandalone = value; AdditionalData?.Remove("standalone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("standalone"); else _explicitNullProperties?.Remove("standalone"); } }
         private bool? _explicitNullValueStandalone = default!;
-        /// <summary>the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.</summary>
-        [Obsolete("")]
+        /// <summary>The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.IamCreateAccountType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.IamCreateAccountType? _explicitNullValueType = default!;
         /// <summary>Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/.</summary>

@@ -23,6 +23,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("configuration_version") is { } nullNodeConfigurationVersion && nullNodeConfigurationVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfigurationVersion = null;
             if (parseNode.GetChildNode("ha_mode") is null) { _explicitNullValueHaMode = default!; _explicitNullProperties?.Remove("ha_mode"); }
             else if (parseNode.GetChildNode("ha_mode") is { } nullNodeHaMode && nullNodeHaMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HaMode = null;
+            if (parseNode.GetChildNode("nat_mode") is null) { _explicitNullValueNatMode = default!; _explicitNullProperties?.Remove("nat_mode"); }
+            else if (parseNode.GetChildNode("nat_mode") is { } nullNodeNatMode && nullNodeNatMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NatMode = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -45,6 +47,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshHaMode? HaMode { get => _explicitNullValueHaMode; set { _explicitNullValueHaMode = value; AdditionalData?.Remove("ha_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ha_mode"); else _explicitNullProperties?.Remove("ha_mode"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshHaMode? _explicitNullValueHaMode = default!;
+        /// <summary>Whether source NAT is enabled.</summary>
+        public bool? NatMode { get => _explicitNullValueNatMode; set { _explicitNullValueNatMode = value; AdditionalData?.Remove("nat_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nat_mode"); else _explicitNullProperties?.Remove("nat_mode"); } }
+        private bool? _explicitNullValueNatMode = default!;
         /// <summary>UUID of the tunnel.</summary>
         public Guid? TunnelId { get; private set; }
         /// <summary>Timestamp of the last update. Null if never updated.</summary>
@@ -72,12 +77,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "config", n => { Config = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseConfig>(global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseConfig.CreateFromDiscriminatorValue); } },
                 { "configuration_version", n => { ConfigurationVersion = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "ha_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshHaMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHaMode = default; _explicitNullProperties?.Remove("ha_mode"); AdditionalData["ha_mode"] = unknown; } else { HaMode = parsed; AdditionalData.Remove("ha_mode"); } } },
+                { "nat_mode", n => { NatMode = n.GetBoolValue(); } },
                 { "tunnel_id", n => { TunnelId = n.GetGuidValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -92,6 +98,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseConfig>("config", Config);
             writer.WriteIntValue("configuration_version", ConfigurationVersion);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshHaMode>("ha_mode", HaMode);
+            writer.WriteBoolValue("nat_mode", NatMode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.C
         {
         }
         /// <summary>
-        /// Gets the high-availability configuration for a Mesh node.
+        /// Gets the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +58,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.C
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds or updates the high-availability configuration for a Mesh node.
+        /// Adds or updates the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle"/></returns>
         /// <param name="body">The request body</param>
@@ -84,7 +84,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.C
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelMeshConfigurationResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the high-availability configuration for a Mesh node.
+        /// Gets the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -103,7 +103,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Warp_connector.Item.C
             return requestInfo;
         }
         /// <summary>
-        /// Adds or updates the high-availability configuration for a Mesh node.
+        /// Adds or updates the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

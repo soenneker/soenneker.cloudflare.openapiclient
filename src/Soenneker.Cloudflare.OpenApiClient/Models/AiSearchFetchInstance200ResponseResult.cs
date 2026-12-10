@@ -67,6 +67,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("rewrite_query") is { } nullNodeRewriteQuery && nullNodeRewriteQuery.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RewriteQuery = null;
             if (parseNode.GetChildNode("score_threshold") is null) { _explicitNullValueScoreThreshold = default!; _explicitNullProperties?.Remove("score_threshold"); }
             else if (parseNode.GetChildNode("score_threshold") is { } nullNodeScoreThreshold && nullNodeScoreThreshold.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScoreThreshold = null;
+            if (parseNode.GetChildNode("search_for_agents") is null) { _explicitNullValueSearchForAgents = default!; _explicitNullProperties?.Remove("search_for_agents"); }
+            else if (parseNode.GetChildNode("search_for_agents") is { } nullNodeSearchForAgents && nullNodeSearchForAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchForAgents = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
             if (parseNode.GetChildNode("source_params") is null) { _explicitNullValueSourceParams = default!; _explicitNullProperties?.Remove("source_params"); }
@@ -281,6 +283,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.</summary>
         public double? ScoreThreshold { get => _explicitNullValueScoreThreshold; set { _explicitNullValueScoreThreshold = value; AdditionalData?.Remove("score_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("score_threshold"); else _explicitNullProperties?.Remove("score_threshold"); } }
         private double? _explicitNullValueScoreThreshold = default!;
+        /// <summary>Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server&apos;s current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents? SearchForAgents { get => _explicitNullValueSearchForAgents; set { _explicitNullValueSearchForAgents = value; AdditionalData?.Remove("search_for_agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_for_agents"); else _explicitNullProperties?.Remove("search_for_agents"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents? _explicitNullValueSearchForAgents = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents SearchForAgents { get => _explicitNullValueSearchForAgents; set { _explicitNullValueSearchForAgents = value; AdditionalData?.Remove("search_for_agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_for_agents"); else _explicitNullProperties?.Remove("search_for_agents"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents _explicitNullValueSearchForAgents = default!;
+#endif
         /// <summary>The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -354,7 +366,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(39)
+            return new Dictionary<string, Action<IParseNode>>(40)
             {
                 { "ai_gateway_id", n => { AiGatewayId = n.GetStringValue(); } },
                 { "ai_search_model", n => { AiSearchModel = n.GetStringValue(); } },
@@ -389,6 +401,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "rewrite_model", n => { RewriteModel = n.GetStringValue(); } },
                 { "rewrite_query", n => { RewriteQuery = n.GetBoolValue(); } },
                 { "score_threshold", n => { ScoreThreshold = n.GetDoubleValue(); } },
+                { "search_for_agents", n => { SearchForAgents = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents>(global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "source_params", n => { SourceParams = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSourceParams>(global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSourceParams.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -429,6 +442,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("rewrite_model", RewriteModel);
             writer.WriteBoolValue("rewrite_query", RewriteQuery);
             writer.WriteDoubleValue("score_threshold", ScoreThreshold);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSearchForAgents>("search_for_agents", SearchForAgents);
             writer.WriteStringValue("source", Source);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AiSearchFetchInstance200ResponseResultSourceParams>("source_params", SourceParams);
             writer.WriteIntValue("sync_interval", SyncInterval);
