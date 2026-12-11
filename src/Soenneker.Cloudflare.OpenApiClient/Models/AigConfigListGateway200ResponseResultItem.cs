@@ -203,9 +203,17 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Maximum number of retry attempts for failed requests (1-5)</summary>
         public int? RetryMaxAttempts { get => _explicitNullValueRetryMaxAttempts; set { _explicitNullValueRetryMaxAttempts = value; AdditionalData?.Remove("retry_max_attempts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry_max_attempts"); else _explicitNullProperties?.Remove("retry_max_attempts"); } }
         private int? _explicitNullValueRetryMaxAttempts = default!;
-        /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`.</summary>
+        /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. Set on create only. Without it, a new gateway gets the account&apos;s default. `internal_id` is not available to every account yet.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemSecretNameFormat? SecretNameFormat { get => _explicitNullValueSecretNameFormat; set { _explicitNullValueSecretNameFormat = value; AdditionalData?.Remove("secret_name_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_name_format"); else _explicitNullProperties?.Remove("secret_name_format"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemSecretNameFormat? _explicitNullValueSecretNameFormat = default!;
+        /// <summary>What every Secrets Store secret name this gateway reads starts with: `&lt;id&gt;_` on `secret_name_format` `id`, `cf-aig-&lt;internal_id&gt;-` on `internal_id`. The rest of a name also depends on `secret_name_format`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecretNamePrefix { get; private set; }
+#nullable restore
+#else
+        public string SecretNamePrefix { get; private set; }
+#endif
         /// <summary>The spend_limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -265,7 +273,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(33)
+            return new Dictionary<string, Action<IParseNode>>(34)
             {
                 { "authentication", n => { Authentication = n.GetBoolValue(); } },
                 { "byok_only", n => { ByokOnly = n.GetBoolValue(); } },
@@ -295,6 +303,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "retry_delay", n => { RetryDelay = n.GetIntValue(); } },
                 { "retry_max_attempts", n => { RetryMaxAttempts = n.GetIntValue(); } },
                 { "secret_name_format", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemSecretNameFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecretNameFormat = default; _explicitNullProperties?.Remove("secret_name_format"); AdditionalData["secret_name_format"] = unknown; } else { SecretNameFormat = parsed; AdditionalData.Remove("secret_name_format"); } } },
+                { "secret_name_prefix", n => { SecretNamePrefix = n.GetStringValue(); } },
                 { "spend_limits", n => { SpendLimits = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemSpendLimits>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemSpendLimits.CreateFromDiscriminatorValue); } },
                 { "store_id", n => { StoreId = n.GetStringValue(); } },
                 { "stripe", n => { Stripe = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemStripe>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListGateway200ResponseResultItemStripe.CreateFromDiscriminatorValue); } },

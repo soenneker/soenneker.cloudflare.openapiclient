@@ -95,7 +95,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The modified_at property</summary>
         public DateTimeOffset? ModifiedAt { get => _explicitNullValueModifiedAt; set { _explicitNullValueModifiedAt = value; AdditionalData?.Remove("modified_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modified_at"); else _explicitNullProperties?.Remove("modified_at"); } }
         private DateTimeOffset? _explicitNullValueModifiedAt = default!;
-        /// <summary>The provider_slug property</summary>
+        /// <summary>The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider&apos;s keys are stored under its `id`, not `custom-&lt;slug&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProviderSlug { get => _explicitNullValueProviderSlug; set { _explicitNullValueProviderSlug = value; AdditionalData?.Remove("provider_slug"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider_slug"); else _explicitNullProperties?.Remove("provider_slug"); } }
@@ -120,6 +120,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string SecretId { get => _explicitNullValueSecretId; set { _explicitNullValueSecretId = value; AdditionalData?.Remove("secret_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_id"); else _explicitNullProperties?.Remove("secret_id"); } }
         private string _explicitNullValueSecretId = default!;
+#endif
+        /// <summary>The name of the Secrets Store secret the gateway reads this config&apos;s key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecretName { get; private set; }
+#nullable restore
+#else
+        public string SecretName { get; private set; }
 #endif
         /// <summary>The secret_preview property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -155,7 +163,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "alias", n => { Alias = n.GetStringValue(); } },
                 { "aws_role", n => { AwsRole = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigListProviders200ResponseResultItemAwsRole.CreateFromDiscriminatorValue); } },
@@ -168,6 +176,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "rate_limit", n => { RateLimit = n.GetDoubleValue(); } },
                 { "rate_limit_period", n => { RateLimitPeriod = n.GetDoubleValue(); } },
                 { "secret_id", n => { SecretId = n.GetStringValue(); } },
+                { "secret_name", n => { SecretName = n.GetStringValue(); } },
                 { "secret_preview", n => { SecretPreview = n.GetStringValue(); } },
             };
         }

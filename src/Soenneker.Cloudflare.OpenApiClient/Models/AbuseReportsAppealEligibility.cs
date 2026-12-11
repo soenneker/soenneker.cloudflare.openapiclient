@@ -17,6 +17,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allowed_types") is null) { _explicitNullValueAllowedTypes = default!; _explicitNullProperties?.Remove("allowed_types"); }
+            else if (parseNode.GetChildNode("allowed_types") is { } nullNodeAllowedTypes && nullNodeAllowedTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedTypes = null;
             if (parseNode.GetChildNode("appealable") is null) { _explicitNullValueAppealable = default!; _explicitNullProperties?.Remove("appealable"); }
             else if (parseNode.GetChildNode("appealable") is { } nullNodeAppealable && nullNodeAppealable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Appealable = null;
             if (parseNode.GetChildNode("appeal_count") is null) { _explicitNullValueAppealCount = default!; _explicitNullProperties?.Remove("appeal_count"); }
@@ -35,6 +37,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType?>? AllowedTypes { get => _explicitNullValueAllowedTypes; set { _explicitNullValueAllowedTypes = value; AdditionalData?.Remove("allowed_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_types"); else _explicitNullProperties?.Remove("allowed_types"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType?>? _explicitNullValueAllowedTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType?> AllowedTypes { get => _explicitNullValueAllowedTypes; set { _explicitNullValueAllowedTypes = value; AdditionalData?.Remove("allowed_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_types"); else _explicitNullProperties?.Remove("allowed_types"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType?> _explicitNullValueAllowedTypes = default!;
+#endif
         /// <summary>Whether the report can currently be appealed under the policy applied to it.</summary>
         public bool? Appealable { get => _explicitNullValueAppealable; set { _explicitNullValueAppealable = value; AdditionalData?.Remove("appealable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("appealable"); else _explicitNullProperties?.Remove("appealable"); } }
         private bool? _explicitNullValueAppealable = default!;
@@ -79,8 +91,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "allowed_types", n => { AllowedTypes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType>()?.AsList(); } },
                 { "appeal_count", n => { AppealCount = n.GetIntValue(); } },
                 { "appealable", n => { Appealable = n.GetBoolValue(); } },
                 { "has_appealable_mitigations", n => { HasAppealableMitigations = n.GetBoolValue(); } },
@@ -97,6 +110,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.AbuseReportsAppealType>("allowed_types", AllowedTypes);
             writer.WriteBoolValue("appealable", Appealable);
             writer.WriteIntValue("appeal_count", AppealCount);
             writer.WriteBoolValue("has_appealable_mitigations", HasAppealableMitigations);

@@ -17,13 +17,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("system_extensions") is null) { _explicitNullValueSystemExtensions = default!; _explicitNullProperties?.Remove("system_extensions"); }
+            else if (parseNode.GetChildNode("system_extensions") is { } nullNodeSystemExtensions && nullNodeSystemExtensions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SystemExtensions = null;
             if (parseNode.GetChildNode("update_window_days") is null) { _explicitNullValueUpdateWindowDays = default!; _explicitNullProperties?.Remove("update_window_days"); }
             else if (parseNode.GetChildNode("update_window_days") is { } nullNodeUpdateWindowDays && nullNodeUpdateWindowDays.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateWindowDays = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Number of days that the antivirus should be updated within.</summary>
+        /// <summary>System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem>? SystemExtensions { get => _explicitNullValueSystemExtensions; set { _explicitNullValueSystemExtensions = value; AdditionalData?.Remove("system_extensions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system_extensions"); else _explicitNullProperties?.Remove("system_extensions"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem>? _explicitNullValueSystemExtensions = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem> SystemExtensions { get => _explicitNullValueSystemExtensions; set { _explicitNullValueSystemExtensions = value; AdditionalData?.Remove("system_extensions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system_extensions"); else _explicitNullProperties?.Remove("system_extensions"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem> _explicitNullValueSystemExtensions = default!;
+#endif
+        /// <summary>Number of days that the antivirus should be updated within. Windows only.</summary>
         public double? UpdateWindowDays { get => _explicitNullValueUpdateWindowDays; set { _explicitNullValueUpdateWindowDays = value; AdditionalData?.Remove("update_window_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_window_days"); else _explicitNullProperties?.Remove("update_window_days"); } }
         private double? _explicitNullValueUpdateWindowDays = default!;
         /// <summary>
@@ -51,6 +63,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "system_extensions", n => { SystemExtensions = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "update_window_days", n => { UpdateWindowDays = n.GetDoubleValue(); } },
             };
         }
@@ -61,6 +74,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.TeamsDevicesAntivirusInputRequestSystemExtensionsItem>("system_extensions", SystemExtensions);
             writer.WriteDoubleValue("update_window_days", UpdateWindowDays);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

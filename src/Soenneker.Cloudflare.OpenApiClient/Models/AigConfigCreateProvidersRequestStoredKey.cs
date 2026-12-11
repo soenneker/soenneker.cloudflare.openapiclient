@@ -46,7 +46,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The default_config property</summary>
         public bool? DefaultConfig { get => _explicitNullValueDefaultConfig; set { _explicitNullValueDefaultConfig = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_config"); else _explicitNullProperties?.Remove("default_config"); } }
         private bool? _explicitNullValueDefaultConfig = default!;
-        /// <summary>The provider_slug property</summary>
+        /// <summary>The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider&apos;s keys are stored under its `id`, not `custom-&lt;slug&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProviderSlug { get => _explicitNullValueProviderSlug; set { _explicitNullValueProviderSlug = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider_slug"); else _explicitNullProperties?.Remove("provider_slug"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The rate_limit_period property</summary>
         public double? RateLimitPeriod { get => _explicitNullValueRateLimitPeriod; set { _explicitNullValueRateLimitPeriod = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rate_limit_period"); else _explicitNullProperties?.Remove("rate_limit_period"); } }
         private double? _explicitNullValueRateLimitPeriod = default!;
-        /// <summary>Provider API key to store in the Secrets Store configured on the gateway.</summary>
+        /// <summary>Provider API key to store in the Secrets Store configured on the gateway, under the name the response&apos;s `secret_name` gives. Omit it to use a secret already stored under that name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }

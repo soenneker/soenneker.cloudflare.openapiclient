@@ -32,6 +32,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_used_in_create") is { } nullNodeIsUsedInCreate && nullNodeIsUsedInCreate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsUsedInCreate = null;
             if (parseNode.GetChildNode("is_used_in_update") is null) { _explicitNullValueIsUsedInUpdate = default!; _explicitNullProperties?.Remove("is_used_in_update"); }
             else if (parseNode.GetChildNode("is_used_in_update") is { } nullNodeIsUsedInUpdate && nullNodeIsUsedInUpdate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsUsedInUpdate = null;
+            if (parseNode.GetChildNode("is_used_in_use_case_update") is null) { _explicitNullValueIsUsedInUseCaseUpdate = default!; _explicitNullProperties?.Remove("is_used_in_use_case_update"); }
+            else if (parseNode.GetChildNode("is_used_in_use_case_update") is { } nullNodeIsUsedInUseCaseUpdate && nullNodeIsUsedInUseCaseUpdate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsUsedInUseCaseUpdate = null;
             if (parseNode.GetChildNode("parameters") is null) { _explicitNullValueParameters = default!; _explicitNullProperties?.Remove("parameters"); }
             else if (parseNode.GetChildNode("parameters") is { } nullNodeParameters && nullNodeParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parameters = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
@@ -91,6 +93,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether this step is shown when fixing an existing integration&apos;s credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field).</summary>
         public bool? IsUsedInUpdate { get => _explicitNullValueIsUsedInUpdate; set { _explicitNullValueIsUsedInUpdate = value; AdditionalData?.Remove("is_used_in_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_used_in_update"); else _explicitNullProperties?.Remove("is_used_in_update"); } }
         private bool? _explicitNullValueIsUsedInUpdate = default!;
+        /// <summary>Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product).</summary>
+        public bool? IsUsedInUseCaseUpdate { get => _explicitNullValueIsUsedInUseCaseUpdate; set { _explicitNullValueIsUsedInUseCaseUpdate = value; AdditionalData?.Remove("is_used_in_use_case_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_used_in_use_case_update"); else _explicitNullProperties?.Remove("is_used_in_use_case_update"); } }
+        private bool? _explicitNullValueIsUsedInUseCaseUpdate = default!;
         /// <summary>Component parameters (for component type).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,7 +142,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "component_id", n => { ComponentId = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -146,6 +151,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "is_required", n => { IsRequired = n.GetBoolValue(); } },
                 { "is_used_in_create", n => { IsUsedInCreate = n.GetBoolValue(); } },
                 { "is_used_in_update", n => { IsUsedInUpdate = n.GetBoolValue(); } },
+                { "is_used_in_use_case_update", n => { IsUsedInUseCaseUpdate = n.GetBoolValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneSetupFlowStepParametersProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.OneSetupFlowStepParametersProperty.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneSetupFlowStepType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
@@ -165,6 +171,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("is_required", IsRequired);
             writer.WriteBoolValue("is_used_in_create", IsUsedInCreate);
             writer.WriteBoolValue("is_used_in_update", IsUsedInUpdate);
+            writer.WriteBoolValue("is_used_in_use_case_update", IsUsedInUseCaseUpdate);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneSetupFlowStepParametersProperty>("parameters", Parameters);
             writer.WriteStringValue("title", Title);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneSetupFlowStepType>("type", Type);

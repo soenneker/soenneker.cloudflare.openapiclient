@@ -9,7 +9,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AiSecuritySettingsPut4XxResponseErrors : global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleApiResponseCommonFailure3Errors, IParsable
+    public partial class AiSecuritySettingsPut4XxResponseErrors : global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicApiResponseCommonFailure3Errors, IParsable
     #pragma warning restore CS1591
     {
         // Track explicitly assigned nulls separately from absent properties.

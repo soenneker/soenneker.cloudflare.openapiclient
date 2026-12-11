@@ -26,12 +26,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Custom topic categories for AI Security for Apps content detection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic>? Topics { get => _explicitNullValueTopics; set { _explicitNullValueTopics = value; AdditionalData?.Remove("topics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("topics"); else _explicitNullProperties?.Remove("topics"); } }
-        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic>? _explicitNullValueTopics = default!;
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic>? Topics { get => _explicitNullValueTopics; set { _explicitNullValueTopics = value; AdditionalData?.Remove("topics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("topics"); else _explicitNullProperties?.Remove("topics"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic>? _explicitNullValueTopics = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic> Topics { get => _explicitNullValueTopics; set { _explicitNullValueTopics = value; AdditionalData?.Remove("topics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("topics"); else _explicitNullProperties?.Remove("topics"); } }
-        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic> _explicitNullValueTopics = default!;
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic> Topics { get => _explicitNullValueTopics; set { _explicitNullValueTopics = value; AdditionalData?.Remove("topics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("topics"); else _explicitNullProperties?.Remove("topics"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic> _explicitNullValueTopics = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AiSecurityCustomTopicsGet4XxResponseResult"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "topics", n => { Topics = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic>(global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "topics", n => { Topics = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic>(global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WafProductApiBundleCustomTopic>("topics", Topics);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.WadPublicCustomTopic>("topics", Topics);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
