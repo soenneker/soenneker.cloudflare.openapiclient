@@ -29,6 +29,7 @@ using Soenneker.Cloudflare.OpenApiClient.Tenants;
 using Soenneker.Cloudflare.OpenApiClient.User;
 using Soenneker.Cloudflare.OpenApiClient.V1;
 using Soenneker.Cloudflare.OpenApiClient.V2;
+using Soenneker.Cloudflare.OpenApiClient.Versions;
 using Soenneker.Cloudflare.OpenApiClient.Workers;
 using Soenneker.Cloudflare.OpenApiClient.Zones;
 using System.Collections.Generic;
@@ -152,6 +153,11 @@ namespace Soenneker.Cloudflare.OpenApiClient
         public global::Soenneker.Cloudflare.OpenApiClient.V2.V2RequestBuilder V2
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.V2.V2RequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The versions property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Versions.VersionsRequestBuilder Versions
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Versions.VersionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The workers property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Workers.WorkersRequestBuilder Workers

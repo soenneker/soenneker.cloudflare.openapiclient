@@ -42,7 +42,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The content type header to set with the error response.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsServeErrorContentType? ContentType { get => _explicitNullValueContentType; set { _explicitNullValueContentType = value; AdditionalData?.Remove("content_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content_type"); else _explicitNullProperties?.Remove("content_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsServeErrorContentType? _explicitNullValueContentType = default!;
-        /// <summary>Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.</summary>
+        /// <summary>Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsResponseHeader>? Headers { get => _explicitNullValueHeaders; set { _explicitNullValueHeaders = value; AdditionalData?.Remove("headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headers"); else _explicitNullProperties?.Remove("headers"); } }

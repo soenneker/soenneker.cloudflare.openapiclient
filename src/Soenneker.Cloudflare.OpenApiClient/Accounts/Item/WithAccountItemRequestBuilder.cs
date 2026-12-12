@@ -24,6 +24,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Billing;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Botnet_feed;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrandProtection;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserExtension;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Builds;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Bulk;
@@ -249,6 +250,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserExtension.BrowserExtensionRequestBuilder BrowserExtension
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserExtension.BrowserExtensionRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The browserIsolation property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation.BrowserIsolationRequestBuilder BrowserIsolation
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation.BrowserIsolationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The browserRendering property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.BrowserRenderingRequestBuilder BrowserRendering

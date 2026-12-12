@@ -20,6 +20,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("BillableMetricIds") is null) { _explicitNullValueBillableMetricIds = default!; _explicitNullProperties?.Remove("BillableMetricIds"); }
             else if (parseNode.GetChildNode("BillableMetricIds") is { } nullNodeBillableMetricIds && nullNodeBillableMetricIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillableMetricIds = null;
+            if (parseNode.GetChildNode("Dimensions") is null) { _explicitNullValueDimensions = default!; _explicitNullProperties?.Remove("Dimensions"); }
+            else if (parseNode.GetChildNode("Dimensions") is { } nullNodeDimensions && nullNodeDimensions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dimensions = null;
             if (parseNode.GetChildNode("ProductFamilyIds") is null) { _explicitNullValueProductFamilyIds = default!; _explicitNullProperties?.Remove("ProductFamilyIds"); }
             else if (parseNode.GetChildNode("ProductFamilyIds") is { } nullNodeProductFamilyIds && nullNodeProductFamilyIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductFamilyIds = null;
             if (parseNode.GetChildNode("Tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("Tags"); }
@@ -35,6 +37,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public List<string> BillableMetricIds { get => _explicitNullValueBillableMetricIds; set { _explicitNullValueBillableMetricIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("BillableMetricIds"); else _explicitNullProperties?.Remove("BillableMetricIds"); } }
         private List<string> _explicitNullValueBillableMetricIds = default!;
+#endif
+        /// <summary>Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter>? Dimensions { get => _explicitNullValueDimensions; set { _explicitNullValueDimensions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Dimensions"); else _explicitNullProperties?.Remove("Dimensions"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter>? _explicitNullValueDimensions = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter> Dimensions { get => _explicitNullValueDimensions; set { _explicitNullValueDimensions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Dimensions"); else _explicitNullProperties?.Remove("Dimensions"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter> _explicitNullValueDimensions = default!;
 #endif
         /// <summary>Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -72,9 +84,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "BillableMetricIds", n => { BillableMetricIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "Dimensions", n => { Dimensions = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter>(global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ProductFamilyIds", n => { ProductFamilyIds = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "Tags", n => { Tags = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2TagFilter>(global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2TagFilter.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -87,6 +100,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("BillableMetricIds", BillableMetricIds);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2DimensionFilter>("Dimensions", Dimensions);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("ProductFamilyIds", ProductFamilyIds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BillableUsageApiV2TagFilter>("Tags", Tags);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

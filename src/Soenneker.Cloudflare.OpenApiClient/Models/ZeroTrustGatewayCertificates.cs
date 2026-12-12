@@ -73,6 +73,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string IssuerRaw { get; private set; }
 #endif
+        /// <summary>Specify the public key algorithm of a certificate authority.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.ZeroTrustGatewayReadOnlyKeyType? KeyType { get; private set; }
         /// <summary>Indicate the read-only Data Localization Suite region the certificate authority&apos;s key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,7 +112,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "binding_status", n => { BindingStatus = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ZeroTrustGatewayBindingStatus>(); } },
                 { "certificate", n => { Certificate = n.GetStringValue(); } },
@@ -121,6 +123,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "in_use", n => { InUse = n.GetBoolValue(); } },
                 { "issuer_org", n => { IssuerOrg = n.GetStringValue(); } },
                 { "issuer_raw", n => { IssuerRaw = n.GetStringValue(); } },
+                { "key_type", n => { KeyType = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ZeroTrustGatewayReadOnlyKeyType>(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ZeroTrustGatewayType>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
