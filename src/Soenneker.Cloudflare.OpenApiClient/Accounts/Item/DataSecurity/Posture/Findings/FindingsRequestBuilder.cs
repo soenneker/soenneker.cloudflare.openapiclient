@@ -44,7 +44,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("findingId", position);
+                urlTplParams.Add("findingId", global::System.Convert.ToBase64String(position));
                 return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Findings.Item.WithFindingItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
