@@ -57922,6 +57922,166 @@
         ]
       }
     },
+    "/accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}": {
+      "get": {
+        "tags": [
+          "brapi"
+        ],
+        "summary": "Get crawl record asset.",
+        "description": "Streams the raw stored output for a single format of a crawl record.",
+        "operationId": "BrapiGetCrawlRecordAsset",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Account ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Account ID."
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "description": "Crawl job ID.",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "Crawl job ID."
+            }
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "description": "Crawl record ID.",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "type": "integer",
+              "description": "Crawl record ID."
+            }
+          },
+          {
+            "name": "format",
+            "in": "path",
+            "description": "Crawl output format to download.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BrapiGetCrawlRecordAssetFormatParameter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Streams the stored asset as UTF-8 text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset200ResponseSchema"
+                }
+              }
+            },
+            "x-client-original-non-json-content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset200HtmlResponseSchema"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset200MarkdownResponseSchema"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset200PlainResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request contains invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset400Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Crawl job or record asset not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset404Response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset500Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Crawl record asset temporarily unavailable, please retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset503Response"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_email": [],
+            "api_key": [],
+            "api_token": []
+          }
+        ],
+        "x-api-token-group": [
+          "AI Search Index Engine",
+          "Auto Rag Write Run Engine",
+          "Browser Run Write",
+          "Browser Run Read"
+        ],
+        "x-cfPermissionsRequired": {
+          "enum": [
+            "com.cloudflare.api.account.brapi.read"
+          ],
+          "type": "string"
+        },
+        "x-cfPlanAvailability": {
+          "business": true,
+          "enterprise": true,
+          "free": true,
+          "pro": true
+        },
+        "x-fern-availability": "generally-available",
+        "x-fern-sdk-group-name": "browser-run.crawl.records",
+        "x-fern-sdk-method-name": "get",
+        "x-forge-availability": "generally-available",
+        "x-forge-group-name": "browser-run.crawl.records",
+        "x-forge-method-name": "get",
+        "x-forge-oauth-scopes": [
+          "browser-rendering.read",
+          "browser-rendering.write",
+          "ai-search.index",
+          "rag.run"
+        ]
+      }
+    },
     "/accounts/{accountId}/browser-rendering/devtools/browser": {
       "post": {
         "tags": [
@@ -623450,13 +623610,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigCreateGatewayRequestRateLimitingTechnique"
@@ -626743,13 +626905,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigUpdateGatewayRequestRateLimitingTechnique"
@@ -641092,6 +641256,94 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BrapiGetCrawlResult500ResponseErrorsItem"
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Response status."
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset400Response": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset400ResponseErrorsItem"
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Response status."
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset404Response": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset404ResponseErrorsItem"
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Response status."
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset500Response": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset500ResponseErrorsItem"
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Response status."
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset503Response": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrapiGetCrawlRecordAsset503ResponseErrorsItem"
             }
           },
           "success": {
@@ -735021,6 +735273,10 @@
       "ArtifactsReposRawGet200ResponseSchema": {
         "type": "string"
       },
+      "BrapiGetCrawlRecordAsset200ResponseSchema": {
+        "type": "string",
+        "description": "JSON content."
+      },
       "BrapiGetDevtoolsJson200ResponseSchema": {
         "type": "array",
         "items": {
@@ -762843,7 +763099,7 @@
             "nullable": true
           }
         ],
-        "description": "JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable."
+        "description": "JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline."
       },
       "BrapiPostJsonRequestAllowResourceTypesItem": {
         "enum": [
@@ -806049,13 +806305,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigListGateway200ResponseResultItemRateLimitingTechnique"
@@ -806343,13 +806601,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigCreateGateway200ResponseResultRateLimitingTechnique"
@@ -810709,13 +810969,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigDeleteGateway200ResponseResultRateLimitingTechnique"
@@ -810939,13 +811201,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigFetchGateway200ResponseResultRateLimitingTechnique"
@@ -811250,13 +811514,15 @@
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_limit": {
             "minimum": 0,
             "type": "integer",
             "nullable": true,
-            "x-auditable": true
+            "x-auditable": true,
+            "x-stainless-terraform-configurability": "optional"
           },
           "rate_limiting_technique": {
             "$ref": "#/components/schemas/AigConfigUpdateGateway200ResponseResultRateLimitingTechnique"
@@ -829453,6 +829719,74 @@
         }
       },
       "BrapiGetCrawlResult500ResponseErrorsItem": {
+        "required": [
+          "message",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "description": "Error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset400ResponseErrorsItem": {
+        "required": [
+          "message",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "description": "Error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset404ResponseErrorsItem": {
+        "required": [
+          "message",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "description": "Error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset500ResponseErrorsItem": {
+        "required": [
+          "message",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "description": "Error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message."
+          }
+        }
+      },
+      "BrapiGetCrawlRecordAsset503ResponseErrorsItem": {
         "required": [
           "message",
           "code"
@@ -886990,6 +887324,7 @@
       },
       "BrapiGetCrawlResult200ResponseResultRecordsItem": {
         "required": [
+          "id",
           "url",
           "status"
         ],
@@ -886997,15 +887332,19 @@
         "properties": {
           "html": {
             "type": "string",
-            "description": "HTML content of the crawled URL. Null if unreadable.",
+            "description": "HTML content of the crawled URL. Null if unreadable or too large to inline.",
             "nullable": true
+          },
+          "id": {
+            "type": "integer",
+            "description": "Record ID within the crawl job."
           },
           "json": {
             "$ref": "#/components/schemas/BrapiGetCrawlResult200ResponseResultRecordsItemJson"
           },
           "markdown": {
             "type": "string",
-            "description": "Markdown of the content of the crawled URL. Null if unreadable.",
+            "description": "Markdown of the content of the crawled URL. Null if unreadable or too large to inline.",
             "nullable": true
           },
           "metadata": {
@@ -1097974,6 +1098313,33 @@
           ]
         }
       },
+      "BrapiGetCrawlRecordAssetFormatParameter": {
+        "enum": [
+          "html",
+          "markdown",
+          "json"
+        ],
+        "type": "string",
+        "description": "Crawl output format to download.",
+        "x-ms-enum": {
+          "name": "BrapiGetCrawlRecordAssetFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "html",
+              "name": "Html"
+            },
+            {
+              "value": "markdown",
+              "name": "Markdown"
+            },
+            {
+              "value": "json",
+              "name": "Json"
+            }
+          ]
+        }
+      },
       "UpdateWorkerBuildPatchExistingPreviewsParameter": {
         "enum": [
           "true",
@@ -1298967,6 +1299333,22 @@
         }
       ]
     },
+    "BrapiGetCrawlRecordAsset200Response": {
+      "type": "string",
+      "description": "JSON content."
+    },
+    "BrapiGetCrawlRecordAsset200HtmlResponse": {
+      "type": "string",
+      "description": "HTML content."
+    },
+    "BrapiGetCrawlRecordAsset200MarkdownResponse": {
+      "type": "string",
+      "description": "Markdown content."
+    },
+    "BrapiGetCrawlRecordAsset200PlainResponse": {
+      "type": "string",
+      "description": "Raw text when JSON extraction failed."
+    },
     "BrapiGetDevtoolsJson200Response": {
       "type": "array",
       "items": {
@@ -1300202,6 +1300584,18 @@
     },
     "ArtifactsReposRawGet200PlainResponseSchema": {
       "type": "string"
+    },
+    "BrapiGetCrawlRecordAsset200HtmlResponseSchema": {
+      "type": "string",
+      "description": "HTML content."
+    },
+    "BrapiGetCrawlRecordAsset200MarkdownResponseSchema": {
+      "type": "string",
+      "description": "Markdown content."
+    },
+    "BrapiGetCrawlRecordAsset200PlainResponseSchema": {
+      "type": "string",
+      "description": "Raw text when JSON extraction failed."
     },
     "BrapiPostScreenshot200JpegResponseSchema": {
       "type": "string",
