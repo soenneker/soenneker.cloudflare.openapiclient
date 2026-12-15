@@ -20,6 +20,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("allow_email_alias") is null) { _explicitNullValueAllowEmailAlias = default!; _explicitNullProperties?.Remove("allow_email_alias"); }
             else if (parseNode.GetChildNode("allow_email_alias") is { } nullNodeAllowEmailAlias && nullNodeAllowEmailAlias.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowEmailAlias = null;
+            if (parseNode.GetChildNode("capabilities") is null) { _explicitNullValueCapabilities = default!; _explicitNullProperties?.Remove("capabilities"); }
+            else if (parseNode.GetChildNode("capabilities") is { } nullNodeCapabilities && nullNodeCapabilities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Capabilities = null;
             if (parseNode.GetChildNode("usernames") is null) { _explicitNullValueUsernames = default!; _explicitNullProperties?.Remove("usernames"); }
             else if (parseNode.GetChildNode("usernames") is { } nullNodeUsernames && nullNodeUsernames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Usernames = null;
         }
@@ -29,6 +31,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Enables using Identity Provider email alias as SSH username.</summary>
         public bool? AllowEmailAlias { get => _explicitNullValueAllowEmailAlias; set { _explicitNullValueAllowEmailAlias = value; AdditionalData?.Remove("allow_email_alias"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_email_alias"); else _explicitNullProperties?.Remove("allow_email_alias"); } }
         private bool? _explicitNullValueAllowEmailAlias = default!;
+        /// <summary>Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities? Capabilities { get => _explicitNullValueCapabilities; set { _explicitNullValueCapabilities = value; AdditionalData?.Remove("capabilities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("capabilities"); else _explicitNullProperties?.Remove("capabilities"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities? _explicitNullValueCapabilities = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities Capabilities { get => _explicitNullValueCapabilities; set { _explicitNullValueCapabilities = value; AdditionalData?.Remove("capabilities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("capabilities"); else _explicitNullProperties?.Remove("capabilities"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities _explicitNullValueCapabilities = default!;
+#endif
         /// <summary>Contains the Unix usernames that may be used when connecting over SSH.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,6 +77,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "allow_email_alias", n => { AllowEmailAlias = n.GetBoolValue(); } },
+                { "capabilities", n => { Capabilities = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities>(global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities.CreateFromDiscriminatorValue); } },
                 { "usernames", n => { Usernames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -76,6 +89,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_email_alias", AllowEmailAlias);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessSshCapabilities>("capabilities", Capabilities);
             writer.WriteCollectionOfPrimitiveValues<string>("usernames", Usernames);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

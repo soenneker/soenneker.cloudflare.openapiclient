@@ -11,6 +11,7 @@ using Soenneker.Cloudflare.OpenApiClient.Analytics;
 using Soenneker.Cloudflare.OpenApiClient.Billing;
 using Soenneker.Cloudflare.OpenApiClient.Certificates;
 using Soenneker.Cloudflare.OpenApiClient.Cws;
+using Soenneker.Cloudflare.OpenApiClient.Dns;
 using Soenneker.Cloudflare.OpenApiClient.Feedback;
 using Soenneker.Cloudflare.OpenApiClient.Internal;
 using Soenneker.Cloudflare.OpenApiClient.Ips;
@@ -27,8 +28,6 @@ using Soenneker.Cloudflare.OpenApiClient.SignedUrl;
 using Soenneker.Cloudflare.OpenApiClient.Subscriptions;
 using Soenneker.Cloudflare.OpenApiClient.Tenants;
 using Soenneker.Cloudflare.OpenApiClient.User;
-using Soenneker.Cloudflare.OpenApiClient.V1;
-using Soenneker.Cloudflare.OpenApiClient.V2;
 using Soenneker.Cloudflare.OpenApiClient.Versions;
 using Soenneker.Cloudflare.OpenApiClient.Workers;
 using Soenneker.Cloudflare.OpenApiClient.Zones;
@@ -68,6 +67,11 @@ namespace Soenneker.Cloudflare.OpenApiClient
         public global::Soenneker.Cloudflare.OpenApiClient.Cws.CwsRequestBuilder Cws
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Cws.CwsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dns property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Dns.DnsRequestBuilder Dns
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Dns.DnsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The feedback property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Feedback.FeedbackRequestBuilder Feedback
@@ -143,16 +147,6 @@ namespace Soenneker.Cloudflare.OpenApiClient
         public global::Soenneker.Cloudflare.OpenApiClient.User.UserRequestBuilder User
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.User.UserRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The v1 property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.V1.V1RequestBuilder V1
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.V1.V1RequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The v2 property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.V2.V2RequestBuilder V2
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.V2.V2RequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The versions property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Versions.VersionsRequestBuilder Versions

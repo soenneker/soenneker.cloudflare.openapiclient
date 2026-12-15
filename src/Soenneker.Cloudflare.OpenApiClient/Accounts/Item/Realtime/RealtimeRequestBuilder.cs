@@ -3,6 +3,8 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Kit;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Sfu_apps;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Turn_keys;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +21,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Kit.KitRequestBuilder Kit
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Kit.KitRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sfu_apps property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Sfu_apps.Sfu_appsRequestBuilder Sfu_apps
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Sfu_apps.Sfu_appsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The turn_keys property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Turn_keys.Turn_keysRequestBuilder Turn_keys
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.Turn_keys.Turn_keysRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Realtime.RealtimeRequestBuilder"/> and sets the default values.

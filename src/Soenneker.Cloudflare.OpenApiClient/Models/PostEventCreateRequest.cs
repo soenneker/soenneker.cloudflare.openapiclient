@@ -25,6 +25,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("attackerCountry") is { } nullNodeAttackerCountry && nullNodeAttackerCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttackerCountry = null;
             if (parseNode.GetChildNode("category") is null) { _explicitNullValueCategory = default!; _explicitNullProperties?.Remove("category"); }
             else if (parseNode.GetChildNode("category") is { } nullNodeCategory && nullNodeCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Category = null;
+            if (parseNode.GetChildNode("datasetAttributes") is null) { _explicitNullValueDatasetAttributes = default!; _explicitNullProperties?.Remove("datasetAttributes"); }
+            else if (parseNode.GetChildNode("datasetAttributes") is { } nullNodeDatasetAttributes && nullNodeDatasetAttributes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatasetAttributes = null;
             if (parseNode.GetChildNode("datasetId") is null) { _explicitNullValueDatasetId = default!; _explicitNullProperties?.Remove("datasetId"); }
             else if (parseNode.GetChildNode("datasetId") is { } nullNodeDatasetId && nullNodeDatasetId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatasetId = null;
             if (parseNode.GetChildNode("date") is null) { _explicitNullValueDate = default!; _explicitNullProperties?.Remove("date"); }
@@ -87,6 +89,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public string Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
         private string _explicitNullValueCategory = default!;
+#endif
+        /// <summary>Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes? DatasetAttributes { get => _explicitNullValueDatasetAttributes; set { _explicitNullValueDatasetAttributes = value; AdditionalData?.Remove("datasetAttributes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("datasetAttributes"); else _explicitNullProperties?.Remove("datasetAttributes"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes? _explicitNullValueDatasetAttributes = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes DatasetAttributes { get => _explicitNullValueDatasetAttributes; set { _explicitNullValueDatasetAttributes = value; AdditionalData?.Remove("datasetAttributes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("datasetAttributes"); else _explicitNullProperties?.Remove("datasetAttributes"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes _explicitNullValueDatasetAttributes = default!;
 #endif
         /// <summary>The datasetId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -234,12 +246,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "accountId", n => { AccountId = n.GetDoubleValue(); } },
                 { "attacker", n => { Attacker = n.GetStringValue(); } },
                 { "attackerCountry", n => { AttackerCountry = n.GetStringValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
+                { "datasetAttributes", n => { DatasetAttributes = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes>(global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes.CreateFromDiscriminatorValue); } },
                 { "datasetId", n => { DatasetId = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetDateTimeOffsetValue(); } },
                 { "event", n => { Event = n.GetStringValue(); } },
@@ -266,6 +279,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("attacker", Attacker);
             writer.WriteStringValue("attackerCountry", AttackerCountry);
             writer.WriteStringValue("category", Category);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventCreateRequestDatasetAttributes>("datasetAttributes", DatasetAttributes);
             writer.WriteStringValue("datasetId", DatasetId);
             writer.WriteDateTimeOffsetValue("date", Date);
             writer.WriteStringValue("event", Event);

@@ -34,12 +34,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
         {
         }
         /// <summary>
-        /// Deletes a Realtime SFU app.
+        /// Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.ResponseError">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -58,12 +59,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetches details for a single Realtime SFU app.
+        /// Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsApiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,13 +84,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates details for a single Realtime SFU app.
+        /// Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsApiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle?> PutAsync(global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppEditableFields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,10 +111,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a Realtime SFU app.
+        /// Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -127,10 +131,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
             return requestInfo;
         }
         /// <summary>
-        /// Fetches details for a single Realtime SFU app.
+        /// Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -146,11 +151,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates details for a single Realtime SFU app.
+        /// Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppEditableFields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -172,6 +178,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item.WithAppItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item.WithAppItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item.WithAppItemRequestBuilder(rawUrl, RequestAdapter);

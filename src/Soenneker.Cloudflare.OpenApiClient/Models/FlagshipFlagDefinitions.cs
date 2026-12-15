@@ -17,12 +17,26 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("eventStreams") is null) { _explicitNullValueEventStreams = default!; _explicitNullProperties?.Remove("eventStreams"); }
+            else if (parseNode.GetChildNode("eventStreams") is { } nullNodeEventStreams && nullNodeEventStreams.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventStreams = null;
             if (parseNode.GetChildNode("flags") is null) { _explicitNullValueFlags = default!; _explicitNullProperties?.Remove("flags"); }
             else if (parseNode.GetChildNode("flags") is { } nullNodeFlags && nullNodeFlags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Flags = null;
+            if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
+            else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem>? EventStreams { get => _explicitNullValueEventStreams; set { _explicitNullValueEventStreams = value; AdditionalData?.Remove("eventStreams"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventStreams"); else _explicitNullProperties?.Remove("eventStreams"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem>? _explicitNullValueEventStreams = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem> EventStreams { get => _explicitNullValueEventStreams; set { _explicitNullValueEventStreams = value; AdditionalData?.Remove("eventStreams"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventStreams"); else _explicitNullProperties?.Remove("eventStreams"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem> _explicitNullValueEventStreams = default!;
+#endif
         /// <summary>The flags property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -32,6 +46,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsFlagsProperty Flags { get => _explicitNullValueFlags; set { _explicitNullValueFlags = value; AdditionalData?.Remove("flags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flags"); else _explicitNullProperties?.Remove("flags"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsFlagsProperty _explicitNullValueFlags = default!;
+#endif
+        /// <summary>The metadata property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata? _explicitNullValueMetadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata _explicitNullValueMetadata = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitions"/> and sets the default values.
@@ -58,7 +82,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "eventStreams", n => { EventStreams = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "flags", n => { Flags = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsFlagsProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsFlagsProperty.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata>(global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -68,7 +94,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsEventStreamsItem>("eventStreams", EventStreams);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsFlagsProperty>("flags", Flags);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipFlagDefinitionsMetadata>("metadata", Metadata);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

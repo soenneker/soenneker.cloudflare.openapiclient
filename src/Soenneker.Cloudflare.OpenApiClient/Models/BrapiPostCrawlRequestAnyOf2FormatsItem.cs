@@ -20,5 +20,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         #pragma warning disable CS1591
         Json,
         #pragma warning restore CS1591
+        [EnumMember(Value = "links")]
+        #pragma warning disable CS1591
+        Links,
+        #pragma warning restore CS1591
     }
 }

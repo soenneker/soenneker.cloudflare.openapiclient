@@ -41,12 +41,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("crawlPurposes") is { } nullNodeCrawlPurposes && nullNodeCrawlPurposes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CrawlPurposes = null;
             if (parseNode.GetChildNode("depth") is null) { _explicitNullValueDepth = default!; _explicitNullProperties?.Remove("depth"); }
             else if (parseNode.GetChildNode("depth") is { } nullNodeDepth && nullNodeDepth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Depth = null;
+            if (parseNode.GetChildNode("elements") is null) { _explicitNullValueElements = default!; _explicitNullProperties?.Remove("elements"); }
+            else if (parseNode.GetChildNode("elements") is { } nullNodeElements && nullNodeElements.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Elements = null;
             if (parseNode.GetChildNode("emulateMediaType") is null) { _explicitNullValueEmulateMediaType = default!; _explicitNullProperties?.Remove("emulateMediaType"); }
             else if (parseNode.GetChildNode("emulateMediaType") is { } nullNodeEmulateMediaType && nullNodeEmulateMediaType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmulateMediaType = null;
             if (parseNode.GetChildNode("formats") is null) { _explicitNullValueFormats = default!; _explicitNullProperties?.Remove("formats"); }
             else if (parseNode.GetChildNode("formats") is { } nullNodeFormats && nullNodeFormats.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Formats = null;
             if (parseNode.GetChildNode("gotoOptions") is null) { _explicitNullValueGotoOptions = default!; _explicitNullProperties?.Remove("gotoOptions"); }
             else if (parseNode.GetChildNode("gotoOptions") is { } nullNodeGotoOptions && nullNodeGotoOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GotoOptions = null;
+            if (parseNode.GetChildNode("interestingOnly") is null) { _explicitNullValueInterestingOnly = default!; _explicitNullProperties?.Remove("interestingOnly"); }
+            else if (parseNode.GetChildNode("interestingOnly") is { } nullNodeInterestingOnly && nullNodeInterestingOnly.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InterestingOnly = null;
             if (parseNode.GetChildNode("jsonOptions") is null) { _explicitNullValueJsonOptions = default!; _explicitNullProperties?.Remove("jsonOptions"); }
             else if (parseNode.GetChildNode("jsonOptions") is { } nullNodeJsonOptions && nullNodeJsonOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JsonOptions = null;
             if (parseNode.GetChildNode("limit") is null) { _explicitNullValueLimit = default!; _explicitNullProperties?.Remove("limit"); }
@@ -57,12 +61,22 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("modifiedSince") is { } nullNodeModifiedSince && nullNodeModifiedSince.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifiedSince = null;
             if (parseNode.GetChildNode("options") is null) { _explicitNullValueOptions = default!; _explicitNullProperties?.Remove("options"); }
             else if (parseNode.GetChildNode("options") is { } nullNodeOptions && nullNodeOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Options = null;
+            if (parseNode.GetChildNode("pdfOptions") is null) { _explicitNullValuePdfOptions = default!; _explicitNullProperties?.Remove("pdfOptions"); }
+            else if (parseNode.GetChildNode("pdfOptions") is { } nullNodePdfOptions && nullNodePdfOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PdfOptions = null;
             if (parseNode.GetChildNode("rejectRequestPattern") is null) { _explicitNullValueRejectRequestPattern = default!; _explicitNullProperties?.Remove("rejectRequestPattern"); }
             else if (parseNode.GetChildNode("rejectRequestPattern") is { } nullNodeRejectRequestPattern && nullNodeRejectRequestPattern.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectRequestPattern = null;
             if (parseNode.GetChildNode("rejectResourceTypes") is null) { _explicitNullValueRejectResourceTypes = default!; _explicitNullProperties?.Remove("rejectResourceTypes"); }
             else if (parseNode.GetChildNode("rejectResourceTypes") is { } nullNodeRejectResourceTypes && nullNodeRejectResourceTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectResourceTypes = null;
             if (parseNode.GetChildNode("render") is null) { _explicitNullValueRender = default!; _explicitNullProperties?.Remove("render"); }
             else if (parseNode.GetChildNode("render") is { } nullNodeRender && nullNodeRender.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Render = null;
+            if (parseNode.GetChildNode("root") is null) { _explicitNullValueRoot = default!; _explicitNullProperties?.Remove("root"); }
+            else if (parseNode.GetChildNode("root") is { } nullNodeRoot && nullNodeRoot.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Root = null;
+            if (parseNode.GetChildNode("screenshotOptions") is null) { _explicitNullValueScreenshotOptions = default!; _explicitNullProperties?.Remove("screenshotOptions"); }
+            else if (parseNode.GetChildNode("screenshotOptions") is { } nullNodeScreenshotOptions && nullNodeScreenshotOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScreenshotOptions = null;
+            if (parseNode.GetChildNode("scrollPage") is null) { _explicitNullValueScrollPage = default!; _explicitNullProperties?.Remove("scrollPage"); }
+            else if (parseNode.GetChildNode("scrollPage") is { } nullNodeScrollPage && nullNodeScrollPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScrollPage = null;
+            if (parseNode.GetChildNode("selector") is null) { _explicitNullValueSelector = default!; _explicitNullProperties?.Remove("selector"); }
+            else if (parseNode.GetChildNode("selector") is { } nullNodeSelector && nullNodeSelector.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Selector = null;
             if (parseNode.GetChildNode("setExtraHTTPHeaders") is null) { _explicitNullValueSetExtraHTTPHeaders = default!; _explicitNullProperties?.Remove("setExtraHTTPHeaders"); }
             else if (parseNode.GetChildNode("setExtraHTTPHeaders") is { } nullNodeSetExtraHTTPHeaders && nullNodeSetExtraHTTPHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SetExtraHTTPHeaders = null;
             if (parseNode.GetChildNode("setJavaScriptEnabled") is null) { _explicitNullValueSetJavaScriptEnabled = default!; _explicitNullProperties?.Remove("setJavaScriptEnabled"); }
@@ -164,6 +178,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Maximum number of levels deep the crawler will traverse from the starting URL.</summary>
         public double? Depth { get => _explicitNullValueDepth; set { _explicitNullValueDepth = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("depth"); else _explicitNullProperties?.Remove("depth"); } }
         private double? _explicitNullValueDepth = default!;
+        /// <summary>CSS selectors to extract when `formats` includes `scrape`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem>? Elements { get => _explicitNullValueElements; set { _explicitNullValueElements = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elements"); else _explicitNullProperties?.Remove("elements"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem>? _explicitNullValueElements = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem> Elements { get => _explicitNullValueElements; set { _explicitNullValueElements = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elements"); else _explicitNullProperties?.Remove("elements"); } }
+        private List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem> _explicitNullValueElements = default!;
+#endif
         /// <summary>The emulateMediaType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -174,7 +198,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string EmulateMediaType { get => _explicitNullValueEmulateMediaType; set { _explicitNullValueEmulateMediaType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emulateMediaType"); else _explicitNullProperties?.Remove("emulateMediaType"); } }
         private string _explicitNullValueEmulateMediaType = default!;
 #endif
-        /// <summary>Formats to return. Default is `html`.</summary>
+        /// <summary>Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1FormatsItem?>? Formats { get => _explicitNullValueFormats; set { _explicitNullValueFormats = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("formats"); else _explicitNullProperties?.Remove("formats"); } }
@@ -194,6 +218,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1GotoOptions GotoOptions { get => _explicitNullValueGotoOptions; set { _explicitNullValueGotoOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gotoOptions"); else _explicitNullProperties?.Remove("gotoOptions"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1GotoOptions _explicitNullValueGotoOptions = default!;
 #endif
+        /// <summary>The interestingOnly property</summary>
+        public bool? InterestingOnly { get => _explicitNullValueInterestingOnly; set { _explicitNullValueInterestingOnly = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interestingOnly"); else _explicitNullProperties?.Remove("interestingOnly"); } }
+        private bool? _explicitNullValueInterestingOnly = default!;
         /// <summary>Options for JSON extraction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -223,6 +250,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options Options { get => _explicitNullValueOptions; set { _explicitNullValueOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("options"); else _explicitNullProperties?.Remove("options"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options _explicitNullValueOptions = default!;
 #endif
+        /// <summary>The pdfOptions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions? PdfOptions { get => _explicitNullValuePdfOptions; set { _explicitNullValuePdfOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pdfOptions"); else _explicitNullProperties?.Remove("pdfOptions"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions? _explicitNullValuePdfOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions PdfOptions { get => _explicitNullValuePdfOptions; set { _explicitNullValuePdfOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pdfOptions"); else _explicitNullProperties?.Remove("pdfOptions"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions _explicitNullValuePdfOptions = default!;
+#endif
         /// <summary>Block undesired requests that match the provided regex patterns, eg. &apos;/^.*\.(css)&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -246,6 +283,39 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether to render the page or fetch static content. True by default.</summary>
         public bool? Render { get => _explicitNullValueRender; set { _explicitNullValueRender = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("render"); else _explicitNullProperties?.Remove("render"); } }
         private bool? _explicitNullValueRender = default!;
+        /// <summary>The root property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Root { get => _explicitNullValueRoot; set { _explicitNullValueRoot = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root"); else _explicitNullProperties?.Remove("root"); } }
+        private string? _explicitNullValueRoot = default!;
+#nullable restore
+#else
+        public string Root { get => _explicitNullValueRoot; set { _explicitNullValueRoot = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root"); else _explicitNullProperties?.Remove("root"); } }
+        private string _explicitNullValueRoot = default!;
+#endif
+        /// <summary>The screenshotOptions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions? ScreenshotOptions { get => _explicitNullValueScreenshotOptions; set { _explicitNullValueScreenshotOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screenshotOptions"); else _explicitNullProperties?.Remove("screenshotOptions"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions? _explicitNullValueScreenshotOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions ScreenshotOptions { get => _explicitNullValueScreenshotOptions; set { _explicitNullValueScreenshotOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screenshotOptions"); else _explicitNullProperties?.Remove("screenshotOptions"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions _explicitNullValueScreenshotOptions = default!;
+#endif
+        /// <summary>The scrollPage property</summary>
+        public bool? ScrollPage { get => _explicitNullValueScrollPage; set { _explicitNullValueScrollPage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scrollPage"); else _explicitNullProperties?.Remove("scrollPage"); } }
+        private bool? _explicitNullValueScrollPage = default!;
+        /// <summary>The selector property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private string? _explicitNullValueSelector = default!;
+#nullable restore
+#else
+        public string Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private string _explicitNullValueSelector = default!;
+#endif
         /// <summary>The setExtraHTTPHeaders property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -321,7 +391,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(37)
             {
                 { "actionTimeout", n => { ActionTimeout = n.GetDoubleValue(); } },
                 { "addScriptTag", n => { AddScriptTag = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1AddScriptTagItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1AddScriptTagItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -335,17 +405,24 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "cookies", n => { Cookies = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1CookiesItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1CookiesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "crawlPurposes", n => { CrawlPurposes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1CrawlPurposesItem>()?.AsList(); } },
                 { "depth", n => { Depth = n.GetDoubleValue(); } },
+                { "elements", n => { Elements = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "emulateMediaType", n => { EmulateMediaType = n.GetStringValue(); } },
                 { "formats", n => { Formats = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1FormatsItem>()?.AsList(); } },
                 { "gotoOptions", n => { GotoOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1GotoOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1GotoOptions.CreateFromDiscriminatorValue); } },
+                { "interestingOnly", n => { InterestingOnly = n.GetBoolValue(); } },
                 { "jsonOptions", n => { JsonOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1JsonOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1JsonOptions.CreateFromDiscriminatorValue); } },
                 { "limit", n => { Limit = n.GetDoubleValue(); } },
                 { "maxAge", n => { MaxAge = n.GetDoubleValue(); } },
                 { "modifiedSince", n => { ModifiedSince = n.GetIntValue(); } },
                 { "options", n => { Options = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options.CreateFromDiscriminatorValue); } },
+                { "pdfOptions", n => { PdfOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions.CreateFromDiscriminatorValue); } },
                 { "rejectRequestPattern", n => { RejectRequestPattern = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rejectResourceTypes", n => { RejectResourceTypes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1RejectResourceTypesItem>()?.AsList(); } },
                 { "render", n => { Render = n.GetBoolValue(); } },
+                { "root", n => { Root = n.GetStringValue(); } },
+                { "screenshotOptions", n => { ScreenshotOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions.CreateFromDiscriminatorValue); } },
+                { "scrollPage", n => { ScrollPage = n.GetBoolValue(); } },
+                { "selector", n => { Selector = n.GetStringValue(); } },
                 { "setExtraHTTPHeaders", n => { SetExtraHTTPHeaders = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1SetExtraHttpHeaders>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1SetExtraHttpHeaders.CreateFromDiscriminatorValue); } },
                 { "setJavaScriptEnabled", n => { SetJavaScriptEnabled = n.GetBoolValue(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Source>(); } },
@@ -374,17 +451,24 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1CookiesItem>("cookies", Cookies);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1CrawlPurposesItem>("crawlPurposes", CrawlPurposes);
             writer.WriteDoubleValue("depth", Depth);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ElementsItem>("elements", Elements);
             writer.WriteStringValue("emulateMediaType", EmulateMediaType);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1FormatsItem>("formats", Formats);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1GotoOptions>("gotoOptions", GotoOptions);
+            writer.WriteBoolValue("interestingOnly", InterestingOnly);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1JsonOptions>("jsonOptions", JsonOptions);
             writer.WriteDoubleValue("limit", Limit);
             writer.WriteDoubleValue("maxAge", MaxAge);
             writer.WriteIntValue("modifiedSince", ModifiedSince);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options>("options", Options);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions>("pdfOptions", PdfOptions);
             writer.WriteCollectionOfPrimitiveValues<string>("rejectRequestPattern", RejectRequestPattern);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1RejectResourceTypesItem>("rejectResourceTypes", RejectResourceTypes);
             writer.WriteBoolValue("render", Render);
+            writer.WriteStringValue("root", Root);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1ScreenshotOptions>("screenshotOptions", ScreenshotOptions);
+            writer.WriteBoolValue("scrollPage", ScrollPage);
+            writer.WriteStringValue("selector", Selector);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1SetExtraHttpHeaders>("setExtraHTTPHeaders", SetExtraHTTPHeaders);
             writer.WriteBoolValue("setJavaScriptEnabled", SetJavaScriptEnabled);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Source>("source", Source);

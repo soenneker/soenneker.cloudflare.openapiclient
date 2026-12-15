@@ -17,11 +17,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls
     public partial class CallsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The apps property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.AppsRequestBuilder Apps
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.AppsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The turn_keys property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Turn_keysRequestBuilder Turn_keys
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Turn_keysRequestBuilder(PathParameters, RequestAdapter);

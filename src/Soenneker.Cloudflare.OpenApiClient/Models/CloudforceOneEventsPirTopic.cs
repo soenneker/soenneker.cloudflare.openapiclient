@@ -37,6 +37,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("profile_context") is { } nullNodeProfileContext && nullNodeProfileContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProfileContext = null;
             if (parseNode.GetChildNode("question_template") is null) { _explicitNullValueQuestionTemplate = default!; _explicitNullProperties?.Remove("question_template"); }
             else if (parseNode.GetChildNode("question_template") is { } nullNodeQuestionTemplate && nullNodeQuestionTemplate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QuestionTemplate = null;
+            if (parseNode.GetChildNode("recommended_event_source") is null) { _explicitNullValueRecommendedEventSource = default!; _explicitNullProperties?.Remove("recommended_event_source"); }
+            else if (parseNode.GetChildNode("recommended_event_source") is { } nullNodeRecommendedEventSource && nullNodeRecommendedEventSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecommendedEventSource = null;
             if (parseNode.GetChildNode("recommended_sectors") is null) { _explicitNullValueRecommendedSectors = default!; _explicitNullProperties?.Remove("recommended_sectors"); }
             else if (parseNode.GetChildNode("recommended_sectors") is { } nullNodeRecommendedSectors && nullNodeRecommendedSectors.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecommendedSectors = null;
             if (parseNode.GetChildNode("relevance_criteria") is null) { _explicitNullValueRelevanceCriteria = default!; _explicitNullProperties?.Remove("relevance_criteria"); }
@@ -130,6 +132,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string QuestionTemplate { get => _explicitNullValueQuestionTemplate; set { _explicitNullValueQuestionTemplate = value; AdditionalData?.Remove("question_template"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("question_template"); else _explicitNullProperties?.Remove("question_template"); } }
         private string _explicitNullValueQuestionTemplate = default!;
 #endif
+        /// <summary>The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedEventSource? RecommendedEventSource { get => _explicitNullValueRecommendedEventSource; set { _explicitNullValueRecommendedEventSource = value; AdditionalData?.Remove("recommended_event_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("recommended_event_source"); else _explicitNullProperties?.Remove("recommended_event_source"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedEventSource? _explicitNullValueRecommendedEventSource = default!;
         /// <summary>The recommended_sectors property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -203,7 +208,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "actor_types", n => { ActorTypes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicActorTypesItem>()?.AsList(); } },
                 { "coverage_notes", n => { CoverageNotes = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicCoverageNotesItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicCoverageNotesItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -215,6 +220,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "presentation_revision", n => { PresentationRevision = n.GetIntValue(); } },
                 { "profile_context", n => { ProfileContext = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicProfileContextItem>()?.AsList(); } },
                 { "question_template", n => { QuestionTemplate = n.GetStringValue(); } },
+                { "recommended_event_source", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedEventSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecommendedEventSource = default; _explicitNullProperties?.Remove("recommended_event_source"); AdditionalData["recommended_event_source"] = unknown; } else { RecommendedEventSource = parsed; AdditionalData.Remove("recommended_event_source"); } } },
                 { "recommended_sectors", n => { RecommendedSectors = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedSectorsItem>()?.AsList(); } },
                 { "relevance_criteria", n => { RelevanceCriteria = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRelevanceCriteriaItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRelevanceCriteriaItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "suggested_actors", n => { SuggestedActors = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicSuggestedActorsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicSuggestedActorsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -239,6 +245,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteIntValue("presentation_revision", PresentationRevision);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicProfileContextItem>("profile_context", ProfileContext);
             writer.WriteStringValue("question_template", QuestionTemplate);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedEventSource>("recommended_event_source", RecommendedEventSource);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRecommendedSectorsItem>("recommended_sectors", RecommendedSectors);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicRelevanceCriteriaItem>("relevance_criteria", RelevanceCriteria);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.CloudforceOneEventsPirTopicSuggestedActorsItem>("suggested_actors", SuggestedActors);

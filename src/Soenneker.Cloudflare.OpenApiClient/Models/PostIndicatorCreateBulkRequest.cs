@@ -28,7 +28,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Global flag to automatically create indicator types if they don&apos;t exist. Individual indicators can override this with their own autoCreateType flag. When false, a non-analytics dataset still accepts pre-approved types (the same list event create accepts, such as BITCOIN or ERC-20) and registers them on first use. Analytics datasets do not check registered types.</summary>
         public bool? AutoCreateType { get => _explicitNullValueAutoCreateType; set { _explicitNullValueAutoCreateType = value; AdditionalData?.Remove("autoCreateType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autoCreateType"); else _explicitNullProperties?.Remove("autoCreateType"); } }
         private bool? _explicitNullValueAutoCreateType = default!;
-        /// <summary>The indicators property</summary>
+        /// <summary>Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.PostIndicatorCreateBulkRequestIndicatorsItem>? Indicators { get => _explicitNullValueIndicators; set { _explicitNullValueIndicators = value; AdditionalData?.Remove("indicators"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("indicators"); else _explicitNullProperties?.Remove("indicators"); } }

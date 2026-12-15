@@ -10,6 +10,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Log;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Refs;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.ShallowFork;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tokens;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree;
@@ -61,6 +62,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw.RawRequestBuilder Raw
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw.RawRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The refs property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Refs.RefsRequestBuilder Refs
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Refs.RefsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The shallowFork property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.ShallowFork.ShallowForkRequestBuilder ShallowFork

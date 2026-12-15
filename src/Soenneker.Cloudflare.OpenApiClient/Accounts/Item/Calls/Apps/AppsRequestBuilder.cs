@@ -21,6 +21,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
         /// <summary>Gets an item from the Soenneker.Cloudflare.OpenApiClient.accounts.item.calls.apps.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item.WithAppItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.Item.WithAppItemRequestBuilder this[string position]
         {
             get
@@ -47,12 +48,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
         {
         }
         /// <summary>
-        /// Lists all apps in the Cloudflare account
+        /// Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsApiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseCollection?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,13 +73,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseCollection>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app&apos;s tracks.
+        /// Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingleWithSecret"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsApiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingleWithSecret?> PostAsync(global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppEditableFields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -97,10 +100,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingleWithSecret>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppResponseSingleWithSecret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all apps in the Cloudflare account
+        /// Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -116,11 +120,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
             return requestInfo;
         }
         /// <summary>
-        /// Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app&apos;s tracks.
+        /// Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Cloudflare.OpenApiClient.Models.CallsAppEditableFields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -142,6 +147,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.AppsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.AppsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Apps.AppsRequestBuilder(rawUrl, RequestAdapter);

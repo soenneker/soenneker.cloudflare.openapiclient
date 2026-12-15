@@ -21,6 +21,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("allowedDomains") is { } nullNodeAllowedDomains && nullNodeAllowedDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedDomains = null;
             if (parseNode.GetChildNode("allowedDomainSets") is null) { _explicitNullValueAllowedDomainSets = default!; _explicitNullProperties?.Remove("allowedDomainSets"); }
             else if (parseNode.GetChildNode("allowedDomainSets") is { } nullNodeAllowedDomainSets && nullNodeAllowedDomainSets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedDomainSets = null;
+            if (parseNode.GetChildNode("deniedDomains") is null) { _explicitNullValueDeniedDomains = default!; _explicitNullProperties?.Remove("deniedDomains"); }
+            else if (parseNode.GetChildNode("deniedDomains") is { } nullNodeDeniedDomains && nullNodeDeniedDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeniedDomains = null;
+            if (parseNode.GetChildNode("deniedDomainSets") is null) { _explicitNullValueDeniedDomainSets = default!; _explicitNullProperties?.Remove("deniedDomainSets"); }
+            else if (parseNode.GetChildNode("deniedDomainSets") is { } nullNodeDeniedDomainSets && nullNodeDeniedDomainSets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeniedDomainSets = null;
         }
 
         /// <summary>Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com.</summary>
@@ -43,6 +47,26 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<string> AllowedDomainSets { get => _explicitNullValueAllowedDomainSets; set { _explicitNullValueAllowedDomainSets = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedDomainSets"); else _explicitNullProperties?.Remove("allowedDomainSets"); } }
         private List<string> _explicitNullValueAllowedDomainSets = default!;
 #endif
+        /// <summary>Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DeniedDomains { get => _explicitNullValueDeniedDomains; set { _explicitNullValueDeniedDomains = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deniedDomains"); else _explicitNullProperties?.Remove("deniedDomains"); } }
+        private List<string>? _explicitNullValueDeniedDomains = default!;
+#nullable restore
+#else
+        public List<string> DeniedDomains { get => _explicitNullValueDeniedDomains; set { _explicitNullValueDeniedDomains = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deniedDomains"); else _explicitNullProperties?.Remove("deniedDomains"); } }
+        private List<string> _explicitNullValueDeniedDomains = default!;
+#endif
+        /// <summary>Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DeniedDomainSets { get => _explicitNullValueDeniedDomainSets; set { _explicitNullValueDeniedDomainSets = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deniedDomainSets"); else _explicitNullProperties?.Remove("deniedDomainSets"); } }
+        private List<string>? _explicitNullValueDeniedDomainSets = default!;
+#nullable restore
+#else
+        public List<string> DeniedDomainSets { get => _explicitNullValueDeniedDomainSets; set { _explicitNullValueDeniedDomainSets = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deniedDomainSets"); else _explicitNullProperties?.Remove("deniedDomainSets"); } }
+        private List<string> _explicitNullValueDeniedDomainSets = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -59,10 +83,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "allowedDomainSets", n => { AllowedDomainSets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "allowedDomains", n => { AllowedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "deniedDomainSets", n => { DeniedDomainSets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "deniedDomains", n => { DeniedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -73,7 +99,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowedDomains", AllowedDomains);
-            writer.WriteCollectionOfPrimitiveValues<string>("allowedDomainSets", AllowedDomainSets);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfPrimitiveValues<string>("allowedDomainSets", AllowedDomainSets);
+            writer.WriteCollectionOfPrimitiveValues<string>("deniedDomains", DeniedDomains);
+            writer.WriteCollectionOfPrimitiveValues<string>("deniedDomainSets", DeniedDomainSets);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

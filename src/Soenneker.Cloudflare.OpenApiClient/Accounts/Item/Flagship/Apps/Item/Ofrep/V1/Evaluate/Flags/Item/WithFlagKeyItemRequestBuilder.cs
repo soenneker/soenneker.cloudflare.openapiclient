@@ -44,6 +44,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Flagship.Apps.Item.Of
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluateFlag401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluateFlag403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure">When receiving a 413 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,6 +64,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Flagship.Apps.Item.Of
                 { "401", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluateFlag401Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluateFlag403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure.CreateFromDiscriminatorValue },
+                { "413", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Cloudflare.OpenApiClient.Models.FlagshipOfrepEvaluationFailure.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

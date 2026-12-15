@@ -29,6 +29,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("started_on") is { } nullNodeStartedOn && nullNodeStartedOn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartedOn = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("trigger") is null) { _explicitNullValueTrigger = default!; _explicitNullProperties?.Remove("trigger"); }
+            else if (parseNode.GetChildNode("trigger") is { } nullNodeTrigger && nullNodeTrigger.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Trigger = null;
             if (parseNode.GetChildNode("trigger_source") is null) { _explicitNullValueTriggerSource = default!; _explicitNullProperties?.Remove("trigger_source"); }
             else if (parseNode.GetChildNode("trigger_source") is { } nullNodeTriggerSource && nullNodeTriggerSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TriggerSource = null;
             if (parseNode.GetChildNode("version_id") is null) { _explicitNullValueVersionId = default!; _explicitNullProperties?.Remove("version_id"); }
@@ -64,6 +66,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The status property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemStatus? _explicitNullValueStatus = default!;
+        /// <summary>The trigger property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger? Trigger { get => _explicitNullValueTrigger; set { _explicitNullValueTrigger = value; AdditionalData?.Remove("trigger"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger"); else _explicitNullProperties?.Remove("trigger"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger? _explicitNullValueTrigger = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger Trigger { get => _explicitNullValueTrigger; set { _explicitNullValueTrigger = value; AdditionalData?.Remove("trigger"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger"); else _explicitNullProperties?.Remove("trigger"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger _explicitNullValueTrigger = default!;
+#endif
         /// <summary>The trigger_source property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTriggerSource? TriggerSource { get => _explicitNullValueTriggerSource; set { _explicitNullValueTriggerSource = value; AdditionalData?.Remove("trigger_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger_source"); else _explicitNullProperties?.Remove("trigger_source"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTriggerSource? _explicitNullValueTriggerSource = default!;
@@ -96,7 +108,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "created_on", n => { CreatedOn = n.GetDateTimeOffsetValue(); } },
                 { "ended_on", n => { EndedOn = n.GetDateTimeOffsetValue(); } },
@@ -104,6 +116,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "modified_on", n => { ModifiedOn = n.GetDateTimeOffsetValue(); } },
                 { "started_on", n => { StartedOn = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "trigger", n => { Trigger = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger.CreateFromDiscriminatorValue); } },
                 { "trigger_source", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTriggerSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTriggerSource = default; _explicitNullProperties?.Remove("trigger_source"); AdditionalData["trigger_source"] = unknown; } else { TriggerSource = parsed; AdditionalData.Remove("trigger_source"); } } },
                 { "version_id", n => { VersionId = n.GetGuidValue(); } },
                 { "workflow_id", n => { WorkflowId = n.GetGuidValue(); } },
@@ -122,6 +135,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("modified_on", ModifiedOn);
             writer.WriteDateTimeOffsetValue("started_on", StartedOn);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemStatus>("status", Status);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTrigger>("trigger", Trigger);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorListWorkflowInstances200ResponseResultItemTriggerSource>("trigger_source", TriggerSource);
             writer.WriteGuidValue("version_id", VersionId);
             writer.WriteGuidValue("workflow_id", WorkflowId);
