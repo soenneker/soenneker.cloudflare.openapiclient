@@ -57,6 +57,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("retry_delay") is { } nullNodeRetryDelay && nullNodeRetryDelay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RetryDelay = null;
             if (parseNode.GetChildNode("retry_max_attempts") is null) { _explicitNullValueRetryMaxAttempts = default!; _explicitNullProperties?.Remove("retry_max_attempts"); }
             else if (parseNode.GetChildNode("retry_max_attempts") is { } nullNodeRetryMaxAttempts && nullNodeRetryMaxAttempts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RetryMaxAttempts = null;
+            if (parseNode.GetChildNode("secret_name_format") is null) { _explicitNullValueSecretNameFormat = default!; _explicitNullProperties?.Remove("secret_name_format"); }
+            else if (parseNode.GetChildNode("secret_name_format") is { } nullNodeSecretNameFormat && nullNodeSecretNameFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecretNameFormat = null;
             if (parseNode.GetChildNode("spend_limits") is null) { _explicitNullValueSpendLimits = default!; _explicitNullProperties?.Remove("spend_limits"); }
             else if (parseNode.GetChildNode("spend_limits") is { } nullNodeSpendLimits && nullNodeSpendLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendLimits = null;
             if (parseNode.GetChildNode("store_id") is null) { _explicitNullValueStoreId = default!; _explicitNullProperties?.Remove("store_id"); }
@@ -159,6 +161,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Maximum number of retry attempts for failed requests (1-5)</summary>
         public int? RetryMaxAttempts { get => _explicitNullValueRetryMaxAttempts; set { _explicitNullValueRetryMaxAttempts = value; AdditionalData?.Remove("retry_max_attempts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry_max_attempts"); else _explicitNullProperties?.Remove("retry_max_attempts"); } }
         private int? _explicitNullValueRetryMaxAttempts = default!;
+        /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. Without it, a new gateway gets the account&apos;s default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSecretNameFormat? SecretNameFormat { get => _explicitNullValueSecretNameFormat; set { _explicitNullValueSecretNameFormat = value; AdditionalData?.Remove("secret_name_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_name_format"); else _explicitNullProperties?.Remove("secret_name_format"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSecretNameFormat? _explicitNullValueSecretNameFormat = default!;
         /// <summary>The spend_limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -218,7 +223,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "authentication", n => { Authentication = n.GetBoolValue(); } },
                 { "byok_only", n => { ByokOnly = n.GetBoolValue(); } },
@@ -240,6 +245,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "retry_backoff", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestRetryBackoff>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRetryBackoff = default; _explicitNullProperties?.Remove("retry_backoff"); AdditionalData["retry_backoff"] = unknown; } else { RetryBackoff = parsed; AdditionalData.Remove("retry_backoff"); } } },
                 { "retry_delay", n => { RetryDelay = n.GetIntValue(); } },
                 { "retry_max_attempts", n => { RetryMaxAttempts = n.GetIntValue(); } },
+                { "secret_name_format", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSecretNameFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecretNameFormat = default; _explicitNullProperties?.Remove("secret_name_format"); AdditionalData["secret_name_format"] = unknown; } else { SecretNameFormat = parsed; AdditionalData.Remove("secret_name_format"); } } },
                 { "spend_limits", n => { SpendLimits = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSpendLimits>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSpendLimits.CreateFromDiscriminatorValue); } },
                 { "store_id", n => { StoreId = n.GetStringValue(); } },
                 { "stripe", n => { Stripe = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestStripe>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestStripe.CreateFromDiscriminatorValue); } },
@@ -274,6 +280,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestRetryBackoff>("retry_backoff", RetryBackoff);
             writer.WriteIntValue("retry_delay", RetryDelay);
             writer.WriteIntValue("retry_max_attempts", RetryMaxAttempts);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSecretNameFormat>("secret_name_format", SecretNameFormat);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestSpendLimits>("spend_limits", SpendLimits);
             writer.WriteStringValue("store_id", StoreId);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateGatewayRequestStripe>("stripe", Stripe);

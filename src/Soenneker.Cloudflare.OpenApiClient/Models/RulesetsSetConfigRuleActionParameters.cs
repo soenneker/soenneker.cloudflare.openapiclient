@@ -56,6 +56,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("response_body_buffering") is { } nullNodeResponseBodyBuffering && nullNodeResponseBodyBuffering.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResponseBodyBuffering = null;
             if (parseNode.GetChildNode("rocket_loader") is null) { _explicitNullValueRocketLoader = default!; _explicitNullProperties?.Remove("rocket_loader"); }
             else if (parseNode.GetChildNode("rocket_loader") is { } nullNodeRocketLoader && nullNodeRocketLoader.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RocketLoader = null;
+            if (parseNode.GetChildNode("search_for_agents") is null) { _explicitNullValueSearchForAgents = default!; _explicitNullProperties?.Remove("search_for_agents"); }
+            else if (parseNode.GetChildNode("search_for_agents") is { } nullNodeSearchForAgents && nullNodeSearchForAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchForAgents = null;
             if (parseNode.GetChildNode("security_level") is null) { _explicitNullValueSecurityLevel = default!; _explicitNullProperties?.Remove("security_level"); }
             else if (parseNode.GetChildNode("security_level") is { } nullNodeSecurityLevel && nullNodeSecurityLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityLevel = null;
             if (parseNode.GetChildNode("server_side_excludes") is null) { _explicitNullValueServerSideExcludes = default!; _explicitNullProperties?.Remove("server_side_excludes"); }
@@ -138,6 +140,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether to enable Rocket Loader.</summary>
         public bool? RocketLoader { get => _explicitNullValueRocketLoader; set { _explicitNullValueRocketLoader = value; AdditionalData?.Remove("rocket_loader"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rocket_loader"); else _explicitNullProperties?.Remove("rocket_loader"); } }
         private bool? _explicitNullValueRocketLoader = default!;
+        /// <summary>Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.</summary>
+        public bool? SearchForAgents { get => _explicitNullValueSearchForAgents; set { _explicitNullValueSearchForAgents = value; AdditionalData?.Remove("search_for_agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_for_agents"); else _explicitNullProperties?.Remove("search_for_agents"); } }
+        private bool? _explicitNullValueSearchForAgents = default!;
         /// <summary>The Security Level to configure.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSecurityLevel? SecurityLevel { get => _explicitNullValueSecurityLevel; set { _explicitNullValueSecurityLevel = value; AdditionalData?.Remove("security_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_level"); else _explicitNullProperties?.Remove("security_level"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSecurityLevel? _explicitNullValueSecurityLevel = default!;
@@ -187,7 +192,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "automatic_https_rewrites", n => { AutomaticHttpsRewrites = n.GetBoolValue(); } },
                 { "autominify", n => { Autominify = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigAutominify>(global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigAutominify.CreateFromDiscriminatorValue); } },
@@ -208,6 +213,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "request_body_buffering", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersRequestBodyBuffering>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequestBodyBuffering = default; _explicitNullProperties?.Remove("request_body_buffering"); AdditionalData["request_body_buffering"] = unknown; } else { RequestBodyBuffering = parsed; AdditionalData.Remove("request_body_buffering"); } } },
                 { "response_body_buffering", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersResponseBodyBuffering>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResponseBodyBuffering = default; _explicitNullProperties?.Remove("response_body_buffering"); AdditionalData["response_body_buffering"] = unknown; } else { ResponseBodyBuffering = parsed; AdditionalData.Remove("response_body_buffering"); } } },
                 { "rocket_loader", n => { RocketLoader = n.GetBoolValue(); } },
+                { "search_for_agents", n => { SearchForAgents = n.GetBoolValue(); } },
                 { "security_level", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSecurityLevel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityLevel = default; _explicitNullProperties?.Remove("security_level"); AdditionalData["security_level"] = unknown; } else { SecurityLevel = parsed; AdditionalData.Remove("security_level"); } } },
                 { "server_side_excludes", n => { ServerSideExcludes = n.GetBoolValue(); } },
                 { "ssl", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSsl>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSsl = default; _explicitNullProperties?.Remove("ssl"); AdditionalData["ssl"] = unknown; } else { Ssl = parsed; AdditionalData.Remove("ssl"); } } },
@@ -242,6 +248,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersRequestBodyBuffering>("request_body_buffering", RequestBodyBuffering);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersResponseBodyBuffering>("response_body_buffering", ResponseBodyBuffering);
             writer.WriteBoolValue("rocket_loader", RocketLoader);
+            writer.WriteBoolValue("search_for_agents", SearchForAgents);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSecurityLevel>("security_level", SecurityLevel);
             writer.WriteBoolValue("server_side_excludes", ServerSideExcludes);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RulesetsSetConfigRuleSetConfigurationRuleActionParametersSsl>("ssl", Ssl);

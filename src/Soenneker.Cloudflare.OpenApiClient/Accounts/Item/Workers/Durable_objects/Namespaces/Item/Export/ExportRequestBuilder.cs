@@ -22,7 +22,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/durable_objects/namespaces/{id}/export{?durable_object_id*,durable_object_name*,jurisdiction*}", pathParameters)
+        public ExportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/durable_objects/namespaces/{id}/export{?bookmark*,durable_object_id*,durable_object_name*,jurisdiction*,timestamp*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,15 +30,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/durable_objects/namespaces/{id}/export{?durable_object_id*,durable_object_name*,jurisdiction*}", rawUrl)
+        public ExportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/durable_objects/namespaces/{id}/export{?bookmark*,durable_object_id*,durable_object_name*,jurisdiction*,timestamp*}", rawUrl)
         {
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure">When receiving a 4XX status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -53,6 +54,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "409", global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersApiResponseCommonFailure.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -60,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -88,11 +90,21 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objects.Namespaces.Item.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExportRequestBuilderGetQueryParameters 
         {
+            /// <summary>Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("bookmark")]
+            public string? Bookmark { get; set; }
+#nullable restore
+#else
+            [QueryParameter("bookmark")]
+            public string Bookmark { get; set; }
+#endif
             /// <summary>The Durable Object&apos;s ID. Required unless durable_object_name is given.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,6 +128,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             /// <summary>The jurisdiction of a Durable Object selected by name.</summary>
             [QueryParameter("jurisdiction")]
             public global::Soenneker.Cloudflare.OpenApiClient.Models.DurableObjectsNamespaceExportJurisdictionParameter? Jurisdiction { get; set; }
+            /// <summary>Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark.</summary>
+            [QueryParameter("timestamp")]
+            public DateTimeOffset? Timestamp { get; set; }
         }
     }
 }

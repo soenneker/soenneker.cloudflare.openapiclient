@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("allowed_idps") is null) { _explicitNullValueAllowedIdps = default!; _explicitNullProperties?.Remove("allowed_idps"); }
             else if (parseNode.GetChildNode("allowed_idps") is { } nullNodeAllowedIdps && nullNodeAllowedIdps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedIdps = null;
+            if (parseNode.GetChildNode("assertion_alg") is null) { _explicitNullValueAssertionAlg = default!; _explicitNullProperties?.Remove("assertion_alg"); }
+            else if (parseNode.GetChildNode("assertion_alg") is { } nullNodeAssertionAlg && nullNodeAssertionAlg.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssertionAlg = null;
             if (parseNode.GetChildNode("auto_redirect_to_identity") is null) { _explicitNullValueAutoRedirectToIdentity = default!; _explicitNullProperties?.Remove("auto_redirect_to_identity"); }
             else if (parseNode.GetChildNode("auto_redirect_to_identity") is { } nullNodeAutoRedirectToIdentity && nullNodeAutoRedirectToIdentity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutoRedirectToIdentity = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
@@ -47,6 +49,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<string> AllowedIdps { get => _explicitNullValueAllowedIdps; set { _explicitNullValueAllowedIdps = value; AdditionalData?.Remove("allowed_idps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_idps"); else _explicitNullProperties?.Remove("allowed_idps"); } }
         private List<string> _explicitNullValueAllowedIdps = default!;
 #endif
+        /// <summary>The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg? AssertionAlg { get => _explicitNullValueAssertionAlg; set { _explicitNullValueAssertionAlg = value; AdditionalData?.Remove("assertion_alg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assertion_alg"); else _explicitNullProperties?.Remove("assertion_alg"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg? _explicitNullValueAssertionAlg = default!;
         /// <summary>Audience tag.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,9 +144,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "allowed_idps", n => { AllowedIdps = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "assertion_alg", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAssertionAlg = default; _explicitNullProperties?.Remove("assertion_alg"); AdditionalData["assertion_alg"] = unknown; } else { AssertionAlg = parsed; AdditionalData.Remove("assertion_alg"); } } },
                 { "aud", n => { Aud = n.GetStringValue(); } },
                 { "auto_redirect_to_identity", n => { AutoRedirectToIdentity = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -162,6 +168,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowed_idps", AllowedIdps);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg>("assertion_alg", AssertionAlg);
             writer.WriteBoolValue("auto_redirect_to_identity", AutoRedirectToIdentity);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);

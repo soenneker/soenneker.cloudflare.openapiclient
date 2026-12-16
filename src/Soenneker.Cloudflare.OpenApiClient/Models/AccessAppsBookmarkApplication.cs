@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("app_launcher_visible") is null) { _explicitNullValueAppLauncherVisible = default!; _explicitNullProperties?.Remove("app_launcher_visible"); }
             else if (parseNode.GetChildNode("app_launcher_visible") is { } nullNodeAppLauncherVisible && nullNodeAppLauncherVisible.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AppLauncherVisible = null;
+            if (parseNode.GetChildNode("assertion_alg") is null) { _explicitNullValueAssertionAlg = default!; _explicitNullProperties?.Remove("assertion_alg"); }
+            else if (parseNode.GetChildNode("assertion_alg") is { } nullNodeAssertionAlg && nullNodeAssertionAlg.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssertionAlg = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("domain") is null) { _explicitNullValueDomain = default!; _explicitNullProperties?.Remove("domain"); }
@@ -42,6 +44,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The app_launcher_visible property</summary>
         public bool? AppLauncherVisible { get => _explicitNullValueAppLauncherVisible; set { _explicitNullValueAppLauncherVisible = value; AdditionalData?.Remove("app_launcher_visible"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("app_launcher_visible"); else _explicitNullProperties?.Remove("app_launcher_visible"); } }
         private bool? _explicitNullValueAppLauncherVisible = default!;
+        /// <summary>The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg? AssertionAlg { get => _explicitNullValueAssertionAlg; set { _explicitNullValueAssertionAlg = value; AdditionalData?.Remove("assertion_alg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assertion_alg"); else _explicitNullProperties?.Remove("assertion_alg"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg? _explicitNullValueAssertionAlg = default!;
         /// <summary>Audience tag.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,9 +145,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "app_launcher_visible", n => { AppLauncherVisible = n.GetBoolValue(); } },
+                { "assertion_alg", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAssertionAlg = default; _explicitNullProperties?.Remove("assertion_alg"); AdditionalData["assertion_alg"] = unknown; } else { AssertionAlg = parsed; AdditionalData.Remove("assertion_alg"); } } },
                 { "aud", n => { Aud = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "domain", n => { Domain = n.GetStringValue(); } },
@@ -162,6 +168,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("app_launcher_visible", AppLauncherVisible);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AccessAssertionAlg>("assertion_alg", AssertionAlg);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("domain", Domain);
             writer.WriteStringValue("id", Id);

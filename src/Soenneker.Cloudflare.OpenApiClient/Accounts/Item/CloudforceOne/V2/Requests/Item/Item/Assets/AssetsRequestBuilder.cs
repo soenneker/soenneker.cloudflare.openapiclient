@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Item;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Upload;
 using System.Collections.Generic;
 using System.IO;
@@ -21,6 +22,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requ
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List.ListRequestBuilder List
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List.ListRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The multipart property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart.MultipartRequestBuilder Multipart
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart.MultipartRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The upload property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Upload.UploadRequestBuilder Upload

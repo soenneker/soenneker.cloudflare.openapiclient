@@ -1837,6 +1837,30 @@
               }
             }
           },
+          "400": {
+            "description": "The request was rejected before any appeal was created: the path parameters or body are malformed,\nno mitigation was selected, a mitigation appeal has a missing or unsupported\nreason (it must be `removed` or `misclassified`), the report does not support\nthis appeal, or the report-level appeal is invalid or incomplete.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/abuse-reports_Message"
+                      }
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
           "401": {
             "description": "The request is not authorized. Missing or invalid credentials may be\nrejected with the standard Cloudflare API authentication error. If\ncredentials are valid, the API token does not have the\n`Trust and Safety Write` permission for this account.",
             "content": {
@@ -10247,7 +10271,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint is deprecated in favor of using a specialized Access Application App Type.",
           "display": true,
-          "eol": "2023-03-19T00:00:00Z",
+          "eol": "2023-03-19",
           "id": "bookmarks_deprecation"
         },
         "x-fern-availability": "deprecated",
@@ -10334,7 +10358,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint is deprecated in favor of using a specialized Access Application App Type.",
           "display": true,
-          "eol": "2023-03-19T00:00:00Z",
+          "eol": "2023-03-19",
           "id": "bookmarks_deprecation"
         },
         "x-fern-availability": "deprecated",
@@ -10417,7 +10441,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint is deprecated in favor of using a specialized Access Application App Type.",
           "display": true,
-          "eol": "2023-03-19T00:00:00Z",
+          "eol": "2023-03-19",
           "id": "bookmarks_deprecation"
         },
         "x-fern-availability": "deprecated",
@@ -10495,7 +10519,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint is deprecated in favor of using a specialized Access Application App Type.",
           "display": true,
-          "eol": "2023-03-19T00:00:00Z",
+          "eol": "2023-03-19",
           "id": "bookmarks_deprecation"
         },
         "x-fern-availability": "deprecated",
@@ -10570,7 +10594,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint is deprecated in favor of using a specialized Access Application App Type.",
           "display": true,
-          "eol": "2023-03-19T00:00:00Z",
+          "eol": "2023-03-19",
           "id": "bookmarks_deprecation"
         },
         "x-fern-availability": "deprecated",
@@ -23104,7 +23128,7 @@
                             "description": "Time the namespace was created.",
                             "type": "string",
                             "format": "date-time",
-                            "example": "2025-09-21T14:30:00Z"
+                            "example": "2025-09-21T14:30:00.000Z"
                           },
                           "id": {
                             "description": "Unique identifier of the namespace.",
@@ -23120,7 +23144,7 @@
                             "description": "Time the namespace was last updated.",
                             "type": "string",
                             "format": "date-time",
-                            "example": "2025-09-21T14:30:00Z"
+                            "example": "2025-09-21T14:30:00.000Z"
                           }
                         },
                         "required": [
@@ -23434,7 +23458,7 @@
                           "description": "Time the namespace was created.",
                           "type": "string",
                           "format": "date-time",
-                          "example": "2025-09-21T14:30:00Z"
+                          "example": "2025-09-21T14:30:00.000Z"
                         },
                         "id": {
                           "description": "Unique identifier of the namespace.",
@@ -23450,7 +23474,7 @@
                           "description": "Time the namespace was last updated.",
                           "type": "string",
                           "format": "date-time",
-                          "example": "2025-09-21T14:30:00Z"
+                          "example": "2025-09-21T14:30:00.000Z"
                         }
                       },
                       "required": [
@@ -23976,7 +24000,7 @@
                           "description": "Time the namespace was created.",
                           "type": "string",
                           "format": "date-time",
-                          "example": "2025-09-21T14:30:00Z"
+                          "example": "2025-09-21T14:30:00.000Z"
                         },
                         "id": {
                           "description": "Unique identifier of the namespace.",
@@ -23992,7 +24016,7 @@
                           "description": "Time the namespace was last updated.",
                           "type": "string",
                           "format": "date-time",
-                          "example": "2025-09-21T14:30:00Z"
+                          "example": "2025-09-21T14:30:00.000Z"
                         }
                       },
                       "required": [
@@ -26278,7 +26302,7 @@
                   "referenceDate": {
                     "description": "Temporal anchor for relative date references in the query.",
                     "type": "string",
-                    "example": "2025-09-21T00:00:00Z"
+                    "example": "2025-09-21"
                   },
                   "responseLength": {
                     "description": "Verbosity of the synthesized answer. Defaults to 'medium'.",
@@ -32648,14 +32672,14 @@
                             "x-auditable": true
                           },
                           "secret_name_format": {
-                            "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                            "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                             "type": "string",
                             "enum": [
                               "id",
                               "internal_id"
                             ],
                             "x-auditable": true,
-                            "x-stainless-terraform-configurability": "computed"
+                            "x-stainless-terraform-configurability": "computed_optional"
                           },
                           "secret_name_prefix": {
                             "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -33481,14 +33505,14 @@
                     "x-auditable": true
                   },
                   "secret_name_format": {
-                    "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                    "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                     "type": "string",
                     "enum": [
                       "id",
                       "internal_id"
                     ],
                     "x-auditable": true,
-                    "x-stainless-terraform-configurability": "computed"
+                    "x-stainless-terraform-configurability": "computed_optional"
                   },
                   "spend_limits": {
                     "type": "object",
@@ -34229,14 +34253,14 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
-                          "x-stainless-terraform-configurability": "computed"
+                          "x-stainless-terraform-configurability": "computed_optional"
                         },
                         "secret_name_prefix": {
                           "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -46628,6 +46652,11 @@
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
+                              "identity_tracking": {
+                                "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                                "type": "boolean",
+                                "example": true
+                              },
                               "oidc_audience": {
                                 "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
                                 "type": "string",
@@ -46654,6 +46683,15 @@
                                 "type": "string",
                                 "x-stainless-terraform-configurability": "computed"
                               },
+                              "source_identity": {
+                                "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                                "type": "string",
+                                "example": "uuid",
+                                "enum": [
+                                  "uuid",
+                                  "email"
+                                ]
+                              },
                               "sts_region": {
                                 "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
                                 "type": "string",
@@ -46664,6 +46702,8 @@
                             "required": [
                               "role_arn",
                               "sts_region",
+                              "identity_tracking",
+                              "source_identity",
                               "oidc_issuer",
                               "oidc_audience",
                               "oidc_subject",
@@ -46867,11 +46907,25 @@
                         "type": "object",
                         "additionalProperties": false,
                         "properties": {
+                          "identity_tracking": {
+                            "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                            "type": "boolean",
+                            "example": true
+                          },
                           "role_arn": {
                             "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
                             "type": "string",
                             "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
                             "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                          },
+                          "source_identity": {
+                            "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                            "type": "string",
+                            "example": "uuid",
+                            "enum": [
+                              "uuid",
+                              "email"
+                            ]
                           },
                           "sts_region": {
                             "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -46974,6 +47028,11 @@
                           "type": "object",
                           "additionalProperties": false,
                           "properties": {
+                            "identity_tracking": {
+                              "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                              "type": "boolean",
+                              "example": true
+                            },
                             "oidc_audience": {
                               "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
                               "type": "string",
@@ -47000,6 +47059,15 @@
                               "type": "string",
                               "x-stainless-terraform-configurability": "computed"
                             },
+                            "source_identity": {
+                              "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                              "type": "string",
+                              "example": "uuid",
+                              "enum": [
+                                "uuid",
+                                "email"
+                              ]
+                            },
                             "sts_region": {
                               "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
                               "type": "string",
@@ -47010,6 +47078,8 @@
                           "required": [
                             "role_arn",
                             "sts_region",
+                            "identity_tracking",
+                            "source_identity",
                             "oidc_issuer",
                             "oidc_audience",
                             "oidc_subject",
@@ -47231,6 +47301,11 @@
                           "type": "object",
                           "additionalProperties": false,
                           "properties": {
+                            "identity_tracking": {
+                              "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                              "type": "boolean",
+                              "example": true
+                            },
                             "oidc_audience": {
                               "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
                               "type": "string",
@@ -47257,6 +47332,15 @@
                               "type": "string",
                               "x-stainless-terraform-configurability": "computed"
                             },
+                            "source_identity": {
+                              "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                              "type": "string",
+                              "example": "uuid",
+                              "enum": [
+                                "uuid",
+                                "email"
+                              ]
+                            },
                             "sts_region": {
                               "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
                               "type": "string",
@@ -47267,6 +47351,8 @@
                           "required": [
                             "role_arn",
                             "sts_region",
+                            "identity_tracking",
+                            "source_identity",
                             "oidc_issuer",
                             "oidc_audience",
                             "oidc_subject",
@@ -47479,6 +47565,11 @@
                           "type": "object",
                           "additionalProperties": false,
                           "properties": {
+                            "identity_tracking": {
+                              "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                              "type": "boolean",
+                              "example": true
+                            },
                             "oidc_audience": {
                               "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
                               "type": "string",
@@ -47505,6 +47596,15 @@
                               "type": "string",
                               "x-stainless-terraform-configurability": "computed"
                             },
+                            "source_identity": {
+                              "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                              "type": "string",
+                              "example": "uuid",
+                              "enum": [
+                                "uuid",
+                                "email"
+                              ]
+                            },
                             "sts_region": {
                               "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
                               "type": "string",
@@ -47515,6 +47615,8 @@
                           "required": [
                             "role_arn",
                             "sts_region",
+                            "identity_tracking",
+                            "source_identity",
                             "oidc_issuer",
                             "oidc_audience",
                             "oidc_subject",
@@ -47674,8 +47776,8 @@
       },
       "put": {
         "operationId": "aig-config-update-providers",
-        "summary": "Rotate a provider key",
-        "description": "Replaces the stored API key of a provider key configuration. Only the key can change.",
+        "summary": "Update a provider config",
+        "description": "Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.",
         "parameters": [
           {
             "name": "account_id",
@@ -47715,17 +47817,35 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "aws_role": {
+                    "description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "identity_tracking": {
+                        "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                        "type": "boolean",
+                        "example": true
+                      },
+                      "source_identity": {
+                        "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                        "type": "string",
+                        "example": "uuid",
+                        "enum": [
+                          "uuid",
+                          "email"
+                        ]
+                      }
+                    }
+                  },
                   "secret": {
-                    "description": "Provider API key to store in the Secrets Store configured on the gateway.",
+                    "description": "Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.",
                     "type": "string",
                     "x-auditable": false,
                     "x-forge-sensitive": true,
                     "x-sensitive": true
                   }
-                },
-                "required": [
-                  "secret"
-                ]
+                }
               }
             }
           }
@@ -47749,6 +47869,11 @@
                           "type": "object",
                           "additionalProperties": false,
                           "properties": {
+                            "identity_tracking": {
+                              "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+                              "type": "boolean",
+                              "example": true
+                            },
                             "oidc_audience": {
                               "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
                               "type": "string",
@@ -47775,6 +47900,15 @@
                               "type": "string",
                               "x-stainless-terraform-configurability": "computed"
                             },
+                            "source_identity": {
+                              "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+                              "type": "string",
+                              "example": "uuid",
+                              "enum": [
+                                "uuid",
+                                "email"
+                              ]
+                            },
                             "sts_region": {
                               "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
                               "type": "string",
@@ -47785,6 +47919,8 @@
                           "required": [
                             "role_arn",
                             "sts_region",
+                            "identity_tracking",
+                            "source_identity",
                             "oidc_issuer",
                             "oidc_audience",
                             "oidc_subject",
@@ -54619,14 +54755,14 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
-                          "x-stainless-terraform-configurability": "computed"
+                          "x-stainless-terraform-configurability": "computed_optional"
                         },
                         "secret_name_prefix": {
                           "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -55545,14 +55681,14 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
-                          "x-stainless-terraform-configurability": "computed"
+                          "x-stainless-terraform-configurability": "computed_optional"
                         },
                         "secret_name_prefix": {
                           "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -56421,6 +56557,16 @@
                     "nullable": true,
                     "x-auditable": true
                   },
+                  "secret_name_format": {
+                    "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+                    "type": "string",
+                    "enum": [
+                      "id",
+                      "internal_id"
+                    ],
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed_optional"
+                  },
                   "spend_limits": {
                     "type": "object",
                     "nullable": true,
@@ -57158,14 +57304,14 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
-                          "x-stainless-terraform-configurability": "computed"
+                          "x-stainless-terraform-configurability": "computed_optional"
                         },
                         "secret_name_prefix": {
                           "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -92640,9 +92786,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -92722,9 +92865,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -92795,9 +92935,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_webhooks_components-schemas-response_collection"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -92906,9 +93043,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -93079,9 +93213,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_schemas-single_response"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -93190,9 +93321,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -93304,9 +93432,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_history_components-schemas-response_collection"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -93503,9 +93628,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -93585,9 +93707,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_api-response-collection"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -93665,9 +93784,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_single_response"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -93786,9 +93902,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_id_response"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -94157,9 +94270,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_silences_components-schemas-response_collection"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -94250,9 +94360,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_silences_components-schemas-response_collection"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -94335,9 +94442,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_silences_components-schemas-response_collection"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -94417,9 +94521,6 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/aaa_silence_components-schemas-response_collection"
-                    },
-                    {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
                   ]
@@ -94497,9 +94598,6 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    {
-                      "$ref": "#/components/schemas/aaa_silence_components-schemas-response_collection"
-                    },
                     {
                       "$ref": "#/components/schemas/aaa_api-response-common-failure-3"
                     }
@@ -108732,7 +108830,7 @@
       "post": {
         "operationId": "artifacts_repos_shallow_fork",
         "summary": "Shallow fork a repository",
-        "description": "Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.",
+        "description": "Copies the tree of one commit from a source repository in the same account into an existing empty repository as a single parentless commit. Source and target namespaces may have different jurisdictions; copied data is stored in the target namespace’s jurisdiction.",
         "parameters": [
           {
             "name": "namespace",
@@ -164916,7 +165014,7 @@
                     },
                     "created": {
                       "type": "string",
-                      "example": "1970-01-01T00:00:00Z"
+                      "example": "1970-01-01T00:00:00.000Z"
                     },
                     "data": {
                       "type": "string",
@@ -166063,7 +166161,7 @@
                             "attacker": "APT28",
                             "category": "intrusion",
                             "datasetId": "a1b2c3d4-0001-4000-8000-000000000001",
-                            "date": "2026-06-01T00:00:00Z",
+                            "date": "2026-06-01",
                             "event": "Attacker registered domain evil.example.com",
                             "id": "event:550e8400-e29b-41d4-a716-446655440000",
                             "role": "focal",
@@ -166147,7 +166245,7 @@
                           "attacker": "APT28",
                           "category": "intrusion",
                           "datasetId": "a1b2c3d4-0001-4000-8000-000000000001",
-                          "date": "2026-06-01T00:00:00Z",
+                          "date": "2026-06-01",
                           "event": "Attacker registered domain evil.example.com for C2 infrastructure",
                           "id": "event:550e8400-e29b-41d4-a716-446655440000",
                           "role": "focal",
@@ -166159,7 +166257,7 @@
                             "attacker": "APT28",
                             "category": "intrusion",
                             "datasetId": "a1b2c3d4-0001-4000-8000-000000000001",
-                            "date": "2026-06-01T00:00:00Z",
+                            "date": "2026-06-01",
                             "event": "Attacker registered domain evil.example.com for C2 infrastructure",
                             "id": "event:550e8400-e29b-41d4-a716-446655440000",
                             "role": "focal",
@@ -169273,7 +169371,7 @@
                     },
                     "created": {
                       "type": "string",
-                      "example": "1970-01-01T00:00:00Z"
+                      "example": "1970-01-01T00:00:00.000Z"
                     },
                     "data": {
                       "type": "string",
@@ -170750,7 +170848,7 @@
                           },
                           "dateOfDiscovery": {
                             "type": "string",
-                            "example": "2024-01-15T00:00:00Z"
+                            "example": "2024-01-15"
                           },
                           "description": {
                             "type": "string"
@@ -171557,7 +171655,7 @@
                           },
                           "dateOfDiscovery": {
                             "type": "string",
-                            "example": "2024-01-15T00:00:00Z"
+                            "example": "2024-01-15"
                           },
                           "description": {
                             "type": "string"
@@ -172823,7 +172921,7 @@
                   "dateOfDiscovery": {
                     "description": "Date of discovery (ISO YYYY-MM-DD). Optional.",
                     "type": "string",
-                    "example": "2024-01-15T00:00:00Z",
+                    "example": "2024-01-15",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   },
                   "description": {
@@ -173271,7 +173369,7 @@
                     },
                     "dateOfDiscovery": {
                       "type": "string",
-                      "example": "2024-01-15T00:00:00Z"
+                      "example": "2024-01-15"
                     },
                     "description": {
                       "type": "string"
@@ -174004,7 +174102,7 @@
                     },
                     "dateOfDiscovery": {
                       "type": "string",
-                      "example": "2024-01-15T00:00:00Z"
+                      "example": "2024-01-15"
                     },
                     "description": {
                       "type": "string"
@@ -174563,7 +174661,7 @@
                   "dateOfDiscovery": {
                     "description": "Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing.",
                     "type": "string",
-                    "example": "2024-01-15T00:00:00Z",
+                    "example": "2024-01-15",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   },
                   "description": {
@@ -175007,7 +175105,7 @@
                     },
                     "dateOfDiscovery": {
                       "type": "string",
-                      "example": "2024-01-15T00:00:00Z"
+                      "example": "2024-01-15"
                     },
                     "description": {
                       "type": "string"
@@ -178170,7 +178268,7 @@
                     },
                     "created": {
                       "type": "string",
-                      "example": "1970-01-01T00:00:00Z"
+                      "example": "1970-01-01"
                     },
                     "data": {
                       "type": "object"
@@ -201163,6 +201261,968 @@
           "cloudforce-one.read",
           "cloudforce-one.write"
         ]
+      }
+    },
+    "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart": {
+      "post": {
+        "operationId": "post_DashboardAssetMultipartCreate",
+        "summary": "Start a chunked asset upload (Customer)",
+        "description": "Starts a multipart upload for a file too large for a single request. Returns the upload id, key and part plan: send `part_count` parts of `part_size` bytes (the last may be smaller) to the parts endpoint, then complete.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID.",
+            "required": true,
+            "schema": {
+              "description": "Account ID.",
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "in": "path",
+            "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+            "required": true,
+            "schema": {
+              "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+              "type": "string",
+              "example": "threat-intelligence",
+              "enum": [
+                "threat-intelligence",
+                "incident-response",
+                "ir-emergency-response",
+                "table-top",
+                "pentest",
+                "irp",
+                "threat-hunting",
+                "cybersecurity-assessment",
+                "react-general",
+                "legal-response",
+                "soc-alerts",
+                "demo"
+              ]
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "description": "RFI UUID",
+            "required": true,
+            "schema": {
+              "description": "RFI UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content_type": {
+                    "description": "MIME type of the file.",
+                    "type": "string",
+                    "enum": [
+                      "image/jpeg",
+                      "image/png",
+                      "image/gif",
+                      "application/pdf",
+                      "text/plain",
+                      "application/msword",
+                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                      "application/toml",
+                      "text/x-toml",
+                      "application/json",
+                      "text/yaml",
+                      "application/yaml",
+                      "text/x-yaml",
+                      "application/zip",
+                      "application/x-zip-compressed",
+                      "text/csv",
+                      "application/octet-stream"
+                    ]
+                  },
+                  "file_name": {
+                    "description": "Original file name, shown on the request.",
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 1
+                  },
+                  "file_size": {
+                    "description": "Exact size of the whole file, in bytes.",
+                    "type": "integer",
+                    "exclusiveMinimum": true,
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "file_name",
+                  "content_type",
+                  "file_size"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upload started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "description": "Upload id (same as upload_id).",
+                          "type": "string"
+                        },
+                        "key": {
+                          "description": "Opaque upload key; send it with every part, complete and abort.",
+                          "type": "string"
+                        },
+                        "part_count": {
+                          "description": "Number of parts to send.",
+                          "type": "integer"
+                        },
+                        "part_size": {
+                          "description": "Bytes in every part except the last.",
+                          "type": "integer"
+                        },
+                        "upload_id": {
+                          "description": "Upload id; send it with every part, complete and abort.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "upload_id",
+                        "key",
+                        "part_size",
+                        "part_count"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RFI request not found for this account."
+          },
+          "413": {
+            "description": "Declared file size is over the configured maximum."
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          }
+        ],
+        "tags": [
+          "Dashboard Assets"
+        ],
+        "x-api-token-group": [
+          "Cloudforce One Write"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-fern-sdk-method-name": "create",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-forge-method-name": "create",
+        "x-forge-oauth-scopes": [
+          "cloudforce-one.write"
+        ],
+        "x-stability": "beta"
+      }
+    },
+    "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/abort": {
+      "post": {
+        "operationId": "post_DashboardAssetMultipartAbort",
+        "summary": "Abort a chunked asset upload (Customer)",
+        "description": "Discards an unfinished multipart upload and any parts already sent.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID.",
+            "required": true,
+            "schema": {
+              "description": "Account ID.",
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "in": "path",
+            "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+            "required": true,
+            "schema": {
+              "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+              "type": "string",
+              "example": "threat-intelligence",
+              "enum": [
+                "threat-intelligence",
+                "incident-response",
+                "ir-emergency-response",
+                "table-top",
+                "pentest",
+                "irp",
+                "threat-hunting",
+                "cybersecurity-assessment",
+                "react-general",
+                "legal-response",
+                "soc-alerts",
+                "demo"
+              ]
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "description": "RFI UUID",
+            "required": true,
+            "schema": {
+              "description": "RFI UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "Upload key returned when the upload was started.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "upload_id": {
+                    "description": "Upload id returned when the upload was started.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "upload_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upload aborted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "aborted": {
+                          "description": "The upload and its parts were discarded.",
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        }
+                      },
+                      "required": [
+                        "aborted"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key does not belong to this request."
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          }
+        ],
+        "tags": [
+          "Dashboard Assets"
+        ],
+        "x-api-token-group": [
+          "Cloudforce One Write"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-fern-sdk-method-name": "delete",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-forge-method-name": "delete",
+        "x-forge-oauth-scopes": [
+          "cloudforce-one.write"
+        ],
+        "x-stability": "beta"
+      }
+    },
+    "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/complete": {
+      "post": {
+        "operationId": "post_DashboardAssetMultipartComplete",
+        "summary": "Complete a chunked asset upload (Customer)",
+        "description": "Joins the uploaded parts and records the file as an asset on the request. Size, name and type are taken from what was stored. Safe to retry with the same body: a retry returns the same asset.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID.",
+            "required": true,
+            "schema": {
+              "description": "Account ID.",
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "in": "path",
+            "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+            "required": true,
+            "schema": {
+              "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+              "type": "string",
+              "example": "threat-intelligence",
+              "enum": [
+                "threat-intelligence",
+                "incident-response",
+                "ir-emergency-response",
+                "table-top",
+                "pentest",
+                "irp",
+                "threat-hunting",
+                "cybersecurity-assessment",
+                "react-general",
+                "legal-response",
+                "soc-alerts",
+                "demo"
+              ]
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "description": "RFI UUID",
+            "required": true,
+            "schema": {
+              "description": "RFI UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "description": "Optional description of the file.",
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "key": {
+                    "description": "Upload key returned when the upload was started.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "metadata": {
+                    "description": "Optional string key/value metadata.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "parts": {
+                    "description": "Every uploaded part, in part-number order.",
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "etag": {
+                          "description": "Etag returned when the part was uploaded.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "part_number": {
+                          "description": "Part number.",
+                          "type": "integer",
+                          "maximum": 10000,
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "part_number",
+                        "etag"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "minItems": 1
+                  },
+                  "upload_id": {
+                    "description": "Upload id returned when the upload was started.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "upload_id",
+                  "parts"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Asset recorded; same shape as the single-request upload. A retry returns the same asset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "contentType": {
+                          "description": "MIME type of the file.",
+                          "type": "string"
+                        },
+                        "downloadable": {
+                          "description": "Whether the agent may download this asset under the current policy.",
+                          "type": "boolean"
+                        },
+                        "expiresAt": {
+                          "description": "When access to the asset expires, if ever.",
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "fileName": {
+                          "description": "Original file name.",
+                          "type": "string"
+                        },
+                        "fileSize": {
+                          "description": "Stored size in bytes.",
+                          "type": "number"
+                        },
+                        "id": {
+                          "description": "Asset id.",
+                          "type": "string"
+                        },
+                        "is_cloudflare_team": {
+                          "description": "Whether the asset was shared by the Cloudflare team; consistent with origin.",
+                          "type": "boolean"
+                        },
+                        "metadata": {
+                          "description": "String key/value metadata supplied at upload.",
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          },
+                          "nullable": true
+                        },
+                        "origin": {
+                          "description": "Who shared the asset: self or cloudflare.",
+                          "type": "string"
+                        },
+                        "state": {
+                          "description": "Lifecycle state of the asset.",
+                          "type": "string"
+                        },
+                        "tlp": {
+                          "description": "Traffic Light Protocol level; dashboard uploads are clear.",
+                          "type": "string",
+                          "enum": [
+                            "clear"
+                          ]
+                        },
+                        "uploadedAt": {
+                          "description": "When the asset was recorded (ISO 8601).",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "fileName",
+                        "fileSize",
+                        "contentType",
+                        "uploadedAt",
+                        "tlp",
+                        "state",
+                        "origin",
+                        "is_cloudflare_team",
+                        "downloadable",
+                        "expiresAt"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The parts list does not cover every planned part exactly once."
+          },
+          "403": {
+            "description": "The key does not belong to this request."
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          }
+        ],
+        "tags": [
+          "Dashboard Assets"
+        ],
+        "x-api-token-group": [
+          "Cloudforce One Write"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-fern-sdk-method-name": "complete",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-forge-method-name": "complete",
+        "x-forge-oauth-scopes": [
+          "cloudforce-one.write"
+        ],
+        "x-stability": "beta"
+      }
+    },
+    "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}": {
+      "put": {
+        "operationId": "put_DashboardAssetMultipartPart",
+        "summary": "Upload one part of a chunked asset upload (Customer)",
+        "description": "Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 104857600 bytes). The body is streamed to storage. Keep the returned etag for complete.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID.",
+            "required": true,
+            "schema": {
+              "description": "Account ID.",
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "in": "path",
+            "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+            "required": true,
+            "schema": {
+              "description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+              "type": "string",
+              "example": "threat-intelligence",
+              "enum": [
+                "threat-intelligence",
+                "incident-response",
+                "ir-emergency-response",
+                "table-top",
+                "pentest",
+                "irp",
+                "threat-hunting",
+                "cybersecurity-assessment",
+                "react-general",
+                "legal-response",
+                "soc-alerts",
+                "demo"
+              ]
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "description": "RFI UUID",
+            "required": true,
+            "schema": {
+              "description": "RFI UUID",
+              "type": "string"
+            }
+          },
+          {
+            "name": "part_number",
+            "in": "path",
+            "description": "Part number, 1 to 10000",
+            "required": true,
+            "schema": {
+              "description": "Part number, 1 to 10000",
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "description": "Upload key returned when the upload was started.",
+            "required": true,
+            "schema": {
+              "description": "Upload key returned when the upload was started.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "query",
+            "description": "Upload id returned when the upload was started.",
+            "required": true,
+            "schema": {
+              "description": "Upload id returned when the upload was started.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Part stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "number"
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "etag": {
+                          "description": "Etag of the stored part; list it in complete.",
+                          "type": "string"
+                        },
+                        "part_number": {
+                          "description": "Part number that was stored.",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "part_number",
+                        "etag"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed part number or Content-Length, or a part shorter than planned."
+          },
+          "403": {
+            "description": "The key does not belong to this request."
+          },
+          "411": {
+            "description": "Content-Length is missing."
+          },
+          "413": {
+            "description": "Part is longer than planned."
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          }
+        ],
+        "tags": [
+          "Dashboard Assets"
+        ],
+        "x-api-token-group": [
+          "Cloudforce One Write"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-fern-sdk-method-name": "upload",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+        "x-forge-method-name": "upload",
+        "x-forge-oauth-scopes": [
+          "cloudforce-one.write"
+        ],
+        "x-stability": "beta"
       }
     },
     "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/upload": {
@@ -225045,12 +226105,12 @@
                                 "from": {
                                   "type": "string",
                                   "format": "date-time",
-                                  "example": "2026-10-01T00:00:00Z"
+                                  "example": "2026-10-01T00:00:00.000Z"
                                 },
                                 "to": {
                                   "type": "string",
                                   "format": "date-time",
-                                  "example": "2026-10-02T00:00:00Z"
+                                  "example": "2026-10-02T00:00:00.000Z"
                                 }
                               }
                             }
@@ -225218,12 +226278,12 @@
                                 "from": {
                                   "type": "string",
                                   "format": "date-time",
-                                  "example": "2026-10-01T00:00:00Z"
+                                  "example": "2026-10-01T00:00:00.000Z"
                                 },
                                 "to": {
                                   "type": "string",
                                   "format": "date-time",
-                                  "example": "2026-10-02T00:00:00Z"
+                                  "example": "2026-10-02T00:00:00.000Z"
                                 }
                               }
                             }
@@ -232491,6 +233551,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -232695,6 +233761,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -232823,6 +233895,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -233367,6 +234445,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -233595,6 +234679,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -233739,6 +234829,12 @@
             "schema": {
               "$ref": "#/components/schemas/teams-devices_identifier"
             }
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_page"
+          },
+          {
+            "$ref": "#/components/parameters/teams-devices_profile_list_per_page"
           }
         ],
         "responses": {
@@ -251741,15 +252837,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -251831,15 +252919,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -252415,15 +253495,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_view_response_collection"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -252507,15 +253579,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_view_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -252705,15 +253769,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_view_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -252805,15 +253861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_view_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -253115,7 +254163,7 @@
             },
             "deprecated": true,
             "x-stainless-deprecation-message": "Use cursor pagination instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           }
         ],
         "responses": {
@@ -253761,7 +254809,7 @@
                     "deprecated": true,
                     "nullable": true,
                     "x-stainless-deprecation-message": "This field is nonfunctional.",
-                    "x-sunset": "2026-12-01T00:00:00Z"
+                    "x-sunset": "2026-12-01"
                   },
                   "ids": {
                     "description": "List of message IDs to move.",
@@ -253782,7 +254830,7 @@
                     "deprecated": true,
                     "x-auditable": true,
                     "x-stainless-deprecation-message": "Use `ids` instead.",
-                    "x-sunset": "2026-11-01T00:00:00Z"
+                    "x-sunset": "2026-11-01"
                   }
                 },
                 "required": [
@@ -254317,7 +255365,7 @@
                     "deprecated": true,
                     "nullable": true,
                     "x-stainless-deprecation-message": "This field is nonfunctional.",
-                    "x-sunset": "2026-12-01T00:00:00Z"
+                    "x-sunset": "2026-12-01"
                   }
                 },
                 "required": [
@@ -254743,9 +255791,9 @@
               "format": "date"
             },
             "deprecated": true,
-            "example": "2020-08-01T00:00:00Z",
+            "example": "2020-08-01",
             "x-stainless-deprecation-message": "Use `start` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           {
             "name": "to_date",
@@ -254756,9 +255804,9 @@
               "format": "date"
             },
             "deprecated": true,
-            "example": "2020-09-01T00:00:00Z",
+            "example": "2020-09-01",
             "x-stainless-deprecation-message": "Use `end` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           {
             "$ref": "#/components/parameters/email-security_page"
@@ -312848,7 +313896,7 @@
                 "example": {
                   "deployment_configs": {
                     "production": {
-                      "compatibility_date": "2022-01-01T00:00:00Z",
+                      "compatibility_date": "2022-01-01",
                       "compatibility_flags": [
                         "url_standard"
                       ],
@@ -313165,9 +314213,9 @@
                     "format": "binary"
                   },
                   "manifest": {
-                    "description": "JSON-encoded object mapping deployment file paths to their uploaded content hashes.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
+                    "description": "JSON-encoded object mapping deployment file paths to their uploaded content hashes.\nEach hash must be the 32-character lowercase hexadecimal key the file was uploaded with.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
                     "type": "string",
-                    "example": "{\"index.html\": \"abc123\", \"style.css\": \"def456\"}"
+                    "example": "{\"/index.html\": \"a948904f2f0f479b8f936b8a0c5d9882\", \"/style.css\": \"b026324c6904b2a9cb4b88d6d61c81d1\"}"
                   },
                   "pages_build_output_dir": {
                     "description": "The build output directory path.",
@@ -331108,7 +332156,7 @@
                               "isBucketClear": true,
                               "prefix": ""
                             },
-                            "startTime": "2026-07-20T12:00:00Z",
+                            "startTime": "2026-07-20T12:00:00.000Z",
                             "status": "RUNNING"
                           }
                         ],
@@ -331260,7 +332308,7 @@
                       "errors": [],
                       "messages": [],
                       "result": {
-                        "endTime": "2026-07-20T12:00:00Z",
+                        "endTime": "2026-07-20T12:00:00.000Z",
                         "id": "69f94626-a3fe-47bc-9615-e791b4d53c53",
                         "jobType": "prefixDelete",
                         "prefixDelete": {
@@ -331268,7 +332316,7 @@
                           "isBucketClear": true,
                           "prefix": ""
                         },
-                        "startTime": "2026-07-20T12:00:00Z",
+                        "startTime": "2026-07-20T12:00:00.000Z",
                         "status": "COMPLETED"
                       },
                       "success": true
@@ -331287,7 +332335,7 @@
                           "isBucketClear": true,
                           "prefix": ""
                         },
-                        "startTime": "2026-07-20T12:00:00Z",
+                        "startTime": "2026-07-20T12:00:00.000Z",
                         "status": "ENQUEUED"
                       },
                       "success": true
@@ -331301,7 +332349,7 @@
                       "result": {
                         "id": "3c1f9a52-0b8e-4f5d-9d0e-4a1b2c3d4e5f",
                         "jobType": "storageClassMigration",
-                        "startTime": "2026-09-04T12:00:00Z",
+                        "startTime": "2026-09-04T12:00:00.000Z",
                         "status": "ENQUEUED",
                         "storageClassMigration": {
                           "destinationStorageClass": "InfrequentAccess",
@@ -331470,7 +332518,7 @@
                       "errors": [],
                       "messages": [],
                       "result": {
-                        "endTime": "2026-07-20T12:14:31Z",
+                        "endTime": "2026-07-20T12:14:31.000Z",
                         "id": "7f24658b-31d7-4b91-9a12-cb5a2c99b294",
                         "jobType": "prefixDelete",
                         "prefixDelete": {
@@ -331478,7 +332526,7 @@
                           "isBucketClear": true,
                           "prefix": ""
                         },
-                        "startTime": "2026-07-20T12:00:00Z",
+                        "startTime": "2026-07-20T12:00:00.000Z",
                         "status": "COMPLETED"
                       },
                       "success": true
@@ -334002,7 +335050,7 @@
                       "data": [
                         {
                           "count": 4,
-                          "date": "2023-07-15T00:00:00Z",
+                          "date": "2023-07-15",
                           "total_ingest_seconds": 531,
                           "total_viewer_seconds": 116
                         }
@@ -334445,8 +335493,8 @@
                         "ingest_seconds": 600,
                         "invoked_time": "2023-07-15T07:08:26.634Z",
                         "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-                        "started_time": "2023-07-15T07:08:39Z",
-                        "stopped_time": "2023-07-15T07:18:39Z",
+                        "started_time": "2023-07-15T07:08:39.000Z",
+                        "stopped_time": "2023-07-15T07:18:39.000Z",
                         "updated_at": "2023-07-15T07:18:40.742Z",
                         "viewer_seconds": 1200
                       },
@@ -334585,8 +335633,8 @@
                             "ingest_seconds": 600,
                             "invoked_time": "2023-07-15T07:08:26.634Z",
                             "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-                            "started_time": "2023-07-15T07:08:39Z",
-                            "stopped_time": "2023-07-15T07:18:39Z",
+                            "started_time": "2023-07-15T07:08:39.000Z",
+                            "stopped_time": "2023-07-15T07:18:39.000Z",
                             "updated_at": "2023-07-15T07:18:40.742Z",
                             "viewer_seconds": 1200
                           }
@@ -334733,7 +335781,7 @@
                           "ingest_seconds": 600,
                           "invoked_time": "2023-07-15T07:08:26.634Z",
                           "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-                          "started_time": "2023-07-15T07:08:39Z",
+                          "started_time": "2023-07-15T07:08:39.000Z",
                           "stopped_time": null,
                           "updated_at": "2023-07-15T07:18:40.742Z",
                           "viewer_seconds": 1200
@@ -335868,8 +336916,8 @@
                               "ingest_seconds": 600,
                               "invoked_time": "2023-07-15T07:08:26.634Z",
                               "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-                              "started_time": "2023-07-15T07:08:39Z",
-                              "stopped_time": "2023-07-15T07:18:39Z",
+                              "started_time": "2023-07-15T07:08:39.000Z",
+                              "stopped_time": "2023-07-15T07:18:39.000Z",
                               "updated_at": "2023-07-15T07:18:40.742Z",
                               "viewer_seconds": 1200
                             }
@@ -338103,8 +339151,8 @@
                             "ingest_seconds": 600,
                             "invoked_time": "2023-07-15T07:08:26.634Z",
                             "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-                            "started_time": "2023-07-15T07:08:39Z",
-                            "stopped_time": "2023-07-15T07:18:39Z",
+                            "started_time": "2023-07-15T07:08:39.000Z",
+                            "stopped_time": "2023-07-15T07:18:39.000Z",
                             "updated_at": "2023-07-15T07:18:40.742Z",
                             "viewer_seconds": 1200
                           }
@@ -366780,6 +367828,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -366889,6 +367940,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -366997,6 +368051,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -367079,6 +368136,9 @@
           }
         },
         "security": [
+          {
+            "api_token": []
+          },
           {
             "api_email": [],
             "api_key": []
@@ -367224,6 +368284,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -367310,6 +368373,9 @@
           }
         },
         "security": [
+          {
+            "api_token": []
+          },
           {
             "api_email": [],
             "api_key": []
@@ -367405,6 +368471,9 @@
           }
         },
         "security": [
+          {
+            "api_token": []
+          },
           {
             "api_email": [],
             "api_key": []
@@ -381961,7 +383030,7 @@
                             "properties": {
                               "time": {
                                 "type": "string",
-                                "example": "2024-09-30T23:54:02.881Z"
+                                "example": "2024-09-30T23:54:02.881000+00:00"
                               },
                               "url": {
                                 "type": "string",
@@ -382199,7 +383268,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       },
       "post": {
         "operationId": "vectorize-(-deprecated)-create-vectorize-index",
@@ -382301,7 +383370,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}": {
@@ -382404,7 +383473,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       },
       "get": {
         "operationId": "vectorize-(-deprecated)-get-vectorize-index",
@@ -382506,7 +383575,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       },
       "put": {
         "operationId": "vectorize-(-deprecated)-update-vectorize-index",
@@ -382616,7 +383685,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}/delete-by-ids": {
@@ -382723,7 +383792,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}/get-by-ids": {
@@ -382832,7 +383901,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}/insert": {
@@ -382947,7 +384016,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}/query": {
@@ -383061,7 +384130,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/indexes/{index_name}/upsert": {
@@ -383171,7 +384240,7 @@
         "x-forge-sunset": {
           "date": "2030-01-01T00:00:00Z"
         },
-        "x-sunset": "2030-01-01T00:00:00Z"
+        "x-sunset": "2030-01-01"
       }
     },
     "/accounts/{account_id}/vectorize/v2/indexes": {
@@ -391869,7 +392938,7 @@
       "get": {
         "operationId": "durable-objects-namespace-export",
         "summary": "Export a Durable Object's SQLite database",
-        "description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
+        "description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
         "parameters": [
           {
             "name": "account_id",
@@ -391917,16 +392986,44 @@
                 "none"
               ]
             }
+          },
+          {
+            "name": "bookmark",
+            "in": "query",
+            "description": "Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "description": "Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "A zip of the Durable Object's SQLite database and WAL.",
+            "description": "A zip of the Durable Object's SQLite database and WAL. A complete export also holds BOOKMARK.txt, the bookmark of the exported state.",
             "content": {
               "application/zip": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The bookmark is not in durable storage yet, or it is the state before a recovery that has not completed; retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/workers_api-response-common-failure"
                 }
               }
             }
@@ -480548,7 +481645,7 @@
                         "anchorTs": {
                           "type": "string",
                           "format": "date-time",
-                          "example": "2026-04-18T16:00:00Z"
+                          "example": "2026-04-18T16:00:00.000Z"
                         },
                         "asns": {
                           "type": "array",
@@ -492209,7 +493306,7 @@
                             "modified": {
                               "description": "When MITRE last changed it, `YYYY-MM-DD`.",
                               "type": "string",
-                              "example": "2025-04-03T00:00:00Z"
+                              "example": "2025-04-03"
                             },
                             "name": {
                               "description": "MITRE's name.",
@@ -492356,7 +493453,7 @@
                             "submitted": {
                               "description": "When MITRE added it, `YYYY-MM-DD`.",
                               "type": "string",
-                              "example": "2006-07-19T00:00:00Z"
+                              "example": "2006-07-19"
                             },
                             "taxonomyMappings": {
                               "description": "Entries in other taxonomies it maps to.",
@@ -492737,7 +493834,7 @@
                             "modified": {
                               "description": "When MITRE last changed it, `YYYY-MM-DD`.",
                               "type": "string",
-                              "example": "2025-04-03T00:00:00Z"
+                              "example": "2025-04-03"
                             },
                             "name": {
                               "description": "MITRE's name.",
@@ -492994,7 +494091,7 @@
                             "submitted": {
                               "description": "When MITRE added it, `YYYY-MM-DD`.",
                               "type": "string",
-                              "example": "2006-07-19T00:00:00Z"
+                              "example": "2006-07-19"
                             },
                             "taxonomyMappings": {
                               "description": "Entries in other taxonomies it maps to.",
@@ -495378,7 +496475,7 @@
                                   "modified": {
                                     "description": "When MITRE last changed it, `YYYY-MM-DD`.",
                                     "type": "string",
-                                    "example": "2025-04-03T00:00:00Z"
+                                    "example": "2025-04-03"
                                   },
                                   "name": {
                                     "description": "MITRE's name; left out for IDs its catalog doesn't list.",
@@ -495562,7 +496659,7 @@
                                   "submitted": {
                                     "description": "When MITRE added it, `YYYY-MM-DD`.",
                                     "type": "string",
-                                    "example": "2006-07-19T00:00:00Z"
+                                    "example": "2006-07-19"
                                   },
                                   "taxonomyMappings": {
                                     "description": "Entries in other taxonomies it maps to.",
@@ -495821,7 +496918,7 @@
                               "date": {
                                 "description": "The day, `YYYY-MM-DD`.",
                                 "type": "string",
-                                "example": "2025-03-17T00:00:00Z"
+                                "example": "2025-03-17"
                               },
                               "model": {
                                 "description": "The new model's version, as FIRST names it; `MODEL` only.",
@@ -495852,7 +496949,7 @@
                               "date": {
                                 "description": "The day the score and percentile took effect, `YYYY-MM-DD`.",
                                 "type": "string",
-                                "example": "2024-04-13T00:00:00Z"
+                                "example": "2024-04-13"
                               },
                               "percentile": {
                                 "description": "Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.",
@@ -495882,7 +496979,7 @@
                         "until": {
                           "description": "The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.",
                           "type": "string",
-                          "example": "2026-11-26T00:00:00Z",
+                          "example": "2026-11-26",
                           "nullable": true
                         }
                       },
@@ -531664,11 +532761,11 @@
                           "properties": {
                             "compareDate": {
                               "type": "string",
-                              "example": "2026-01-28T00:00:00Z"
+                              "example": "2026-01-28"
                             },
                             "date": {
                               "type": "string",
-                              "example": "2026-02-04T00:00:00Z"
+                              "example": "2026-02-04"
                             },
                             "total": {
                               "type": "integer",
@@ -569470,7 +570567,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -569728,7 +570825,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -570172,7 +571269,7 @@
                               2
                             ],
                             "timestamps": [
-                              "2022-09-02T00:00:00Z"
+                              "2022-09-02"
                             ]
                           },
                           "additionalProperties": {
@@ -570348,7 +571445,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -571041,7 +572138,7 @@
                               2
                             ],
                             "timestamps": [
-                              "2022-09-02T00:00:00Z"
+                              "2022-09-02"
                             ]
                           },
                           "additionalProperties": {
@@ -571232,7 +572329,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -571665,7 +572762,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -572020,7 +573117,7 @@
                 "format": "date",
                 "type": "string"
               },
-              "example": "2022-09-19T00:00:00Z"
+              "example": "2022-09-19"
             }
           },
           {
@@ -582476,7 +583573,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint and its related APIs are deprecated in favor of the `/accounts` equivalent APIs, which have a broader range of features and are backwards compatible with these API.",
           "display": true,
-          "eol": "2020-02-04T00:00:00Z",
+          "eol": "2020-02-04",
           "id": "org_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -582555,7 +583652,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint and its related APIs are deprecated in favor of the `/accounts` equivalent APIs, which have a broader range of features and are backwards compatible with these API.",
           "display": true,
-          "eol": "2020-02-04T00:00:00Z",
+          "eol": "2020-02-04",
           "id": "org_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -582624,7 +583721,7 @@
         "x-cfDeprecation": {
           "description": "This endpoint and its related APIs are deprecated in favor of the `/accounts` equivalent APIs, which have a broader range of features and are backwards compatible with these API.",
           "display": true,
-          "eol": "2020-02-04T00:00:00Z",
+          "eol": "2020-02-04",
           "id": "org_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -583798,22 +584895,22 @@
                     {
                       "train": "epoch",
                       "version": "2026-10-01.epoch",
-                      "version_date": "2026-10-01T00:00:00Z"
+                      "version_date": "2026-10-01"
                     },
                     {
                       "train": "epoch",
                       "version": "2026-11-01.epoch",
-                      "version_date": "2026-11-01T00:00:00Z"
+                      "version_date": "2026-11-01"
                     },
                     {
                       "train": "epoch",
                       "version": "2026-12-01.epoch",
-                      "version_date": "2026-12-01T00:00:00Z"
+                      "version_date": "2026-12-01"
                     },
                     {
                       "train": "rolling",
                       "version": "2026-12-01.rolling",
-                      "version_date": "2026-12-01T00:00:00Z"
+                      "version_date": "2026-12-01"
                     }
                   ],
                   "success": true
@@ -590041,7 +591138,7 @@
         "x-cfDeprecation": {
           "description": "Please use the new GraphQL Analytics API instead: https://developers.cloudflare.com/analytics/graphql-api/. It provides equivalent data and more features, including the ability to select only the metrics you need. Migration guide: https://developers.cloudflare.com/analytics/migration-guides/zone-analytics/.",
           "display": true,
-          "eol": "2021-03-01T00:00:00Z",
+          "eol": "2021-03-01",
           "id": "zone_analytics_deprecation"
         },
         "x-cfPermissionsRequired": {
@@ -590153,7 +591250,7 @@
         "x-cfDeprecation": {
           "description": "Please use the new GraphQL Analytics API instead: https://developers.cloudflare.com/analytics/graphql-api/. It provides equivalent data and more features, including the ability to select only the metrics you need. Migration guide: https://developers.cloudflare.com/analytics/migration-guides/zone-analytics/.",
           "display": true,
-          "eol": "2021-03-01T00:00:00Z",
+          "eol": "2021-03-01",
           "id": "zone_analytics_deprecation"
         },
         "x-cfPermissionsRequired": {
@@ -595286,7 +596383,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595301,7 +596398,7 @@
         "x-forge-availability": "deprecated",
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "list-v1",
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       },
       "patch": {
         "operationId": "origin-cloud-regions-upsert",
@@ -595395,7 +596492,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595410,7 +596507,7 @@
         "x-forge-availability": "deprecated",
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "edit-v1",
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       },
       "post": {
         "operationId": "origin-cloud-regions-create",
@@ -595507,7 +596604,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595522,7 +596619,7 @@
         "x-forge-availability": "deprecated",
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "create-v1",
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       }
     },
     "/zones/{zone_id}/cache/origin_cloud_regions/batch": {
@@ -595631,7 +596728,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595648,7 +596745,7 @@
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "bulk-delete-v1",
         "x-forge-skip": true,
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       },
       "patch": {
         "operationId": "origin-cloud-regions-batch-upsert",
@@ -595761,7 +596858,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595778,7 +596875,7 @@
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "bulk-edit-v1",
         "x-forge-skip": true,
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       }
     },
     "/zones/{zone_id}/cache/origin_cloud_regions/supported_regions": {
@@ -595851,7 +596948,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595868,7 +596965,7 @@
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "supported-regions-v1",
         "x-forge-skip": true,
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       }
     },
     "/zones/{zone_id}/cache/origin_cloud_regions/{origin_ip}": {
@@ -595956,7 +597053,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -595973,7 +597070,7 @@
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "delete-v1",
         "x-forge-skip": true,
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       },
       "get": {
         "operationId": "origin-cloud-regions-get",
@@ -596059,7 +597156,7 @@
         "x-cfDeprecation": {
           "description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
           "display": true,
-          "eol": "2026-10-01T00:00:00Z",
+          "eol": "2026-10-01",
           "id": "opcr_v1_deprecation"
         },
         "x-cfPlanAvailability": {
@@ -596076,7 +597173,7 @@
         "x-forge-group-name": "cache.origin-cloud-regions",
         "x-forge-method-name": "get-v1",
         "x-forge-skip": true,
-        "x-sunset": "2026-10-01T00:00:00Z"
+        "x-sunset": "2026-10-01"
       }
     },
     "/zones/{zone_id}/cache/origin_post_quantum_encryption": {
@@ -596146,7 +597243,7 @@
         "x-cfDeprecation": {
           "description": "Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.",
           "display": true,
-          "eol": "2026-07-19T00:00:00Z",
+          "eol": "2026-07-19",
           "id": "origin_pqe_deprecation"
         },
         "x-cfPermissionsRequired": {
@@ -596172,7 +597269,7 @@
           "zone-settings.read",
           "zone-settings.write"
         ],
-        "x-sunset": "2026-07-19T00:00:00Z"
+        "x-sunset": "2026-07-19"
       },
       "put": {
         "operationId": "zone-cache-settings-change-origin-post-quantum-encryption-setting",
@@ -596256,7 +597353,7 @@
         "x-cfDeprecation": {
           "description": "Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.",
           "display": true,
-          "eol": "2026-07-19T00:00:00Z",
+          "eol": "2026-07-19",
           "id": "origin_pqe_deprecation"
         },
         "x-cfPermissionsRequired": {
@@ -596280,7 +597377,7 @@
           "zone.write",
           "zone-settings.write"
         ],
-        "x-sunset": "2026-07-19T00:00:00Z"
+        "x-sunset": "2026-07-19"
       }
     },
     "/zones/{zone_id}/cache/regional_tiered_cache": {
@@ -604145,15 +605242,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single-2"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -604239,15 +605328,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single-2"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -613660,7 +614741,7 @@
             "schema": {
               "type": "string"
             },
-            "example": "2023-01-31T15:56:36Z"
+            "example": "2023-01-31T15:56:36+00:00"
           }
         ],
         "responses": {
@@ -613775,7 +614856,7 @@
                             },
                             "hold_after": {
                               "type": "string",
-                              "example": "2023-01-31T15:56:36Z"
+                              "example": "2023-01-31T15:56:36+00:00"
                             },
                             "include_subdomains": {
                               "type": "boolean",
@@ -613975,7 +615056,7 @@
                   "hold_after": {
                     "description": "If `hold_after` is provided and future-dated, the hold will be temporarily disabled,\nthen automatically re-enabled by the system at the time specified\nin this RFC3339-formatted timestamp. A past-dated `hold_after` value will have\nno effect on an existing, enabled hold. Providing an empty string will set its value\nto the current time. Providing `null` will disable the hold indefinitely.",
                     "type": "string",
-                    "example": "2023-01-31T15:56:36Z",
+                    "example": "2023-01-31T15:56:36+00:00",
                     "default": "",
                     "nullable": true
                   },
@@ -614119,7 +615200,7 @@
                             },
                             "hold_after": {
                               "type": "string",
-                              "example": "2023-01-31T15:56:36Z"
+                              "example": "2023-01-31T15:56:36+00:00"
                             },
                             "include_subdomains": {
                               "type": "boolean",
@@ -637576,43 +638657,17 @@
             }
           },
           "401": {
-            "description": "Authentication required",
+            "description": "Authentication or required permission missing",
             "content": {
               "application/json": {
                 "examples": {
                   "unauthorized": {
-                    "summary": "Missing or invalid authentication",
+                    "summary": "Missing or invalid authentication, or missing zone_settings:read permission",
                     "value": {
                       "errors": [
                         {
                           "code": 1009,
                           "message": "auth.not_authorized"
-                        }
-                      ],
-                      "messages": [],
-                      "result": null,
-                      "success": false
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/nel-config_api_response_failure"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Insufficient permissions",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "forbidden": {
-                    "summary": "Missing zone_settings:read permission",
-                    "value": {
-                      "errors": [
-                        {
-                          "code": 1010,
-                          "message": "auth.forbidden"
                         }
                       ],
                       "messages": [],
@@ -637807,12 +638862,12 @@
             }
           },
           "401": {
-            "description": "Authentication required",
+            "description": "Authentication or required permission missing",
             "content": {
               "application/json": {
                 "examples": {
                   "unauthorized": {
-                    "summary": "Missing or invalid authentication",
+                    "summary": "Missing or invalid authentication, or missing zone_settings:edit permission",
                     "value": {
                       "errors": [
                         {
@@ -637833,12 +638888,12 @@
             }
           },
           "403": {
-            "description": "Insufficient permissions or NEL feature not enabled",
+            "description": "NEL feature not enabled",
             "content": {
               "application/json": {
                 "examples": {
                   "forbidden": {
-                    "summary": "Missing zone_settings:edit permission or NEL feature not enabled",
+                    "summary": "NEL feature not enabled",
                     "value": {
                       "errors": [
                         {
@@ -646735,6 +647790,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -646844,6 +647902,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -646951,6 +648012,9 @@
           }
         },
         "security": [
+          {
+            "api_token": []
+          },
           {
             "api_email": [],
             "api_key": []
@@ -657450,15 +658514,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -657544,15 +658600,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/dns-settings_dns_response_single"
-                    },
-                    {
-                      "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/dns-settings_api-response-common-failure"
                 }
               }
             }
@@ -664868,6 +665916,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -664983,6 +666034,9 @@
         },
         "security": [
           {
+            "api_token": []
+          },
+          {
             "api_email": [],
             "api_key": []
           }
@@ -665094,6 +666148,9 @@
           }
         },
         "security": [
+          {
+            "api_token": []
+          },
           {
             "api_email": [],
             "api_key": []
@@ -667218,14 +668275,14 @@
         "description": "end date in YYYY-MM-DD format",
         "examples": {
           "default": {
-            "value": "2022-09-22T00:00:00Z"
+            "value": "2022-09-22"
           }
         },
         "in": "query",
         "name": "end_date",
         "schema": {
           "type": "string",
-          "example": "2022-09-22T00:00:00Z"
+          "example": "2022-09-22"
         }
       },
       "realtimekit_endTime": {
@@ -667365,14 +668422,14 @@
         "description": "start date in YYYY-MM-DD format",
         "examples": {
           "default": {
-            "value": "2022-09-01T00:00:00Z"
+            "value": "2022-09-01"
           }
         },
         "in": "query",
         "name": "start_date",
         "schema": {
           "type": "string",
-          "example": "2022-09-01T00:00:00Z"
+          "example": "2022-09-01"
         }
       },
       "realtimekit_startTime": {
@@ -668368,6 +669425,24 @@
           "items": {
             "type": "string"
           }
+        }
+      },
+      "teams-devices_profile_list_page": {
+        "description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+        "in": "query",
+        "name": "page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "teams-devices_profile_list_per_page": {
+        "description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+        "in": "query",
+        "name": "per_page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "tls-certificates-and-hostnames_limit": {
@@ -674351,6 +675426,16 @@
           }
         ]
       },
+      "access_assertion_alg": {
+        "description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+        "type": "string",
+        "example": "ML-DSA-44",
+        "enum": [
+          "RS256",
+          "ML-DSA-44"
+        ],
+        "x-auditable": true
+      },
       "access_associated_hostnames": {
         "description": "The hostnames of the applications that will use this certificate.",
         "type": "array",
@@ -674506,6 +675591,9 @@
                     "$ref": "#/components/schemas/access_generic-oauth-config"
                   },
                   {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
+                  },
+                  {
                     "$ref": "#/components/schemas/access_custom-claims-support"
                   },
                   {
@@ -674559,6 +675647,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/access_generic-oauth-config-2"
+                  },
+                  {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
                   },
                   {
                     "properties": {
@@ -674807,6 +675898,9 @@
           "app_launcher_visible": {
             "$ref": "#/components/schemas/access_app_launcher_visible"
           },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
+          },
           "domain": {
             "description": "The URL or domain of the bookmark.",
             "type": "string",
@@ -674844,6 +675938,9 @@
             "type": "boolean",
             "default": true,
             "x-auditable": true
+          },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
           },
           "domain": {
             "description": "The URL or domain of the bookmark.",
@@ -674952,6 +676049,9 @@
                     "$ref": "#/components/schemas/access_generic-oauth-config"
                   },
                   {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
+                  },
+                  {
                     "$ref": "#/components/schemas/access_custom-claims-support"
                   },
                   {
@@ -674991,6 +676091,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/access_generic-oauth-config-2"
+                  },
+                  {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
                   },
                   {
                     "properties": {
@@ -676783,6 +677886,9 @@
           "allowed_idps": {
             "$ref": "#/components/schemas/access_allowed_idps"
           },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
+          },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
           },
@@ -676817,6 +677923,9 @@
         "properties": {
           "allowed_idps": {
             "$ref": "#/components/schemas/access_allowed_idps"
+          },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
           },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
@@ -678233,6 +679342,9 @@
         "allOf": [
           {
             "properties": {
+              "assertion_alg": {
+                "$ref": "#/components/schemas/access_assertion_alg"
+              },
               "mfa_config": {
                 "$ref": "#/components/schemas/access_infra_mfa_config"
               },
@@ -678743,6 +679855,9 @@
           "allowed_idps": {
             "$ref": "#/components/schemas/access_allowed_idps"
           },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
+          },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
           },
@@ -678817,6 +679932,9 @@
           },
           "allowed_idps": {
             "$ref": "#/components/schemas/access_allowed_idps"
+          },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
           },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
@@ -679272,7 +680390,7 @@
                         "x-auditable": true
                       },
                       "scopes": {
-                        "description": "OAuth scopes",
+                        "description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -679282,7 +680400,8 @@
                           "openid",
                           "email",
                           "profile"
-                        ]
+                        ],
+                        "x-stainless-terraform-configurability": "computed_optional"
                       },
                       "token_url": {
                         "description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
@@ -679341,7 +680460,7 @@
                         ]
                       },
                       "scopes": {
-                        "description": "OAuth scopes",
+                        "description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -679351,7 +680470,8 @@
                           "openid",
                           "email",
                           "profile"
-                        ]
+                        ],
+                        "x-stainless-terraform-configurability": "computed_optional"
                       },
                       "token_url": {
                         "description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
@@ -679369,6 +680489,23 @@
           }
         ],
         "title": "Zone-Level Generic OAuth"
+      },
+      "access_oidc-scopes-support": {
+        "type": "object",
+        "properties": {
+          "scopes": {
+            "description": "OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-auditable": true
+            },
+            "example": [
+              "openid",
+              "email"
+            ]
+          }
+        }
       },
       "access_oidc_claim_rule": {
         "description": "Matches an OIDC claim.\nRequires an OIDC identity provider.",
@@ -679818,6 +680955,9 @@
                     "$ref": "#/components/schemas/access_generic-oauth-config"
                   },
                   {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
+                  },
+                  {
                     "$ref": "#/components/schemas/access_custom-claims-support"
                   },
                   {
@@ -679857,6 +680997,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/access_generic-oauth-config-2"
+                  },
+                  {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
                   },
                   {
                     "properties": {
@@ -679922,6 +681065,9 @@
                     "$ref": "#/components/schemas/access_generic-oauth-config"
                   },
                   {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
+                  },
+                  {
                     "$ref": "#/components/schemas/access_custom-claims-support"
                   },
                   {
@@ -679955,6 +681101,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/access_generic-oauth-config-2"
+                  },
+                  {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
                   },
                   {
                     "properties": {
@@ -680278,6 +681427,9 @@
                     "$ref": "#/components/schemas/access_generic-oauth-config"
                   },
                   {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
+                  },
+                  {
                     "$ref": "#/components/schemas/access_custom-claims-support"
                   },
                   {
@@ -680311,6 +681463,9 @@
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/access_generic-oauth-config-2"
+                  },
+                  {
+                    "$ref": "#/components/schemas/access_oidc-scopes-support"
                   },
                   {
                     "properties": {
@@ -681869,6 +683024,9 @@
           "app_launcher_visible": {
             "$ref": "#/components/schemas/access_app_launcher_visible"
           },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
+          },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
           },
@@ -681921,6 +683079,9 @@
           },
           "app_launcher_visible": {
             "$ref": "#/components/schemas/access_app_launcher_visible"
+          },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
           },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
@@ -683434,6 +684595,9 @@
           "app_launcher_visible": {
             "$ref": "#/components/schemas/access_app_launcher_visible"
           },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
+          },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
           },
@@ -683548,6 +684712,9 @@
           },
           "app_launcher_visible": {
             "$ref": "#/components/schemas/access_app_launcher_visible"
+          },
+          "assertion_alg": {
+            "$ref": "#/components/schemas/access_assertion_alg"
           },
           "auto_redirect_to_identity": {
             "$ref": "#/components/schemas/access_auto_redirect_to_identity-2"
@@ -689431,7 +690598,7 @@
             "description": "When eligibility was evaluated, as an ISO 8601 timestamp.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-18T12:00:00Z"
+            "example": "2026-11-18T12:00:00.000Z"
           },
           "manual_topup": {
             "description": "Manual top-up availability.",
@@ -713179,7 +714346,7 @@
           "created_date": {
             "type": "string",
             "format": "date-time",
-            "example": "2009-02-17T22:07:54Z"
+            "example": "2009-02-17T22:07:54.000Z"
           },
           "created_date_raw": {
             "type": "string",
@@ -713195,7 +714362,7 @@
           "expiration_date": {
             "type": "string",
             "format": "date-time",
-            "example": "2033-02-17T22:07:54Z"
+            "example": "2033-02-17T22:07:54.000Z"
           },
           "expiration_date_raw": {
             "type": "string",
@@ -713380,7 +714547,7 @@
           "updated_date": {
             "type": "string",
             "format": "date-time",
-            "example": "2024-01-09T16:45:28Z"
+            "example": "2024-01-09T16:45:28.000Z"
           },
           "updated_date_raw": {
             "type": "string",
@@ -720759,7 +721926,7 @@
             "description": "When D1 generated the recommendation.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-20T10:32:00Z",
+            "example": "2026-11-20T10:32:00.000Z",
             "x-auditable": true
           },
           "id": {
@@ -720839,14 +722006,14 @@
                 "description": "Start of the window (inclusive).",
                 "type": "string",
                 "format": "date-time",
-                "example": "2026-11-19T10:00:00Z",
+                "example": "2026-11-19T10:00:00.000Z",
                 "x-auditable": true
               },
               "to": {
                 "description": "End of the window (exclusive).",
                 "type": "string",
                 "format": "date-time",
-                "example": "2026-11-20T10:00:00Z",
+                "example": "2026-11-20T10:00:00.000Z",
                 "x-auditable": true
               }
             },
@@ -734159,7 +735326,7 @@
             "example": "2024-01-15T10:30:00.12345Z",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `created_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "created_at": {
             "description": "Creation timestamp",
@@ -734190,7 +735357,7 @@
             "example": "2024-01-15T11:45:00.12345Z",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "description": "Last modification timestamp",
@@ -734251,7 +735418,7 @@
             "example": "2024-01-15T10:30:00.12345Z",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `created_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "created_at": {
             "description": "Creation timestamp",
@@ -734271,7 +735438,7 @@
             "example": "2024-01-15T11:45:00.12345Z",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "description": "Last modification timestamp",
@@ -734301,7 +735468,7 @@
             "example": "023e105f4ecef8ad9ca31a8372d0c353",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `zone_id` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "zone_id": {
             "description": "Zone identifier",
@@ -734569,7 +735736,7 @@
             },
             "deprecated": true,
             "x-stainless-deprecation-message": "Use the `resolved` field on the corresponding entry in cname_dmarc_records instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "spf_records": {
             "description": "SPF TXT records",
@@ -734789,7 +735956,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `completed_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "operation": {
             "description": "Type of action performed.",
@@ -734881,7 +736048,7 @@
             "deprecated": true,
             "x-auditable": true,
             "x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-            "x-sunset": "2026-07-01T00:00:00Z"
+            "x-sunset": "2026-07-01"
           },
           "is_regex": {
             "type": "boolean",
@@ -734895,7 +736062,7 @@
             "deprecated": true,
             "x-auditable": true,
             "x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-            "x-sunset": "2026-07-01T00:00:00Z"
+            "x-sunset": "2026-07-01"
           },
           "is_spoof": {
             "description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -734904,7 +736071,7 @@
             "deprecated": true,
             "x-auditable": true,
             "x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-            "x-sunset": "2026-07-01T00:00:00Z"
+            "x-sunset": "2026-07-01"
           },
           "is_trusted_sender": {
             "description": "Bypasses all detections and link following for messages from this sender.",
@@ -734922,7 +736089,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "allOf": [
@@ -735077,7 +736244,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "allOf": [
@@ -735227,7 +736394,7 @@
             "deprecated": true,
             "nullable": true,
             "x-stainless-deprecation-message": "This field is nonfunctional.",
-            "x-sunset": "2026-12-01T00:00:00Z"
+            "x-sunset": "2026-12-01"
           },
           "search_params": {
             "$ref": "#/components/schemas/email-security_BulkSearchParams"
@@ -735259,7 +736426,7 @@
                 "deprecated": true,
                 "nullable": true,
                 "x-stainless-deprecation-message": "This field is nonfunctional.",
-                "x-sunset": "2026-12-01T00:00:00Z"
+                "x-sunset": "2026-12-01"
               },
               "type": {
                 "type": "string",
@@ -735414,7 +736581,7 @@
                 "deprecated": true,
                 "nullable": true,
                 "x-stainless-deprecation-message": "This field is nonfunctional.",
-                "x-sunset": "2026-12-01T00:00:00Z"
+                "x-sunset": "2026-12-01"
               },
               "type": {
                 "type": "string",
@@ -735459,7 +736626,7 @@
             "default": false,
             "deprecated": true,
             "x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "alert_id": {
             "description": "Alert ID of the detection to filter by.",
@@ -735900,7 +737067,7 @@
             "deprecated": true,
             "minimum": 0,
             "x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "per_page": {
             "description": "Number of items per page.",
@@ -735918,7 +737085,7 @@
             "deprecated": true,
             "minimum": 0,
             "x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           }
         },
         "required": [
@@ -736157,7 +737324,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "lookback_hops": {
             "type": "integer",
@@ -736388,7 +737555,7 @@
             "deprecated": true,
             "nullable": true,
             "x-stainless-deprecation-message": "This field is deprecated.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "id": {
             "allOf": [
@@ -736414,7 +737581,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "allOf": [
@@ -736529,7 +737696,7 @@
             },
             "deprecated": true,
             "x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "alert_id": {
             "type": "string",
@@ -736640,7 +737807,7 @@
             "deprecated": true,
             "nullable": true,
             "x-stainless-deprecation-message": "Use the `findings` field from GET /investigate/{investigate_id}/detections instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "from": {
             "type": "string",
@@ -736803,7 +737970,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `scanned_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "validation": {
             "oneOf": [
@@ -737059,7 +738226,7 @@
             "format": "date-time",
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `completed_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "destination": {
             "description": "Destination folder for the message.",
@@ -737071,7 +738238,7 @@
             "type": "integer",
             "deprecated": true,
             "x-stainless-deprecation-message": "This field is deprecated.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "message_id": {
             "description": "Message identifier.",
@@ -737167,7 +738334,7 @@
                 "deprecated": true,
                 "readOnly": true,
                 "x-stainless-deprecation-message": "Use `occurred_at` instead.",
-                "x-sunset": "2026-11-01T00:00:00Z"
+                "x-sunset": "2026-11-01"
               }
             },
             "required": [
@@ -737197,7 +738364,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `created_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "updated_at": {
             "type": "string",
@@ -737340,7 +738507,7 @@
             ],
             "deprecated": true,
             "x-stainless-deprecation-message": "Use `id` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "undelivered": {
             "type": "array",
@@ -737517,7 +738684,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "allOf": [
@@ -737619,7 +738786,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `requested_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "status": {
             "description": "Processing status of the submission.",
@@ -737719,7 +738886,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `logged_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           }
         }
       },
@@ -737777,7 +738944,7 @@
             "deprecated": true,
             "readOnly": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "allOf": [
@@ -738005,7 +739172,7 @@
             "readOnly": true,
             "x-auditable": true,
             "x-stainless-deprecation-message": "Use `modified_at` instead.",
-            "x-sunset": "2026-11-01T00:00:00Z"
+            "x-sunset": "2026-11-01"
           },
           "modified_at": {
             "type": "string",
@@ -741287,7 +742454,7 @@
           "prompt_version": {
             "description": "Version of the prompt in `instructions`.",
             "type": "string",
-            "example": "2026-11-24T00:00:00Z"
+            "example": "2026-11-24"
           },
           "schema_version": {
             "description": "Version of this response format.",
@@ -746481,7 +747648,7 @@
             "description": "Timestamp for the creation of the account",
             "type": "string",
             "format": "date-time",
-            "example": "2014-03-01T12:21:02Z",
+            "example": "2014-03-01T12:21:02.0000Z",
             "readOnly": true,
             "x-auditable": true
           },
@@ -750254,7 +751421,7 @@
             "description": "Timestamp for the creation of the SSO connector",
             "type": "string",
             "format": "date-time",
-            "example": "2025-01-01T12:21:02Z"
+            "example": "2025-01-01T12:21:02.0000Z"
           },
           "email_domain": {
             "type": "string",
@@ -750271,7 +751438,7 @@
             "description": "Timestamp for the last update of the SSO connector",
             "type": "string",
             "format": "date-time",
-            "example": "2025-01-01T12:21:02Z"
+            "example": "2025-01-01T12:21:02.0000Z"
           },
           "use_fedramp_language": {
             "$ref": "#/components/schemas/iam_use_fedramp_language"
@@ -750640,7 +751807,7 @@
             "description": "Timestamp for the creation of the user group",
             "type": "string",
             "format": "date-time",
-            "example": "2024-03-01T12:21:02Z",
+            "example": "2024-03-01T12:21:02.0000Z",
             "readOnly": true,
             "x-auditable": true
           },
@@ -750659,7 +751826,7 @@
             "description": "Last time the user group was modified.",
             "type": "string",
             "format": "date-time",
-            "example": "2024-03-01T12:21:02Z",
+            "example": "2024-03-01T12:21:02.0000Z",
             "readOnly": true,
             "x-auditable": true
           },
@@ -758852,7 +760019,8 @@
           "websocket_analytics",
           "workers_trace_events",
           "zaraz_events",
-          "zero_trust_network_sessions"
+          "zero_trust_network_sessions",
+          "zero_trust_risk_events"
         ],
         "nullable": true,
         "x-auditable": true
@@ -772527,7 +773695,7 @@
           "updated_at": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-01-01T00:00:00Z"
+            "example": "2026-01-01T00:00:00.000Z"
           }
         },
         "required": [
@@ -777496,7 +778664,7 @@
           "compatibility_date": {
             "description": "Compatibility date used for Pages Functions.",
             "type": "string",
-            "example": "2025-01-01T00:00:00Z",
+            "example": "2025-01-01",
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
           },
@@ -777900,7 +779068,7 @@
           "compatibility_date": {
             "description": "Compatibility date used for Pages Functions.",
             "type": "string",
-            "example": "2025-01-01T00:00:00Z",
+            "example": "2025-01-01",
             "x-auditable": true,
             "x-stainless-terraform-configurability": "computed_optional"
           },
@@ -784647,7 +785815,7 @@
           "timestamp": {
             "description": "When the policy invocation was recorded by ClickHouse, in ClickHouse DateTime format (UTC).",
             "type": "string",
-            "example": "2026-04-07T13:00:00Z"
+            "example": "2026-04-07 13:00:00"
           },
           "trigger": {
             "$ref": "#/components/schemas/posture-api_PolicyLogTriggerResponse"
@@ -800922,7 +802090,7 @@
             "x-stainless-skip": [
               "terraform"
             ],
-            "x-sunset": "2027-05-26T00:00:00Z"
+            "x-sunset": "2027-05-26"
           },
           "organization_id": {
             "$ref": "#/components/schemas/resource-sharing_organization_id"
@@ -801338,7 +802506,7 @@
             "x-stainless-skip": [
               "terraform"
             ],
-            "x-sunset": "2027-05-26T00:00:00Z"
+            "x-sunset": "2027-05-26"
           },
           "recipient_account_id": {
             "description": "The account that will receive the share.",
@@ -806300,7 +807468,7 @@
             "description": "The timestamp of when the rule was last modified.",
             "type": "string",
             "format": "date-time",
-            "example": "2000-01-01T00:00:00Z",
+            "example": "2000-01-01T00:00:00.000000Z",
             "readOnly": true,
             "title": "Last Updated",
             "x-stainless-skip": [
@@ -806519,7 +807687,7 @@
             "description": "The timestamp of when the ruleset was last modified.",
             "type": "string",
             "format": "date-time",
-            "example": "2000-01-01T00:00:00Z",
+            "example": "2000-01-01T00:00:00.000000Z",
             "readOnly": true,
             "title": "Last Updated"
           },
@@ -808141,6 +809309,12 @@
                     "type": "boolean",
                     "example": true,
                     "title": "Rocket Loader"
+                  },
+                  "search_for_agents": {
+                    "description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
+                    "type": "boolean",
+                    "example": true,
+                    "title": "Search for Agents"
                   },
                   "security_level": {
                     "description": "The Security Level to configure.",
@@ -812633,7 +813807,7 @@
             "description": "Indicates when the snippet was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2000-01-01T00:00:00Z",
+            "example": "2000-01-01T00:00:00.000000Z",
             "title": "Created On",
             "x-auditable": true
           },
@@ -812641,7 +813815,7 @@
             "description": "Indicates when the snippet was last modified.",
             "type": "string",
             "format": "date-time",
-            "example": "2000-01-01T00:00:00Z",
+            "example": "2000-01-01T00:00:00.000000Z",
             "title": "Modified On",
             "x-auditable": true
           },
@@ -812728,7 +813902,7 @@
               "description": "Specify the timestamp of when the rule was last modified.",
               "type": "string",
               "format": "date-time",
-              "example": "2000-01-01T00:00:00Z",
+              "example": "2000-01-01T00:00:00.000000Z",
               "readOnly": true,
               "title": "Last Updated",
               "x-auditable": true
@@ -821142,7 +822316,7 @@
         "description": "When the Global WARP override state was updated.",
         "type": "string",
         "format": "date-time",
-        "example": "1970-01-01T00:00:00Z",
+        "example": "1970-01-01T00:00:00.000Z",
         "x-auditable": true
       },
       "teams-devices_tls_config_request": {
@@ -826644,7 +827818,7 @@
         "description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
         "type": "string",
         "format": "date-time",
-        "example": "2009-11-10T23:00:00Z",
+        "example": "2009-11-10T23:00:00.000000Z",
         "readOnly": true
       },
       "tunnel_empty_response": {
@@ -829467,7 +830641,7 @@
             "description": "When the cursor expires as an ISO8601 string",
             "type": "string",
             "format": "date-time",
-            "example": "2025-08-12T20:32:52.469144957Z",
+            "example": "2025-08-12T20:32:52.469144957+00:00",
             "nullable": true
           },
           "isTruncated": {
@@ -832658,7 +833832,7 @@
       "waitingroom_event_end_time": {
         "description": "An ISO 8601 timestamp that marks the end of the event.",
         "type": "string",
-        "example": "2021-09-28T17:00:00Z",
+        "example": "2021-09-28T17:00:00.000Z",
         "x-auditable": true
       },
       "waitingroom_event_id": {
@@ -832704,7 +833878,7 @@
       "waitingroom_event_prequeue_start_time": {
         "description": "An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.",
         "type": "string",
-        "example": "2021-09-28T15:00:00Z",
+        "example": "2021-09-28T15:00:00.000Z",
         "nullable": true,
         "x-auditable": true
       },
@@ -832826,7 +834000,7 @@
       "waitingroom_event_start_time": {
         "description": "An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.",
         "type": "string",
-        "example": "2021-09-28T15:30:00Z",
+        "example": "2021-09-28T15:30:00.000Z",
         "x-auditable": true
       },
       "waitingroom_event_suspended": {
@@ -832937,14 +834111,14 @@
       "waitingroom_next_event_prequeue_start_time": {
         "description": "An ISO 8601 timestamp that marks when the next event will begin queueing.",
         "type": "string",
-        "example": "2021-09-28T15:00:00Z",
+        "example": "2021-09-28T15:00:00.000Z",
         "nullable": true,
         "x-auditable": true
       },
       "waitingroom_next_event_start_time": {
         "description": "An ISO 8601 timestamp that marks when the next event will start.",
         "type": "string",
-        "example": "2021-09-28T15:00:00Z",
+        "example": "2021-09-28T15:00:00.000Z",
         "nullable": true,
         "x-auditable": true
       },
@@ -836998,7 +838172,7 @@
             "description": "When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-30T00:00:00Z",
+            "example": "2026-10-30T00:00:00.000Z",
             "nullable": true
           },
           "sample_rate": {
@@ -840587,7 +841761,7 @@
       "workers_compatibility_date": {
         "description": "Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.",
         "type": "string",
-        "example": "2021-01-01T00:00:00Z",
+        "example": "2021-01-01",
         "x-auditable": true
       },
       "workers_compatibility_flag": {
@@ -844103,7 +845277,7 @@
                       "compatibility_date": {
                         "description": "Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.",
                         "type": "string",
-                        "example": "2022-11-08T00:00:00Z",
+                        "example": "2022-11-08",
                         "readOnly": true,
                         "x-auditable": true
                       },
@@ -853029,7 +854203,7 @@
         "x-stainless-skip": [
           "terraform"
         ],
-        "x-sunset": "2025-12-31T00:00:00Z"
+        "x-sunset": "2025-12-31"
       },
       "zones_mirage-2": {
         "description": "Automatically optimize image loading for website visitors on mobile\ndevices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed)\nfor more information.\n",
@@ -857104,7 +858278,7 @@
                 "display_name": "Mark",
                 "duration": 5.8097,
                 "id": "005f4e0c-4d08-4d4e-a391-a76be75cd296",
-                "joined_at": "2023-02-01T10:51:08.03Z",
+                "joined_at": "2023-02-01T10:51:08.030Z",
                 "left_at": "2023-02-01T10:56:56.612Z",
                 "preset_name": "webinar_participant",
                 "updated_at": "2023-02-01T10:56:56.618Z",
@@ -857138,7 +858312,7 @@
                 "display_name": "Mark",
                 "duration": 5.8097,
                 "id": "005f4e0c-4d08-4d4e-a391-a76be75cd296",
-                "joined_at": "2023-02-01T10:51:08.03Z",
+                "joined_at": "2023-02-01T10:51:08.030Z",
                 "left_at": "2023-02-01T10:56:56.612Z",
                 "peer_events": [
                   {

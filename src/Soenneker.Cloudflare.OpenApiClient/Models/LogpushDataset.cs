@@ -159,5 +159,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         #pragma warning disable CS1591
         ZeroTrustNetworkSessions,
         #pragma warning restore CS1591
+        [EnumMember(Value = "zero_trust_risk_events")]
+        #pragma warning disable CS1591
+        ZeroTrustRiskEvents,
+        #pragma warning restore CS1591
     }
 }

@@ -17,13 +17,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("aws_role") is null) { _explicitNullValueAwsRole = default!; _explicitNullProperties?.Remove("aws_role"); }
+            else if (parseNode.GetChildNode("aws_role") is { } nullNodeAwsRole && nullNodeAwsRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AwsRole = null;
             if (parseNode.GetChildNode("secret") is null) { _explicitNullValueSecret = default!; _explicitNullProperties?.Remove("secret"); }
             else if (parseNode.GetChildNode("secret") is { } nullNodeSecret && nullNodeSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secret = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Provider API key to store in the Secrets Store configured on the gateway.</summary>
+        /// <summary>Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole? AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole? _explicitNullValueAwsRole = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole _explicitNullValueAwsRole = default!;
+#endif
+        /// <summary>Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; AdditionalData?.Remove("secret"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }
@@ -58,6 +70,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "aws_role", n => { AwsRole = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole>(global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole.CreateFromDiscriminatorValue); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
             };
         }
@@ -68,6 +81,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole>("aws_role", AwsRole);
             writer.WriteStringValue("secret", Secret);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

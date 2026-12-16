@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
-    /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. Set on create only. Without it, a new gateway gets the account&apos;s default. `internal_id` is not available to every account yet.</summary>
+    /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. Without it, a new gateway gets the account&apos;s default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AigConfigCreateGatewayRequestSecretNameFormat
     {
