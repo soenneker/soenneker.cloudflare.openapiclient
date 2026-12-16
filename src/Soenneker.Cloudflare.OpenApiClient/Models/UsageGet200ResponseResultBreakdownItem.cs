@@ -25,6 +25,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("dataset") is { } nullNodeDataset && nullNodeDataset.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dataset = null;
             if (parseNode.GetChildNode("eventSize") is null) { _explicitNullValueEventSize = default!; _explicitNullProperties?.Remove("eventSize"); }
             else if (parseNode.GetChildNode("eventSize") is { } nullNodeEventSize && nullNodeEventSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventSize = null;
+            if (parseNode.GetChildNode("resourceType") is null) { _explicitNullValueResourceType = default!; _explicitNullProperties?.Remove("resourceType"); }
+            else if (parseNode.GetChildNode("resourceType") is { } nullNodeResourceType && nullNodeResourceType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceType = null;
             if (parseNode.GetChildNode("service") is null) { _explicitNullValueService = default!; _explicitNullProperties?.Remove("service"); }
             else if (parseNode.GetChildNode("service") is { } nullNodeService && nullNodeService.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Service = null;
         }
@@ -57,7 +59,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>ABR-adjusted total event size in bytes for this bucket.</summary>
         public double? EventSize { get => _explicitNullValueEventSize; set { _explicitNullValueEventSize = value; AdditionalData?.Remove("eventSize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventSize"); else _explicitNullProperties?.Remove("eventSize"); } }
         private double? _explicitNullValueEventSize = default!;
-        /// <summary>Worker or service name that produced the events.</summary>
+        /// <summary>The resourceType property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.ZoneResourceType? ResourceType { get => _explicitNullValueResourceType; set { _explicitNullValueResourceType = value; AdditionalData?.Remove("resourceType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resourceType"); else _explicitNullProperties?.Remove("resourceType"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.ZoneResourceType? _explicitNullValueResourceType = default!;
+        /// <summary>Worker, service or zone name. Empty when the name is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Service { get => _explicitNullValueService; set { _explicitNullValueService = value; AdditionalData?.Remove("service"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service"); else _explicitNullProperties?.Remove("service"); } }
@@ -90,12 +95,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "bin", n => { Bin = n.GetStringValue(); } },
                 { "count", n => { Count = n.GetDoubleValue(); } },
                 { "dataset", n => { Dataset = n.GetStringValue(); } },
                 { "eventSize", n => { EventSize = n.GetDoubleValue(); } },
+                { "resourceType", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ZoneResourceType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResourceType = default; _explicitNullProperties?.Remove("resourceType"); AdditionalData["resourceType"] = unknown; } else { ResourceType = parsed; AdditionalData.Remove("resourceType"); } } },
                 { "service", n => { Service = n.GetStringValue(); } },
             };
         }
@@ -110,6 +116,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteDoubleValue("count", Count);
             writer.WriteStringValue("dataset", Dataset);
             writer.WriteDoubleValue("eventSize", EventSize);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.ZoneResourceType>("resourceType", ResourceType);
             writer.WriteStringValue("service", Service);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

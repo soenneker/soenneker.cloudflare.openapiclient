@@ -17,7 +17,6 @@ using Soenneker.Cloudflare.OpenApiClient.Item.Item.Logpush;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.Logs;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.Media;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.Monetization;
-using Soenneker.Cloudflare.OpenApiClient.Item.Item.PayPerUse;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.Rulesets;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.SecurityCenter;
 using Soenneker.Cloudflare.OpenApiClient.Item.Item.StreamNamespace;
@@ -110,11 +109,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Item.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Item.Item.Monetization.MonetizationRequestBuilder Monetization
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Item.Item.Monetization.MonetizationRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The payPerUse property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Item.Item.PayPerUse.PayPerUseRequestBuilder PayPerUse
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Item.Item.PayPerUse.PayPerUseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The rulesets property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Item.Item.Rulesets.RulesetsRequestBuilder Rulesets

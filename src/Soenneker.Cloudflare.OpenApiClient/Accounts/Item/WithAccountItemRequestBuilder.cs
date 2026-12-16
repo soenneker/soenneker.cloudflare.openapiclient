@@ -23,9 +23,11 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BillableUsage;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Billing;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Botnet_feed;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrandProtection;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Browser;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserExtension;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRun;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Builds;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Bulk;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls;
@@ -246,6 +248,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrandProtection.BrandProtectionRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The browser property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Browser.BrowserRequestBuilder Browser
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Browser.BrowserRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The browserExtension property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserExtension.BrowserExtensionRequestBuilder BrowserExtension
         {
@@ -260,6 +267,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.BrowserRenderingRequestBuilder BrowserRendering
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.BrowserRenderingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The browserRun property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRun.BrowserRunRequestBuilder BrowserRun
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRun.BrowserRunRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The builds property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Builds.BuildsRequestBuilder Builds

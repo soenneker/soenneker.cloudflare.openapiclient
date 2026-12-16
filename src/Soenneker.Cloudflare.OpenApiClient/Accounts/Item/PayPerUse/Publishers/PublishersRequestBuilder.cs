@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers
         {
         }
         /// <summary>
-        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
+        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered with ranked publishers first, then unranked publishers alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed or re-ranked while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuPublisherCatalogResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuPublisherCatalogResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuPublisherCatalogResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
+        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered with ranked publishers first, then unranked publishers alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed or re-ranked while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers.PublishersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
+        /// Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered with ranked publishers first, then unranked publishers alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed or re-ranked while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PublishersRequestBuilderGetQueryParameters 

@@ -62,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Container { get => _explicitNullValueContainer; set { _explicitNullValueContainer = value; AdditionalData?.Remove("container"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container"); else _explicitNullProperties?.Remove("container"); } }
         private string _explicitNullValueContainer = default!;
 #endif
-        /// <summary>The provider property</summary>
+        /// <summary>The provider the binding exchanges credentials with.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AzureProvider? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AzureProvider? _explicitNullValueProvider = default!;
         /// <summary>Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey.</summary>

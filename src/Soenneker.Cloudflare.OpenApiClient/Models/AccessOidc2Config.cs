@@ -28,6 +28,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("client_id") is { } nullNodeClientId && nullNodeClientId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientId = null;
             if (parseNode.GetChildNode("client_secret") is null) { _explicitNullValueClientSecret = default!; _explicitNullProperties?.Remove("client_secret"); }
             else if (parseNode.GetChildNode("client_secret") is { } nullNodeClientSecret && nullNodeClientSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientSecret = null;
+            if (parseNode.GetChildNode("pkce_enabled") is null) { _explicitNullValuePkceEnabled = default!; _explicitNullProperties?.Remove("pkce_enabled"); }
+            else if (parseNode.GetChildNode("pkce_enabled") is { } nullNodePkceEnabled && nullNodePkceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PkceEnabled = null;
+            if (parseNode.GetChildNode("public_client") is null) { _explicitNullValuePublicClient = default!; _explicitNullProperties?.Remove("public_client"); }
+            else if (parseNode.GetChildNode("public_client") is { } nullNodePublicClient && nullNodePublicClient.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublicClient = null;
             if (parseNode.GetChildNode("scopes") is null) { _explicitNullValueScopes = default!; _explicitNullProperties?.Remove("scopes"); }
             else if (parseNode.GetChildNode("scopes") is { } nullNodeScopes && nullNodeScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scopes = null;
             if (parseNode.GetChildNode("token_url") is null) { _explicitNullValueTokenUrl = default!; _explicitNullProperties?.Remove("token_url"); }
@@ -86,6 +90,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string ClientSecret { get => _explicitNullValueClientSecret; set { _explicitNullValueClientSecret = value; AdditionalData?.Remove("client_secret"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_secret"); else _explicitNullProperties?.Remove("client_secret"); } }
         private string _explicitNullValueClientSecret = default!;
 #endif
+        /// <summary>Enable Proof Key for Code Exchange (PKCE)</summary>
+        public bool? PkceEnabled { get => _explicitNullValuePkceEnabled; set { _explicitNullValuePkceEnabled = value; AdditionalData?.Remove("pkce_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pkce_enabled"); else _explicitNullProperties?.Remove("pkce_enabled"); } }
+        private bool? _explicitNullValuePkceEnabled = default!;
+        /// <summary>Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.</summary>
+        public bool? PublicClient { get => _explicitNullValuePublicClient; set { _explicitNullValuePublicClient = value; AdditionalData?.Remove("public_client"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_client"); else _explicitNullProperties?.Remove("public_client"); } }
+        private bool? _explicitNullValuePublicClient = default!;
         /// <summary>OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,7 +106,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<string> Scopes { get => _explicitNullValueScopes; set { _explicitNullValueScopes = value; AdditionalData?.Remove("scopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scopes"); else _explicitNullProperties?.Remove("scopes"); } }
         private List<string> _explicitNullValueScopes = default!;
 #endif
-        /// <summary>The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.</summary>
+        /// <summary>The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TokenUrl { get => _explicitNullValueTokenUrl; set { _explicitNullValueTokenUrl = value; AdditionalData?.Remove("token_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_url"); else _explicitNullProperties?.Remove("token_url"); } }
@@ -112,6 +122,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public AccessOidc2Config()
         {
             AdditionalData = new Dictionary<string, object>();
+            PublicClient = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -129,13 +140,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "auth_url", n => { AuthUrl = n.GetStringValue(); } },
                 { "certs_url", n => { CertsUrl = n.GetStringValue(); } },
                 { "claims", n => { Claims = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "client_id", n => { ClientId = n.GetStringValue(); } },
                 { "client_secret", n => { ClientSecret = n.GetStringValue(); } },
+                { "pkce_enabled", n => { PkceEnabled = n.GetBoolValue(); } },
+                { "public_client", n => { PublicClient = n.GetBoolValue(); } },
                 { "scopes", n => { Scopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token_url", n => { TokenUrl = n.GetStringValue(); } },
             };
@@ -152,6 +165,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("claims", Claims);
             writer.WriteStringValue("client_id", ClientId);
             writer.WriteStringValue("client_secret", ClientSecret);
+            writer.WriteBoolValue("pkce_enabled", PkceEnabled);
+            writer.WriteBoolValue("public_client", PublicClient);
             writer.WriteCollectionOfPrimitiveValues<string>("scopes", Scopes);
             writer.WriteStringValue("token_url", TokenUrl);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -22,7 +22,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/observability/usage?from={from}&to={to}{&tz*}", pathParameters)
+        public UsageRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/observability/usage?from={from}&to={to}{&includeZoneNames*,tz*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/observability/usage?from={from}&to={to}{&tz*}", rawUrl)
+        public UsageRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/workers/observability/usage?from={from}&to={to}{&includeZoneNames*,tz*}", rawUrl)
         {
         }
         /// <summary>
@@ -112,6 +112,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability
             [QueryParameter("from")]
             public string From { get; set; }
 #endif
+            /// <summary>Group Cloudflare Traces by zone and return available zone names.</summary>
+            [QueryParameter("includeZoneNames")]
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.UsageGetIncludeZoneNamesParameter? IncludeZoneNames { get; set; }
             /// <summary>Unix timestamp in milliseconds for the end of the range.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

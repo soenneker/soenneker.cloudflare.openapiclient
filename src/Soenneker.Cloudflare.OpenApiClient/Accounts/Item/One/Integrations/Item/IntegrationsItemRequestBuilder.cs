@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.OauthApps;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.Pause;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.Resume;
 using Soenneker.Cloudflare.OpenApiClient.Models;
@@ -19,6 +20,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class IntegrationsItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The oauthApps property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.OauthApps.OauthAppsRequestBuilder OauthApps
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.OauthApps.OauthAppsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The pause property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.Item.Pause.PauseRequestBuilder Pause
         {

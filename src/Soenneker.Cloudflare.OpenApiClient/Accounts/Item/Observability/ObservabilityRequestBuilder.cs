@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Config;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Datasets;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Usage;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +17,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ObservabilityRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The config property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Config.ConfigRequestBuilder Config
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Config.ConfigRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The datasets property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Datasets.DatasetsRequestBuilder Datasets
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Datasets.DatasetsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The usage property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Usage.UsageRequestBuilder Usage
         {

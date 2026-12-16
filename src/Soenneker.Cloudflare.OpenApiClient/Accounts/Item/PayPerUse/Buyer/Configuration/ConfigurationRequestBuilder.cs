@@ -61,7 +61,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.Confi
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResultResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResultResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator&apos;s name cannot be changed, but its default price can.
+        /// Updates the display name of an existing pay-per-use buyer configuration while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -94,7 +94,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.Confi
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResponse>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator&apos;s name cannot be changed, but its default price can.
+        /// Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuOperatorConfigurationResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -144,7 +144,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.Confi
             return requestInfo;
         }
         /// <summary>
-        /// Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator&apos;s name cannot be changed, but its default price can.
+        /// Updates the display name of an existing pay-per-use buyer configuration while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -166,7 +166,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer.Confi
             return requestInfo;
         }
         /// <summary>
-        /// Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator&apos;s name cannot be changed, but its default price can.
+        /// Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

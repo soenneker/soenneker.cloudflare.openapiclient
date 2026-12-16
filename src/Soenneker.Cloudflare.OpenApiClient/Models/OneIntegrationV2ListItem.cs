@@ -40,6 +40,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #else
         public global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemAuthMethod AuthMethod { get; private set; }
 #endif
+        /// <summary>Whether the integration has auto remediation enabled, so a user can remediate findings.</summary>
+        public bool? CanRemediate { get; private set; }
         /// <summary>Vendor-specific integration configuration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,10 +107,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "application", n => { Application = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemApplicationProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemApplicationProperty.CreateFromDiscriminatorValue); } },
                 { "auth_method", n => { AuthMethod = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemAuthMethod>(global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemAuthMethod.CreateFromDiscriminatorValue); } },
+                { "can_remediate", n => { CanRemediate = n.GetBoolValue(); } },
                 { "config", n => { Config = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemConfig>(global::Soenneker.Cloudflare.OpenApiClient.Models.OneIntegrationV2ListItemConfig.CreateFromDiscriminatorValue); } },
                 { "created", n => { Created = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },

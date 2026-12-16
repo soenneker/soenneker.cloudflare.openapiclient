@@ -149,7 +149,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Attempt to proceed when &apos;awaited&apos; events fail or timeout.</summary>
         public bool? BestAttempt { get => _explicitNullValueBestAttempt; set { _explicitNullValueBestAttempt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bestAttempt"); else _explicitNullProperties?.Remove("bestAttempt"); } }
         private bool? _explicitNullValueBestAttempt = default!;
-        /// <summary>Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`.</summary>
+        /// <summary>Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta).</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.KitesurfBrowser? Browser { get => _explicitNullValueBrowser; set { _explicitNullValueBrowser = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("browser"); else _explicitNullProperties?.Remove("browser"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.KitesurfBrowser? _explicitNullValueBrowser = default!;
         /// <summary>Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): &apos;reference&apos;, &apos;full&apos;. A URL is disallowed when the publisher&apos;s declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: &apos;full&apos;.</summary>

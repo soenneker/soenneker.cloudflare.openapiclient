@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Actions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Asset_schemas;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Content;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Exports;
@@ -23,6 +24,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostureRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The actions property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Actions.ActionsRequestBuilder Actions
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Actions.ActionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The asset_schemas property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Asset_schemas.Asset_schemasRequestBuilder Asset_schemas
         {

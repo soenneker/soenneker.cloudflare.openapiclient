@@ -64,7 +64,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.StreamEncodingMode? EncodingMode { get => _explicitNullValueEncodingMode; set { _explicitNullValueEncodingMode = value; AdditionalData?.Remove("encodingMode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encodingMode"); else _explicitNullProperties?.Remove("encodingMode"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.StreamEncodingMode? _explicitNullValueEncodingMode = default!;
-        /// <summary>The date and time after upload when videos will not be accepted.</summary>
+        /// <summary>The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.</summary>
         public DateTimeOffset? Expiry { get => _explicitNullValueExpiry; set { _explicitNullValueExpiry = value; AdditionalData?.Remove("expiry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiry"); else _explicitNullProperties?.Remove("expiry"); } }
         private DateTimeOffset? _explicitNullValueExpiry = default!;
         /// <summary>The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.</summary>

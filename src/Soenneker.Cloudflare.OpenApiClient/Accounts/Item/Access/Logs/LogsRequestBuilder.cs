@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Access_requests;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Idp_diagnostics;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Jit_requests;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Scim;
 using System.Collections.Generic;
@@ -21,6 +22,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Access_requests.Access_requestsRequestBuilder Access_requests
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Access_requests.Access_requestsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The idp_diagnostics property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Idp_diagnostics.Idp_diagnosticsRequestBuilder Idp_diagnostics
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Idp_diagnostics.Idp_diagnosticsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The jit_requests property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Access.Logs.Jit_requests.Jit_requestsRequestBuilder Jit_requests

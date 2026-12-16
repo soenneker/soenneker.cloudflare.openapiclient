@@ -17,11 +17,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devt
     public partial class DevtoolsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The browser property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder Browser
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The session property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools.Session.SessionRequestBuilder Session
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools.Session.SessionRequestBuilder(PathParameters, RequestAdapter);

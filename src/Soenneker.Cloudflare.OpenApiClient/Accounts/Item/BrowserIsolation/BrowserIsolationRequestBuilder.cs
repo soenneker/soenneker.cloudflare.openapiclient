@@ -16,6 +16,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation
     public partial class BrowserIsolationRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The watermarks property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation.Watermarks.WatermarksRequestBuilder Watermarks
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserIsolation.Watermarks.WatermarksRequestBuilder(PathParameters, RequestAdapter);

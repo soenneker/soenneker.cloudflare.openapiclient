@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.AccessibilityTree;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Batch;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Content;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Crawl;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools;
@@ -28,16 +29,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering
     public partial class BrowserRenderingRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The accessibilityTree property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.AccessibilityTree.AccessibilityTreeRequestBuilder AccessibilityTree
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.AccessibilityTree.AccessibilityTreeRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The batch property</summary>
+        [Obsolete("")]
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Batch.BatchRequestBuilder Batch
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Batch.BatchRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The content property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Content.ContentRequestBuilder Content
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Content.ContentRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The crawl property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Crawl.CrawlRequestBuilder Crawl
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Crawl.CrawlRequestBuilder(PathParameters, RequestAdapter);
@@ -48,21 +58,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Devtools.DevtoolsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The json property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.JsonEscaped.JsonRequestBuilder Json
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.JsonEscaped.JsonRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The links property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Links.LinksRequestBuilder Links
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Links.LinksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The markdown property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Markdown.MarkdownRequestBuilder Markdown
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Markdown.MarkdownRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The pdf property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Pdf.PdfRequestBuilder Pdf
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Pdf.PdfRequestBuilder(PathParameters, RequestAdapter);
@@ -73,21 +87,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Recording.RecordingRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The scrape property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Scrape.ScrapeRequestBuilder Scrape
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Scrape.ScrapeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The screenshot property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Screenshot.ScreenshotRequestBuilder Screenshot
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Screenshot.ScreenshotRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The script property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Script.ScriptRequestBuilder Script
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Script.ScriptRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The snapshot property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder Snapshot
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder(PathParameters, RequestAdapter);

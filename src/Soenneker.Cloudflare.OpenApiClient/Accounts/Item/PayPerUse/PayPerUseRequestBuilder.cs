@@ -4,14 +4,10 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Buyer;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Deals;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledDomains;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledPublishers;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publisher;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publishers;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageReports;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageStats;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Zones_can_be_enabled;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -34,20 +30,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Deals.DealsRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The enabledDomains property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledDomains.EnabledDomainsRequestBuilder EnabledDomains
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledDomains.EnabledDomainsRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The enabledPublishers property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledPublishers.EnabledPublishersRequestBuilder EnabledPublishers
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.EnabledPublishers.EnabledPublishersRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The proposals property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder Proposals
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The publisher property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Publisher.PublisherRequestBuilder Publisher
@@ -63,16 +49,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageReports.UsageReportsRequestBuilder UsageReports
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageReports.UsageReportsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The usageStats property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageStats.UsageStatsRequestBuilder UsageStats
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.UsageStats.UsageStatsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The zones_can_be_enabled property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Zones_can_be_enabled.Zones_can_be_enabledRequestBuilder Zones_can_be_enabled
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.Zones_can_be_enabled.Zones_can_be_enabledRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.PayPerUse.PayPerUseRequestBuilder"/> and sets the default values.

@@ -59,7 +59,6 @@ using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Origin_tls_client_auth;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Page_shield;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Pagerules;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerCrawl;
-using Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Precursor;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Purge_cache;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Rate_limit_analytics;
@@ -68,6 +67,7 @@ using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Rulesets;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Schema_validation;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Secondary_dns;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.SecurityCenter;
+using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Session_identifier;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Settings;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Smart_shield;
 using Soenneker.Cloudflare.OpenApiClient.Zones.Item.Snippets;
@@ -373,11 +373,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerCrawl.PayPerCrawlRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The payPerUse property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.PayPerUseRequestBuilder PayPerUse
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.PayPerUse.PayPerUseRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The precursor property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.Precursor.PrecursorRequestBuilder Precursor
         {
@@ -419,6 +414,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Zones.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.SecurityCenter.SecurityCenterRequestBuilder SecurityCenter
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.SecurityCenter.SecurityCenterRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The session_identifier property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.Session_identifier.Session_identifierRequestBuilder Session_identifier
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Zones.Item.Session_identifier.Session_identifierRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The settings property</summary>
         [Obsolete("")]

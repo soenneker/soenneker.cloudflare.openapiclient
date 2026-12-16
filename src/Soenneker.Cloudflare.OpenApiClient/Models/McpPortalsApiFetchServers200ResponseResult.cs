@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("auth_type") is null) { _explicitNullValueAuthType = default!; _explicitNullProperties?.Remove("auth_type"); }
             else if (parseNode.GetChildNode("auth_type") is { } nullNodeAuthType && nullNodeAuthType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthType = null;
+            if (parseNode.GetChildNode("automatic_xaa_enabled") is null) { _explicitNullValueAutomaticXaaEnabled = default!; _explicitNullProperties?.Remove("automatic_xaa_enabled"); }
+            else if (parseNode.GetChildNode("automatic_xaa_enabled") is { } nullNodeAutomaticXaaEnabled && nullNodeAutomaticXaaEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutomaticXaaEnabled = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("hostname") is null) { _explicitNullValueHostname = default!; _explicitNullProperties?.Remove("hostname"); }
@@ -35,11 +37,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_prompts") is { } nullNodeUpdatedPrompts && nullNodeUpdatedPrompts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedPrompts = null;
             if (parseNode.GetChildNode("updated_tools") is null) { _explicitNullValueUpdatedTools = default!; _explicitNullProperties?.Remove("updated_tools"); }
             else if (parseNode.GetChildNode("updated_tools") is { } nullNodeUpdatedTools && nullNodeUpdatedTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedTools = null;
+            if (parseNode.GetChildNode("xaa_mode") is null) { _explicitNullValueXaaMode = default!; _explicitNullProperties?.Remove("xaa_mode"); }
+            else if (parseNode.GetChildNode("xaa_mode") is { } nullNodeXaaMode && nullNodeXaaMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) XaaMode = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.</summary>
+        /// <summary>OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthConfigSummary? AuthConfigSummary { get; private set; }
@@ -52,6 +56,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Authentication method used to connect to the upstream MCP server.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthType? AuthType { get => _explicitNullValueAuthType; set { _explicitNullValueAuthType = value; AdditionalData?.Remove("auth_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth_type"); else _explicitNullProperties?.Remove("auth_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthType? _explicitNullValueAuthType = default!;
+        /// <summary>Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.</summary>
+        public bool? AutomaticXaaEnabled { get => _explicitNullValueAutomaticXaaEnabled; set { _explicitNullValueAutomaticXaaEnabled = value; AdditionalData?.Remove("automatic_xaa_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_xaa_enabled"); else _explicitNullProperties?.Remove("automatic_xaa_enabled"); } }
+        private bool? _explicitNullValueAutomaticXaaEnabled = default!;
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
         /// <summary>The created_by property</summary>
@@ -178,6 +185,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedToolsItem> UpdatedTools { get => _explicitNullValueUpdatedTools; set { _explicitNullValueUpdatedTools = value; AdditionalData?.Remove("updated_tools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_tools"); else _explicitNullProperties?.Remove("updated_tools"); } }
         private List<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedToolsItem> _explicitNullValueUpdatedTools = default!;
 #endif
+        /// <summary>Time of the last successful XAA discovery for this registration.</summary>
+        public DateTimeOffset? XaaLastCheckedAt { get; private set; }
+        /// <summary>Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaMode? XaaMode { get => _explicitNullValueXaaMode; set { _explicitNullValueXaaMode = value; AdditionalData?.Remove("xaa_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("xaa_mode"); else _explicitNullProperties?.Remove("xaa_mode"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaMode? _explicitNullValueXaaMode = default!;
+        /// <summary>Whether the authorization server advertises Cross App Access (XAA) support.</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaSupport? XaaSupport { get; private set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResult"/> and sets the default values.
         /// </summary>
@@ -202,11 +216,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(27)
             {
                 { "auth_config_summary", n => { AuthConfigSummary = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthConfigSummary>(global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthConfigSummary.CreateFromDiscriminatorValue); } },
                 { "auth_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuthType = default; _explicitNullProperties?.Remove("auth_type"); AdditionalData["auth_type"] = unknown; } else { AuthType = parsed; AdditionalData.Remove("auth_type"); } } },
                 { "authentication_status", n => { AuthenticationStatus = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthenticationStatus>(); } },
+                { "automatic_xaa_enabled", n => { AutomaticXaaEnabled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -227,6 +242,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultToolsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultToolsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_prompts", n => { UpdatedPrompts = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedPromptsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedPromptsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_tools", n => { UpdatedTools = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedToolsItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedToolsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "xaa_last_checked_at", n => { XaaLastCheckedAt = n.GetDateTimeOffsetValue(); } },
+                { "xaa_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueXaaMode = default; _explicitNullProperties?.Remove("xaa_mode"); AdditionalData["xaa_mode"] = unknown; } else { XaaMode = parsed; AdditionalData.Remove("xaa_mode"); } } },
+                { "xaa_support", n => { XaaSupport = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaSupport>(); } },
             };
         }
         /// <summary>
@@ -237,6 +255,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultAuthType>("auth_type", AuthType);
+            writer.WriteBoolValue("automatic_xaa_enabled", AutomaticXaaEnabled);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("hostname", Hostname);
             writer.WriteStringValue("id", Id);
@@ -245,6 +264,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("secure_web_gateway", SecureWebGateway);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedPromptsItem>("updated_prompts", UpdatedPrompts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultUpdatedToolsItem>("updated_tools", UpdatedTools);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiFetchServers200ResponseResultXaaMode>("xaa_mode", XaaMode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -49,7 +49,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.LexLogField> Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
         private List<global::Soenneker.Cloudflare.OpenApiClient.Models.LexLogField> _explicitNullValueFields = default!;
 #endif
-        /// <summary>Optional Logpush filter predicate to restrict which events are ingested.See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)for syntax and examples.</summary>
+        /// <summary>Optional Logpush filter predicate to restrict which events are ingested.Deprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filteron dataset creation is rejected with HTTP 400.See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)for syntax and examples.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }

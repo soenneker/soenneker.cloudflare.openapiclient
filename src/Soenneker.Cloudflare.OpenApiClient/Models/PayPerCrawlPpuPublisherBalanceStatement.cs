@@ -42,7 +42,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Month { get => _explicitNullValueMonth; set { _explicitNullValueMonth = value; AdditionalData?.Remove("month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("month"); else _explicitNullProperties?.Remove("month"); } }
         private string _explicitNullValueMonth = default!;
 #endif
-        /// <summary>Publisher&apos;s share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.</summary>
+        /// <summary>Publisher&apos;s share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross.</summary>
         public long? NetUsdMicrocents { get => _explicitNullValueNetUsdMicrocents; set { _explicitNullValueNetUsdMicrocents = value; AdditionalData?.Remove("net_usd_microcents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("net_usd_microcents"); else _explicitNullProperties?.Remove("net_usd_microcents"); } }
         private long? _explicitNullValueNetUsdMicrocents = default!;
         /// <summary>Identifier of the active payout containing this statement, or null when it has not entered a payout.</summary>

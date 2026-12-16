@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Addressing.Prefixes.I
         {
         }
         /// <summary>
-        /// Delete a Service Binding
+        /// Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted throughthis endpoint. Contact Cloudflare Support to request manual deletion.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AddressingApiResponseCommon"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -82,7 +82,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Addressing.Prefixes.I
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.IpAddressManagementServiceBindingsGetServiceBinding200Response>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.IpAddressManagementServiceBindingsGetServiceBinding200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a Service Binding
+        /// Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted throughthis endpoint. Contact Cloudflare Support to request manual deletion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

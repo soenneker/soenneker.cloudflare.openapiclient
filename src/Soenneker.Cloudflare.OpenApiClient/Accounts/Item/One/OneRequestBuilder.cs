@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Applications;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.OauthApps;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.IntegrationsRequestBuilder Integrations
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.Integrations.IntegrationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The oauthApps property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.OauthApps.OauthAppsRequestBuilder OauthApps
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.OauthApps.OauthAppsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.One.OneRequestBuilder"/> and sets the default values.

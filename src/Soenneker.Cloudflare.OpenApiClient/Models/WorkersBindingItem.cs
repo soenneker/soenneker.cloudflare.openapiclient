@@ -8,39 +8,344 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// A binding to allow the Worker to communicate with resources.
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WorkersBindingItem : IAdditionalDataHolder, IParsable
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class WorkersBindingItem : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
-            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string? _explicitNullValueType = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi? WorkersBindingKindAi { get; set; }
 #nullable restore
 #else
-        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string _explicitNullValueType = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi WorkersBindingKindAi { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem"/> and sets the default values.
-        /// </summary>
-        public WorkersBindingItem()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch? WorkersBindingKindAiSearch { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch WorkersBindingKindAiSearch { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace? WorkersBindingKindAiSearchNamespace { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace WorkersBindingKindAiSearchNamespace { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine? WorkersBindingKindAnalyticsEngine { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine WorkersBindingKindAnalyticsEngine { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts? WorkersBindingKindArtifacts { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts WorkersBindingKindArtifacts { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets? WorkersBindingKindAssets { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets WorkersBindingKindAssets { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser? WorkersBindingKindBrowser { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser WorkersBindingKindBrowser { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1? WorkersBindingKindD1 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1 WorkersBindingKindD1 { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob? WorkersBindingKindDataBlob { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob WorkersBindingKindDataBlob { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace? WorkersBindingKindDispatchNamespace { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace WorkersBindingKindDispatchNamespace { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace? WorkersBindingKindDurableObjectNamespace { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace WorkersBindingKindDurableObjectNamespace { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential? WorkersBindingKindFederatedCredential { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential WorkersBindingKindFederatedCredential { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship? WorkersBindingKindFlagship { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship WorkersBindingKindFlagship { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive? WorkersBindingKindHyperdrive { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive WorkersBindingKindHyperdrive { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages? WorkersBindingKindImages { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages WorkersBindingKindImages { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit? WorkersBindingKindInherit { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit WorkersBindingKindInherit { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson? WorkersBindingKindJson { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson WorkersBindingKindJson { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2? WorkersBindingKindK2 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2 WorkersBindingKindK2 { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace? WorkersBindingKindKvNamespace { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace WorkersBindingKindKvNamespace { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia? WorkersBindingKindMedia { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia WorkersBindingKindMedia { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging? WorkersBindingKindMessaging { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging WorkersBindingKindMessaging { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate? WorkersBindingKindMtlsCertificate { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate WorkersBindingKindMtlsCertificate { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken? WorkersBindingKindOidcToken { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken WorkersBindingKindOidcToken { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines? WorkersBindingKindPipelines { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines WorkersBindingKindPipelines { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText? WorkersBindingKindPlainText { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText WorkersBindingKindPlainText { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue? WorkersBindingKindQueue { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue WorkersBindingKindQueue { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket? WorkersBindingKindR2Bucket { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket WorkersBindingKindR2Bucket { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit? WorkersBindingKindRatelimit { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit WorkersBindingKindRatelimit { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey? WorkersBindingKindSecretKey { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey WorkersBindingKindSecretKey { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret? WorkersBindingKindSecretsStoreSecret { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret WorkersBindingKindSecretsStoreSecret { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText? WorkersBindingKindSecretText { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText WorkersBindingKindSecretText { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail? WorkersBindingKindSendEmail { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail WorkersBindingKindSendEmail { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService? WorkersBindingKindService { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService WorkersBindingKindService { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob? WorkersBindingKindTextBlob { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob WorkersBindingKindTextBlob { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize? WorkersBindingKindVectorize { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize WorkersBindingKindVectorize { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata? WorkersBindingKindVersionMetadata { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata WorkersBindingKindVersionMetadata { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork? WorkersBindingKindVpcNetwork { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork WorkersBindingKindVpcNetwork { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService? WorkersBindingKindVpcService { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService WorkersBindingKindVpcService { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule? WorkersBindingKindWasmModule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule WorkersBindingKindWasmModule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader? WorkersBindingKindWorkerLoader { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader WorkersBindingKindWorkerLoader { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow? WorkersBindingKindWorkflow { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow WorkersBindingKindWorkflow { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,49 +355,297 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-            return mappingValue switch
+            var result = new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem();
+            if("ai".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "ai" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindAi(),
-                "ai_search" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindAiSearch(),
-                "ai_search_namespace" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindAiSearchNamespace(),
-                "analytics_engine" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindAnalyticsEngine(),
-                "artifacts" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindArtifacts(),
-                "assets" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindAssets(),
-                "browser" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindBrowser(),
-                "d1" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindD1(),
-                "data_blob" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindDataBlob(),
-                "dispatch_namespace" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindDispatchNamespace(),
-                "durable_object_namespace" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindDurableObjectNamespace(),
-                "flagship" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindFlagship(),
-                "hyperdrive" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindHyperdrive(),
-                "images" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindImages(),
-                "inherit" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindInherit(),
-                "json" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindJson(),
-                "k2" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindK2(),
-                "kv_namespace" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindKvNamespace(),
-                "media" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindMedia(),
-                "messaging" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindMessaging(),
-                "mtls_certificate" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindMtlsCertificate(),
-                "pipelines" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindPipelines(),
-                "plain_text" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindPlainText(),
-                "queue" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindQueue(),
-                "r2_bucket" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindR2Bucket(),
-                "ratelimit" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindRatelimit(),
-                "secrets_store_secret" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindSecretsStoreSecret(),
-                "secret_key" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindSecretKey(),
-                "secret_text" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindSecretText(),
-                "send_email" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindSendEmail(),
-                "service" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindService(),
-                "text_blob" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindTextBlob(),
-                "vectorize" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindVectorize(),
-                "version_metadata" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindVersionMetadata(),
-                "vpc_network" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindVpcNetwork(),
-                "vpc_service" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindVpcService(),
-                "wasm_module" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindWasmModule(),
-                "worker_loader" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindWorkerLoader(),
-                "workflow" => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItemWorkersBindingKindWorkflow(),
-                _ => new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingItem(),
-            };
+                
+            }
+            else if("ai_search".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("ai_search_namespace".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("analytics_engine".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("artifacts".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("assets".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("browser".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("d1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("data_blob".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("dispatch_namespace".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("durable_object_namespace".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("flagship".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("hyperdrive".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("images".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("inherit".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("json".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("k2".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("kv_namespace".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("media".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("messaging".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("mtls_certificate".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("oidc_token".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("pipelines".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("plain_text".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("queue".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("r2_bucket".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("ratelimit".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("secret_key".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("secret_text".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("secrets_store_secret".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("send_email".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("service".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("text_blob".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("vectorize".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("version_metadata".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("vpc_network".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("vpc_service".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("wasm_module".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("worker_loader".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("workflow".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174929(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174933(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174939(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175111(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174944(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174949(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174954(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174958(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174962(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174968(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174973(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema174992(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175076(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175085(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175081(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175091(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175102(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175107(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175116(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175141(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175136(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175097(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175146(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175163(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175151(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175202(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175213(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175222(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175229(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175234(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175239(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175207(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175071(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175174(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175264(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175255(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175250(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175243(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175260(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175121(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175001(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
+            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
+            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
+            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
+            bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
+            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
+            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
+            bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
+            bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
+            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
+            bool? matchesUnionBranch13 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![13] : (bool?)false;
+            bool? matchesUnionBranch14 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![14] : (bool?)false;
+            bool? matchesUnionBranch15 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![15] : (bool?)false;
+            bool? matchesUnionBranch16 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![16] : (bool?)false;
+            bool? matchesUnionBranch17 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![17] : (bool?)false;
+            bool? matchesUnionBranch18 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![18] : (bool?)false;
+            bool? matchesUnionBranch19 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![19] : (bool?)false;
+            bool? matchesUnionBranch20 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![20] : (bool?)false;
+            bool? matchesUnionBranch21 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![21] : (bool?)false;
+            bool? matchesUnionBranch22 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![22] : (bool?)false;
+            bool? matchesUnionBranch23 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![23] : (bool?)false;
+            bool? matchesUnionBranch24 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![24] : (bool?)false;
+            bool? matchesUnionBranch25 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![25] : (bool?)false;
+            bool? matchesUnionBranch26 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![26] : (bool?)false;
+            bool? matchesUnionBranch27 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![27] : (bool?)false;
+            bool? matchesUnionBranch28 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![28] : (bool?)false;
+            bool? matchesUnionBranch29 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![29] : (bool?)false;
+            bool? matchesUnionBranch30 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![30] : (bool?)false;
+            bool? matchesUnionBranch31 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![31] : (bool?)false;
+            bool? matchesUnionBranch32 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![32] : (bool?)false;
+            bool? matchesUnionBranch33 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![33] : (bool?)false;
+            bool? matchesUnionBranch34 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![34] : (bool?)false;
+            bool? matchesUnionBranch35 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![35] : (bool?)false;
+            bool? matchesUnionBranch36 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![36] : (bool?)false;
+            bool? matchesUnionBranch37 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![37] : (bool?)false;
+            bool? matchesUnionBranch38 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![38] : (bool?)false;
+            bool? matchesUnionBranch39 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![39] : (bool?)false;
+            bool? matchesUnionBranch40 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![40] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            if (matchesUnionBranch4 != false) matchingUnionBranches++;
+            if (matchesUnionBranch5 != false) matchingUnionBranches++;
+            if (matchesUnionBranch6 != false) matchingUnionBranches++;
+            if (matchesUnionBranch7 != false) matchingUnionBranches++;
+            if (matchesUnionBranch8 != false) matchingUnionBranches++;
+            if (matchesUnionBranch9 != false) matchingUnionBranches++;
+            if (matchesUnionBranch10 != false) matchingUnionBranches++;
+            if (matchesUnionBranch11 != false) matchingUnionBranches++;
+            if (matchesUnionBranch12 != false) matchingUnionBranches++;
+            if (matchesUnionBranch13 != false) matchingUnionBranches++;
+            if (matchesUnionBranch14 != false) matchingUnionBranches++;
+            if (matchesUnionBranch15 != false) matchingUnionBranches++;
+            if (matchesUnionBranch16 != false) matchingUnionBranches++;
+            if (matchesUnionBranch17 != false) matchingUnionBranches++;
+            if (matchesUnionBranch18 != false) matchingUnionBranches++;
+            if (matchesUnionBranch19 != false) matchingUnionBranches++;
+            if (matchesUnionBranch20 != false) matchingUnionBranches++;
+            if (matchesUnionBranch21 != false) matchingUnionBranches++;
+            if (matchesUnionBranch22 != false) matchingUnionBranches++;
+            if (matchesUnionBranch23 != false) matchingUnionBranches++;
+            if (matchesUnionBranch24 != false) matchingUnionBranches++;
+            if (matchesUnionBranch25 != false) matchingUnionBranches++;
+            if (matchesUnionBranch26 != false) matchingUnionBranches++;
+            if (matchesUnionBranch27 != false) matchingUnionBranches++;
+            if (matchesUnionBranch28 != false) matchingUnionBranches++;
+            if (matchesUnionBranch29 != false) matchingUnionBranches++;
+            if (matchesUnionBranch30 != false) matchingUnionBranches++;
+            if (matchesUnionBranch31 != false) matchingUnionBranches++;
+            if (matchesUnionBranch32 != false) matchingUnionBranches++;
+            if (matchesUnionBranch33 != false) matchingUnionBranches++;
+            if (matchesUnionBranch34 != false) matchingUnionBranches++;
+            if (matchesUnionBranch35 != false) matchingUnionBranches++;
+            if (matchesUnionBranch36 != false) matchingUnionBranches++;
+            if (matchesUnionBranch37 != false) matchingUnionBranches++;
+            if (matchesUnionBranch38 != false) matchingUnionBranches++;
+            if (matchesUnionBranch39 != false) matchingUnionBranches++;
+            if (matchesUnionBranch40 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.WorkersBindingKindAi == null && result.WorkersBindingKindAiSearch == null && result.WorkersBindingKindAiSearchNamespace == null && result.WorkersBindingKindAnalyticsEngine == null && result.WorkersBindingKindArtifacts == null && result.WorkersBindingKindAssets == null && result.WorkersBindingKindBrowser == null && result.WorkersBindingKindD1 == null && result.WorkersBindingKindDataBlob == null && result.WorkersBindingKindDispatchNamespace == null && result.WorkersBindingKindDurableObjectNamespace == null && result.WorkersBindingKindFederatedCredential == null && result.WorkersBindingKindFlagship == null && result.WorkersBindingKindHyperdrive == null && result.WorkersBindingKindImages == null && result.WorkersBindingKindInherit == null && result.WorkersBindingKindJson == null && result.WorkersBindingKindK2 == null && result.WorkersBindingKindKvNamespace == null && result.WorkersBindingKindMedia == null && result.WorkersBindingKindMessaging == null && result.WorkersBindingKindMtlsCertificate == null && result.WorkersBindingKindOidcToken == null && result.WorkersBindingKindPipelines == null && result.WorkersBindingKindPlainText == null && result.WorkersBindingKindQueue == null && result.WorkersBindingKindR2Bucket == null && result.WorkersBindingKindRatelimit == null && result.WorkersBindingKindSecretKey == null && result.WorkersBindingKindSecretsStoreSecret == null && result.WorkersBindingKindSecretText == null && result.WorkersBindingKindSendEmail == null && result.WorkersBindingKindService == null && result.WorkersBindingKindTextBlob == null && result.WorkersBindingKindVectorize == null && result.WorkersBindingKindVersionMetadata == null && result.WorkersBindingKindVpcNetwork == null && result.WorkersBindingKindVpcService == null && result.WorkersBindingKindWasmModule == null && result.WorkersBindingKindWorkerLoader == null && result.WorkersBindingKindWorkflow == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.WorkersBindingKindAi = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.WorkersBindingKindAiSearch = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.WorkersBindingKindAiSearchNamespace = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.WorkersBindingKindMessaging = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.WorkersBindingKindAnalyticsEngine = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.WorkersBindingKindArtifacts = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.WorkersBindingKindAssets = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.WorkersBindingKindBrowser = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.WorkersBindingKindD1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.WorkersBindingKindDataBlob = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.WorkersBindingKindDispatchNamespace = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.WorkersBindingKindDurableObjectNamespace = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.WorkersBindingKindHyperdrive = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch13 == true && matchingUnionBranches == 1) result.WorkersBindingKindInherit = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch14 == true && matchingUnionBranches == 1) result.WorkersBindingKindImages = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch15 == true && matchingUnionBranches == 1) result.WorkersBindingKindJson = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch16 == true && matchingUnionBranches == 1) result.WorkersBindingKindKvNamespace = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch17 == true && matchingUnionBranches == 1) result.WorkersBindingKindMedia = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch18 == true && matchingUnionBranches == 1) result.WorkersBindingKindMtlsCertificate = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch19 == true && matchingUnionBranches == 1) result.WorkersBindingKindPlainText = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch20 == true && matchingUnionBranches == 1) result.WorkersBindingKindPipelines = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch21 == true && matchingUnionBranches == 1) result.WorkersBindingKindK2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch22 == true && matchingUnionBranches == 1) result.WorkersBindingKindQueue = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch23 == true && matchingUnionBranches == 1) result.WorkersBindingKindRatelimit = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch24 == true && matchingUnionBranches == 1) result.WorkersBindingKindR2Bucket = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch25 == true && matchingUnionBranches == 1) result.WorkersBindingKindSecretText = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch26 == true && matchingUnionBranches == 1) result.WorkersBindingKindSendEmail = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch27 == true && matchingUnionBranches == 1) result.WorkersBindingKindService = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch28 == true && matchingUnionBranches == 1) result.WorkersBindingKindTextBlob = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch29 == true && matchingUnionBranches == 1) result.WorkersBindingKindVectorize = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch30 == true && matchingUnionBranches == 1) result.WorkersBindingKindVersionMetadata = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch31 == true && matchingUnionBranches == 1) result.WorkersBindingKindSecretsStoreSecret = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch32 == true && matchingUnionBranches == 1) result.WorkersBindingKindFlagship = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch33 == true && matchingUnionBranches == 1) result.WorkersBindingKindSecretKey = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch34 == true && matchingUnionBranches == 1) result.WorkersBindingKindWorkflow = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch35 == true && matchingUnionBranches == 1) result.WorkersBindingKindWasmModule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch36 == true && matchingUnionBranches == 1) result.WorkersBindingKindVpcService = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch37 == true && matchingUnionBranches == 1) result.WorkersBindingKindVpcNetwork = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch38 == true && matchingUnionBranches == 1) result.WorkersBindingKindWorkerLoader = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch39 == true && matchingUnionBranches == 1) result.WorkersBindingKindOidcToken = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch40 == true && matchingUnionBranches == 1) result.WorkersBindingKindFederatedCredential = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential(), parseNode);
+            if (result.WorkersBindingKindAi == null && result.WorkersBindingKindAiSearch == null && result.WorkersBindingKindAiSearchNamespace == null && result.WorkersBindingKindAnalyticsEngine == null && result.WorkersBindingKindArtifacts == null && result.WorkersBindingKindAssets == null && result.WorkersBindingKindBrowser == null && result.WorkersBindingKindD1 == null && result.WorkersBindingKindDataBlob == null && result.WorkersBindingKindDispatchNamespace == null && result.WorkersBindingKindDurableObjectNamespace == null && result.WorkersBindingKindFederatedCredential == null && result.WorkersBindingKindFlagship == null && result.WorkersBindingKindHyperdrive == null && result.WorkersBindingKindImages == null && result.WorkersBindingKindInherit == null && result.WorkersBindingKindJson == null && result.WorkersBindingKindK2 == null && result.WorkersBindingKindKvNamespace == null && result.WorkersBindingKindMedia == null && result.WorkersBindingKindMessaging == null && result.WorkersBindingKindMtlsCertificate == null && result.WorkersBindingKindOidcToken == null && result.WorkersBindingKindPipelines == null && result.WorkersBindingKindPlainText == null && result.WorkersBindingKindQueue == null && result.WorkersBindingKindR2Bucket == null && result.WorkersBindingKindRatelimit == null && result.WorkersBindingKindSecretKey == null && result.WorkersBindingKindSecretsStoreSecret == null && result.WorkersBindingKindSecretText == null && result.WorkersBindingKindSendEmail == null && result.WorkersBindingKindService == null && result.WorkersBindingKindTextBlob == null && result.WorkersBindingKindVectorize == null && result.WorkersBindingKindVersionMetadata == null && result.WorkersBindingKindVpcNetwork == null && result.WorkersBindingKindVpcService == null && result.WorkersBindingKindWasmModule == null && result.WorkersBindingKindWorkerLoader == null && result.WorkersBindingKindWorkflow == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -100,10 +653,173 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(WorkersBindingKindAi != null)
             {
-                { "type", n => { Type = n.GetStringValue(); } },
-            };
+                return WorkersBindingKindAi.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindAiSearch != null)
+            {
+                return WorkersBindingKindAiSearch.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindAiSearchNamespace != null)
+            {
+                return WorkersBindingKindAiSearchNamespace.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindAnalyticsEngine != null)
+            {
+                return WorkersBindingKindAnalyticsEngine.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindArtifacts != null)
+            {
+                return WorkersBindingKindArtifacts.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindAssets != null)
+            {
+                return WorkersBindingKindAssets.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindBrowser != null)
+            {
+                return WorkersBindingKindBrowser.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindD1 != null)
+            {
+                return WorkersBindingKindD1.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindDataBlob != null)
+            {
+                return WorkersBindingKindDataBlob.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindDispatchNamespace != null)
+            {
+                return WorkersBindingKindDispatchNamespace.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindDurableObjectNamespace != null)
+            {
+                return WorkersBindingKindDurableObjectNamespace.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFederatedCredential != null)
+            {
+                return WorkersBindingKindFederatedCredential.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFlagship != null)
+            {
+                return WorkersBindingKindFlagship.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindHyperdrive != null)
+            {
+                return WorkersBindingKindHyperdrive.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindImages != null)
+            {
+                return WorkersBindingKindImages.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindInherit != null)
+            {
+                return WorkersBindingKindInherit.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindJson != null)
+            {
+                return WorkersBindingKindJson.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindK2 != null)
+            {
+                return WorkersBindingKindK2.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindKvNamespace != null)
+            {
+                return WorkersBindingKindKvNamespace.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindMedia != null)
+            {
+                return WorkersBindingKindMedia.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindMessaging != null)
+            {
+                return WorkersBindingKindMessaging.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindMtlsCertificate != null)
+            {
+                return WorkersBindingKindMtlsCertificate.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindOidcToken != null)
+            {
+                return WorkersBindingKindOidcToken.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindPipelines != null)
+            {
+                return WorkersBindingKindPipelines.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindPlainText != null)
+            {
+                return WorkersBindingKindPlainText.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindQueue != null)
+            {
+                return WorkersBindingKindQueue.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindR2Bucket != null)
+            {
+                return WorkersBindingKindR2Bucket.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindRatelimit != null)
+            {
+                return WorkersBindingKindRatelimit.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindSecretKey != null)
+            {
+                return WorkersBindingKindSecretKey.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindSecretsStoreSecret != null)
+            {
+                return WorkersBindingKindSecretsStoreSecret.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindSecretText != null)
+            {
+                return WorkersBindingKindSecretText.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindSendEmail != null)
+            {
+                return WorkersBindingKindSendEmail.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindService != null)
+            {
+                return WorkersBindingKindService.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindTextBlob != null)
+            {
+                return WorkersBindingKindTextBlob.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindVectorize != null)
+            {
+                return WorkersBindingKindVectorize.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindVersionMetadata != null)
+            {
+                return WorkersBindingKindVersionMetadata.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindVpcNetwork != null)
+            {
+                return WorkersBindingKindVpcNetwork.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindVpcService != null)
+            {
+                return WorkersBindingKindVpcService.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindWasmModule != null)
+            {
+                return WorkersBindingKindWasmModule.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindWorkerLoader != null)
+            {
+                return WorkersBindingKindWorkerLoader.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindWorkflow != null)
+            {
+                return WorkersBindingKindWorkflow.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -111,10 +827,297 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (WorkersBindingKindAi == null && WorkersBindingKindAiSearch == null && WorkersBindingKindAiSearchNamespace == null && WorkersBindingKindAnalyticsEngine == null && WorkersBindingKindArtifacts == null && WorkersBindingKindAssets == null && WorkersBindingKindBrowser == null && WorkersBindingKindD1 == null && WorkersBindingKindDataBlob == null && WorkersBindingKindDispatchNamespace == null && WorkersBindingKindDurableObjectNamespace == null && WorkersBindingKindFederatedCredential == null && WorkersBindingKindFlagship == null && WorkersBindingKindHyperdrive == null && WorkersBindingKindImages == null && WorkersBindingKindInherit == null && WorkersBindingKindJson == null && WorkersBindingKindK2 == null && WorkersBindingKindKvNamespace == null && WorkersBindingKindMedia == null && WorkersBindingKindMessaging == null && WorkersBindingKindMtlsCertificate == null && WorkersBindingKindOidcToken == null && WorkersBindingKindPipelines == null && WorkersBindingKindPlainText == null && WorkersBindingKindQueue == null && WorkersBindingKindR2Bucket == null && WorkersBindingKindRatelimit == null && WorkersBindingKindSecretKey == null && WorkersBindingKindSecretsStoreSecret == null && WorkersBindingKindSecretText == null && WorkersBindingKindSendEmail == null && WorkersBindingKindService == null && WorkersBindingKindTextBlob == null && WorkersBindingKindVectorize == null && WorkersBindingKindVersionMetadata == null && WorkersBindingKindVpcNetwork == null && WorkersBindingKindVpcService == null && WorkersBindingKindWasmModule == null && WorkersBindingKindWorkerLoader == null && WorkersBindingKindWorkflow == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (WorkersBindingKindAi != null) selectedUnionBranches++;
+            if (WorkersBindingKindAiSearch != null) selectedUnionBranches++;
+            if (WorkersBindingKindAiSearchNamespace != null) selectedUnionBranches++;
+            if (WorkersBindingKindAnalyticsEngine != null) selectedUnionBranches++;
+            if (WorkersBindingKindArtifacts != null) selectedUnionBranches++;
+            if (WorkersBindingKindAssets != null) selectedUnionBranches++;
+            if (WorkersBindingKindBrowser != null) selectedUnionBranches++;
+            if (WorkersBindingKindD1 != null) selectedUnionBranches++;
+            if (WorkersBindingKindDataBlob != null) selectedUnionBranches++;
+            if (WorkersBindingKindDispatchNamespace != null) selectedUnionBranches++;
+            if (WorkersBindingKindDurableObjectNamespace != null) selectedUnionBranches++;
+            if (WorkersBindingKindFederatedCredential != null) selectedUnionBranches++;
+            if (WorkersBindingKindFlagship != null) selectedUnionBranches++;
+            if (WorkersBindingKindHyperdrive != null) selectedUnionBranches++;
+            if (WorkersBindingKindImages != null) selectedUnionBranches++;
+            if (WorkersBindingKindInherit != null) selectedUnionBranches++;
+            if (WorkersBindingKindJson != null) selectedUnionBranches++;
+            if (WorkersBindingKindK2 != null) selectedUnionBranches++;
+            if (WorkersBindingKindKvNamespace != null) selectedUnionBranches++;
+            if (WorkersBindingKindMedia != null) selectedUnionBranches++;
+            if (WorkersBindingKindMessaging != null) selectedUnionBranches++;
+            if (WorkersBindingKindMtlsCertificate != null) selectedUnionBranches++;
+            if (WorkersBindingKindOidcToken != null) selectedUnionBranches++;
+            if (WorkersBindingKindPipelines != null) selectedUnionBranches++;
+            if (WorkersBindingKindPlainText != null) selectedUnionBranches++;
+            if (WorkersBindingKindQueue != null) selectedUnionBranches++;
+            if (WorkersBindingKindR2Bucket != null) selectedUnionBranches++;
+            if (WorkersBindingKindRatelimit != null) selectedUnionBranches++;
+            if (WorkersBindingKindSecretKey != null) selectedUnionBranches++;
+            if (WorkersBindingKindSecretsStoreSecret != null) selectedUnionBranches++;
+            if (WorkersBindingKindSecretText != null) selectedUnionBranches++;
+            if (WorkersBindingKindSendEmail != null) selectedUnionBranches++;
+            if (WorkersBindingKindService != null) selectedUnionBranches++;
+            if (WorkersBindingKindTextBlob != null) selectedUnionBranches++;
+            if (WorkersBindingKindVectorize != null) selectedUnionBranches++;
+            if (WorkersBindingKindVersionMetadata != null) selectedUnionBranches++;
+            if (WorkersBindingKindVpcNetwork != null) selectedUnionBranches++;
+            if (WorkersBindingKindVpcService != null) selectedUnionBranches++;
+            if (WorkersBindingKindWasmModule != null) selectedUnionBranches++;
+            if (WorkersBindingKindWorkerLoader != null) selectedUnionBranches++;
+            if (WorkersBindingKindWorkflow != null) selectedUnionBranches++;
+            if (WorkersBindingKindAi != null && selectedUnionBranches == 1) { if (WorkersBindingKindAi is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindAi); return; }
+            if (WorkersBindingKindAiSearch != null && selectedUnionBranches == 1) { if (WorkersBindingKindAiSearch is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindAiSearch); return; }
+            if (WorkersBindingKindAiSearchNamespace != null && selectedUnionBranches == 1) { if (WorkersBindingKindAiSearchNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindAiSearchNamespace); return; }
+            if (WorkersBindingKindAnalyticsEngine != null && selectedUnionBranches == 1) { if (WorkersBindingKindAnalyticsEngine is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindAnalyticsEngine); return; }
+            if (WorkersBindingKindArtifacts != null && selectedUnionBranches == 1) { if (WorkersBindingKindArtifacts is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindArtifacts); return; }
+            if (WorkersBindingKindAssets != null && selectedUnionBranches == 1) { if (WorkersBindingKindAssets is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindAssets); return; }
+            if (WorkersBindingKindBrowser != null && selectedUnionBranches == 1) { if (WorkersBindingKindBrowser is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindBrowser); return; }
+            if (WorkersBindingKindD1 != null && selectedUnionBranches == 1) { if (WorkersBindingKindD1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindD1); return; }
+            if (WorkersBindingKindDataBlob != null && selectedUnionBranches == 1) { if (WorkersBindingKindDataBlob is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindDataBlob); return; }
+            if (WorkersBindingKindDispatchNamespace != null && selectedUnionBranches == 1) { if (WorkersBindingKindDispatchNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindDispatchNamespace); return; }
+            if (WorkersBindingKindDurableObjectNamespace != null && selectedUnionBranches == 1) { if (WorkersBindingKindDurableObjectNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindDurableObjectNamespace); return; }
+            if (WorkersBindingKindFlagship != null && selectedUnionBranches == 1) { if (WorkersBindingKindFlagship is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindFlagship); return; }
+            if (WorkersBindingKindHyperdrive != null && selectedUnionBranches == 1) { if (WorkersBindingKindHyperdrive is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindHyperdrive); return; }
+            if (WorkersBindingKindImages != null && selectedUnionBranches == 1) { if (WorkersBindingKindImages is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindImages); return; }
+            if (WorkersBindingKindInherit != null && selectedUnionBranches == 1) { if (WorkersBindingKindInherit is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindInherit); return; }
+            if (WorkersBindingKindJson != null && selectedUnionBranches == 1) { if (WorkersBindingKindJson is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindJson); return; }
+            if (WorkersBindingKindK2 != null && selectedUnionBranches == 1) { if (WorkersBindingKindK2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindK2); return; }
+            if (WorkersBindingKindKvNamespace != null && selectedUnionBranches == 1) { if (WorkersBindingKindKvNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindKvNamespace); return; }
+            if (WorkersBindingKindMedia != null && selectedUnionBranches == 1) { if (WorkersBindingKindMedia is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindMedia); return; }
+            if (WorkersBindingKindMessaging != null && selectedUnionBranches == 1) { if (WorkersBindingKindMessaging is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindMessaging); return; }
+            if (WorkersBindingKindMtlsCertificate != null && selectedUnionBranches == 1) { if (WorkersBindingKindMtlsCertificate is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindMtlsCertificate); return; }
+            if (WorkersBindingKindOidcToken != null && selectedUnionBranches == 1) { if (WorkersBindingKindOidcToken is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindOidcToken); return; }
+            if (WorkersBindingKindPipelines != null && selectedUnionBranches == 1) { if (WorkersBindingKindPipelines is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindPipelines); return; }
+            if (WorkersBindingKindPlainText != null && selectedUnionBranches == 1) { if (WorkersBindingKindPlainText is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindPlainText); return; }
+            if (WorkersBindingKindQueue != null && selectedUnionBranches == 1) { if (WorkersBindingKindQueue is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindQueue); return; }
+            if (WorkersBindingKindR2Bucket != null && selectedUnionBranches == 1) { if (WorkersBindingKindR2Bucket is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindR2Bucket); return; }
+            if (WorkersBindingKindRatelimit != null && selectedUnionBranches == 1) { if (WorkersBindingKindRatelimit is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindRatelimit); return; }
+            if (WorkersBindingKindSecretKey != null && selectedUnionBranches == 1) { if (WorkersBindingKindSecretKey is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindSecretKey); return; }
+            if (WorkersBindingKindSecretText != null && selectedUnionBranches == 1) { if (WorkersBindingKindSecretText is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindSecretText); return; }
+            if (WorkersBindingKindSecretsStoreSecret != null && selectedUnionBranches == 1) { if (WorkersBindingKindSecretsStoreSecret is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindSecretsStoreSecret); return; }
+            if (WorkersBindingKindSendEmail != null && selectedUnionBranches == 1) { if (WorkersBindingKindSendEmail is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindSendEmail); return; }
+            if (WorkersBindingKindService != null && selectedUnionBranches == 1) { if (WorkersBindingKindService is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindService); return; }
+            if (WorkersBindingKindTextBlob != null && selectedUnionBranches == 1) { if (WorkersBindingKindTextBlob is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindTextBlob); return; }
+            if (WorkersBindingKindVectorize != null && selectedUnionBranches == 1) { if (WorkersBindingKindVectorize is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindVectorize); return; }
+            if (WorkersBindingKindVersionMetadata != null && selectedUnionBranches == 1) { if (WorkersBindingKindVersionMetadata is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindVersionMetadata); return; }
+            if (WorkersBindingKindVpcNetwork != null && selectedUnionBranches == 1) { if (WorkersBindingKindVpcNetwork is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindVpcNetwork); return; }
+            if (WorkersBindingKindVpcService != null && selectedUnionBranches == 1) { if (WorkersBindingKindVpcService is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindVpcService); return; }
+            if (WorkersBindingKindWasmModule != null && selectedUnionBranches == 1) { if (WorkersBindingKindWasmModule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindWasmModule); return; }
+            if (WorkersBindingKindWorkerLoader != null && selectedUnionBranches == 1) { if (WorkersBindingKindWorkerLoader is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindWorkerLoader); return; }
+            if (WorkersBindingKindWorkflow != null && selectedUnionBranches == 1) { if (WorkersBindingKindWorkflow is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersBindingKindWorkflow); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("type", Type);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(WorkersBindingKindAi != null)
+            {
+                if (WorkersBindingKindAi is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAi>(null, WorkersBindingKindAi);
+            }
+            else if(WorkersBindingKindAiSearch != null)
+            {
+                if (WorkersBindingKindAiSearch is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearch>(null, WorkersBindingKindAiSearch);
+            }
+            else if(WorkersBindingKindAiSearchNamespace != null)
+            {
+                if (WorkersBindingKindAiSearchNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAiSearchNamespace>(null, WorkersBindingKindAiSearchNamespace);
+            }
+            else if(WorkersBindingKindAnalyticsEngine != null)
+            {
+                if (WorkersBindingKindAnalyticsEngine is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAnalyticsEngine>(null, WorkersBindingKindAnalyticsEngine);
+            }
+            else if(WorkersBindingKindArtifacts != null)
+            {
+                if (WorkersBindingKindArtifacts is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindArtifacts>(null, WorkersBindingKindArtifacts);
+            }
+            else if(WorkersBindingKindAssets != null)
+            {
+                if (WorkersBindingKindAssets is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindAssets>(null, WorkersBindingKindAssets);
+            }
+            else if(WorkersBindingKindBrowser != null)
+            {
+                if (WorkersBindingKindBrowser is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindBrowser>(null, WorkersBindingKindBrowser);
+            }
+            else if(WorkersBindingKindD1 != null)
+            {
+                if (WorkersBindingKindD1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindD1>(null, WorkersBindingKindD1);
+            }
+            else if(WorkersBindingKindDataBlob != null)
+            {
+                if (WorkersBindingKindDataBlob is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDataBlob>(null, WorkersBindingKindDataBlob);
+            }
+            else if(WorkersBindingKindDispatchNamespace != null)
+            {
+                if (WorkersBindingKindDispatchNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDispatchNamespace>(null, WorkersBindingKindDispatchNamespace);
+            }
+            else if(WorkersBindingKindDurableObjectNamespace != null)
+            {
+                if (WorkersBindingKindDurableObjectNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindDurableObjectNamespace>(null, WorkersBindingKindDurableObjectNamespace);
+            }
+            else if(WorkersBindingKindFederatedCredential != null)
+            {
+                if (WorkersBindingKindFederatedCredential is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFederatedCredential>(null, WorkersBindingKindFederatedCredential);
+            }
+            else if(WorkersBindingKindFlagship != null)
+            {
+                if (WorkersBindingKindFlagship is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindFlagship>(null, WorkersBindingKindFlagship);
+            }
+            else if(WorkersBindingKindHyperdrive != null)
+            {
+                if (WorkersBindingKindHyperdrive is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindHyperdrive>(null, WorkersBindingKindHyperdrive);
+            }
+            else if(WorkersBindingKindImages != null)
+            {
+                if (WorkersBindingKindImages is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindImages>(null, WorkersBindingKindImages);
+            }
+            else if(WorkersBindingKindInherit != null)
+            {
+                if (WorkersBindingKindInherit is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindInherit>(null, WorkersBindingKindInherit);
+            }
+            else if(WorkersBindingKindJson != null)
+            {
+                if (WorkersBindingKindJson is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindJson>(null, WorkersBindingKindJson);
+            }
+            else if(WorkersBindingKindK2 != null)
+            {
+                if (WorkersBindingKindK2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindK2>(null, WorkersBindingKindK2);
+            }
+            else if(WorkersBindingKindKvNamespace != null)
+            {
+                if (WorkersBindingKindKvNamespace is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindKvNamespace>(null, WorkersBindingKindKvNamespace);
+            }
+            else if(WorkersBindingKindMedia != null)
+            {
+                if (WorkersBindingKindMedia is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMedia>(null, WorkersBindingKindMedia);
+            }
+            else if(WorkersBindingKindMessaging != null)
+            {
+                if (WorkersBindingKindMessaging is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMessaging>(null, WorkersBindingKindMessaging);
+            }
+            else if(WorkersBindingKindMtlsCertificate != null)
+            {
+                if (WorkersBindingKindMtlsCertificate is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindMtlsCertificate>(null, WorkersBindingKindMtlsCertificate);
+            }
+            else if(WorkersBindingKindOidcToken != null)
+            {
+                if (WorkersBindingKindOidcToken is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindOidcToken>(null, WorkersBindingKindOidcToken);
+            }
+            else if(WorkersBindingKindPipelines != null)
+            {
+                if (WorkersBindingKindPipelines is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPipelines>(null, WorkersBindingKindPipelines);
+            }
+            else if(WorkersBindingKindPlainText != null)
+            {
+                if (WorkersBindingKindPlainText is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindPlainText>(null, WorkersBindingKindPlainText);
+            }
+            else if(WorkersBindingKindQueue != null)
+            {
+                if (WorkersBindingKindQueue is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindQueue>(null, WorkersBindingKindQueue);
+            }
+            else if(WorkersBindingKindR2Bucket != null)
+            {
+                if (WorkersBindingKindR2Bucket is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindR2Bucket>(null, WorkersBindingKindR2Bucket);
+            }
+            else if(WorkersBindingKindRatelimit != null)
+            {
+                if (WorkersBindingKindRatelimit is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindRatelimit>(null, WorkersBindingKindRatelimit);
+            }
+            else if(WorkersBindingKindSecretKey != null)
+            {
+                if (WorkersBindingKindSecretKey is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretKey>(null, WorkersBindingKindSecretKey);
+            }
+            else if(WorkersBindingKindSecretsStoreSecret != null)
+            {
+                if (WorkersBindingKindSecretsStoreSecret is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretsStoreSecret>(null, WorkersBindingKindSecretsStoreSecret);
+            }
+            else if(WorkersBindingKindSecretText != null)
+            {
+                if (WorkersBindingKindSecretText is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSecretText>(null, WorkersBindingKindSecretText);
+            }
+            else if(WorkersBindingKindSendEmail != null)
+            {
+                if (WorkersBindingKindSendEmail is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindSendEmail>(null, WorkersBindingKindSendEmail);
+            }
+            else if(WorkersBindingKindService != null)
+            {
+                if (WorkersBindingKindService is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindService>(null, WorkersBindingKindService);
+            }
+            else if(WorkersBindingKindTextBlob != null)
+            {
+                if (WorkersBindingKindTextBlob is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindTextBlob>(null, WorkersBindingKindTextBlob);
+            }
+            else if(WorkersBindingKindVectorize != null)
+            {
+                if (WorkersBindingKindVectorize is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVectorize>(null, WorkersBindingKindVectorize);
+            }
+            else if(WorkersBindingKindVersionMetadata != null)
+            {
+                if (WorkersBindingKindVersionMetadata is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVersionMetadata>(null, WorkersBindingKindVersionMetadata);
+            }
+            else if(WorkersBindingKindVpcNetwork != null)
+            {
+                if (WorkersBindingKindVpcNetwork is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcNetwork>(null, WorkersBindingKindVpcNetwork);
+            }
+            else if(WorkersBindingKindVpcService != null)
+            {
+                if (WorkersBindingKindVpcService is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindVpcService>(null, WorkersBindingKindVpcService);
+            }
+            else if(WorkersBindingKindWasmModule != null)
+            {
+                if (WorkersBindingKindWasmModule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWasmModule>(null, WorkersBindingKindWasmModule);
+            }
+            else if(WorkersBindingKindWorkerLoader != null)
+            {
+                if (WorkersBindingKindWorkerLoader is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkerLoader>(null, WorkersBindingKindWorkerLoader);
+            }
+            else if(WorkersBindingKindWorkflow != null)
+            {
+                if (WorkersBindingKindWorkflow is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersBindingKindWorkflow>(null, WorkersBindingKindWorkflow);
+            }
         }
     }
 }

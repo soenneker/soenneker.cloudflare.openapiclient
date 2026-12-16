@@ -35,7 +35,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Cursor { get => _explicitNullValueCursor; set { _explicitNullValueCursor = value; AdditionalData?.Remove("cursor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cursor"); else _explicitNullProperties?.Remove("cursor"); } }
         private string _explicitNullValueCursor = default!;
 #endif
-        /// <summary>One page of publishers, ordered by name and then publisher_id.</summary>
+        /// <summary>One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.PayPerCrawlPpuCatalogPublisher>? Publishers { get => _explicitNullValuePublishers; set { _explicitNullValuePublishers = value; AdditionalData?.Remove("publishers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publishers"); else _explicitNullProperties?.Remove("publishers"); } }
