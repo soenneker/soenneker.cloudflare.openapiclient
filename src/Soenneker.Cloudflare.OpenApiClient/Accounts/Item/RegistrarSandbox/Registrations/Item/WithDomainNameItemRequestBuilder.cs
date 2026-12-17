@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.Contacts;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.RegistrationStatus;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.UpdateStatus;
 using Soenneker.Cloudflare.OpenApiClient.Models;
@@ -19,6 +20,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Regi
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithDomainNameItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The contacts property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.Contacts.ContactsRequestBuilder Contacts
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.Contacts.ContactsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The registrationStatus property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.RegistrarSandbox.Registrations.Item.RegistrationStatus.RegistrationStatusRequestBuilder RegistrationStatus
         {

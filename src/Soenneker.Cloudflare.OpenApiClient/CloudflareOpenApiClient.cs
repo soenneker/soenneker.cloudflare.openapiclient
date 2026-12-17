@@ -7,6 +7,7 @@ using Microsoft.Kiota.Serialization.Json;
 using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Soenneker.Cloudflare.OpenApiClient.Accounts;
+using Soenneker.Cloudflare.OpenApiClient.Ai;
 using Soenneker.Cloudflare.OpenApiClient.Analytics;
 using Soenneker.Cloudflare.OpenApiClient.Billing;
 using Soenneker.Cloudflare.OpenApiClient.Certificates;
@@ -47,6 +48,11 @@ namespace Soenneker.Cloudflare.OpenApiClient
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.AccountsRequestBuilder Accounts
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.AccountsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ai property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Ai.AiRequestBuilder Ai
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Ai.AiRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The analytics property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Analytics.AnalyticsRequestBuilder Analytics

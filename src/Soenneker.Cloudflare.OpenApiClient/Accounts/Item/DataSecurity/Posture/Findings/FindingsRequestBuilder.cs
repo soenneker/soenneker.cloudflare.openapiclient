@@ -67,33 +67,33 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
         /// <summary>
         /// List all security findings that have been identified as being problematic. This will return a list of findings regardless if they have been ignored or not.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiPaginatedFindingList"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PosturePaginatedFindingList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiApiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiResponseCommon">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiPaginatedFindingList?> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Findings.FindingsRequestBuilder.FindingsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.PosturePaginatedFindingList?> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Findings.FindingsRequestBuilder.FindingsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiPaginatedFindingList> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Findings.FindingsRequestBuilder.FindingsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.PosturePaginatedFindingList> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.Findings.FindingsRequestBuilder.FindingsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiErrorResponse.CreateFromDiscriminatorValue },
-                { "429", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiApiResponseCommon.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureErrorResponse.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiResponseCommon.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiPaginatedFindingList>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiPaginatedFindingList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PosturePaginatedFindingList>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PosturePaginatedFindingList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List all security findings that have been identified as being problematic. This will return a list of findings regardless if they have been ignored or not.
@@ -141,7 +141,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
 #endif
             /// <summary>Direction to order results.</summary>
             [QueryParameter("direction")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiDirection? Direction { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureDirection? Direction { get; set; }
             /// <summary>A comma separated list of UUIDs identifying the finding type(s).</summary>
             [QueryParameter("finding_type_ids")]
             public Guid? FindingTypeIds { get; set; }
@@ -159,10 +159,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
             public DateTimeOffset? MinAfflictionDate { get; set; }
             /// <summary>Filter by observation type of the finding</summary>
             [QueryParameter("observation")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiObservation? Observation { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureObservation? Observation { get; set; }
             /// <summary>Which field to use when ordering the findings.</summary>
             [QueryParameter("order")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiFindingOrder? Order { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureFindingOrder? Order { get; set; }
             /// <summary>A page number within the paginated result set.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
@@ -171,7 +171,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
             public int? PerPage { get; set; }
             /// <summary>Filter by product category of the finding</summary>
             [QueryParameter("product")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiProduct? Product { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureProduct? Product { get; set; }
             /// <summary>A search term.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -184,13 +184,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.DataSecurity.Posture.
 #endif
             /// <summary>Filter by severity</summary>
             [QueryParameter("severity")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiSeverity? Severity { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureSeverity? Severity { get; set; }
             /// <summary>Filter by type of the finding</summary>
             [QueryParameter("type")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiType? Type { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureType? Type { get; set; }
             /// <summary>Filter by vendor</summary>
             [QueryParameter("vendor")]
-            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureApiVendorsEnum? Vendor { get; set; }
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.PostureVendorsEnum? Vendor { get; set; }
         }
     }
 }

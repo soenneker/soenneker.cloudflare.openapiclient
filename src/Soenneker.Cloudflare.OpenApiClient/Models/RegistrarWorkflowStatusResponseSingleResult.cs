@@ -51,15 +51,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>The error property</summary>
+        /// <summary>Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError? Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError? _explicitNullValueError = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError? Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError? _explicitNullValueError = default!;
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError _explicitNullValueError = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError _explicitNullValueError = default!;
 #endif
         /// <summary>The links property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,7 +71,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowLinks Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("links"); else _explicitNullProperties?.Remove("links"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowLinks _explicitNullValueLinks = default!;
 #endif
-        /// <summary>Describes the workflow lifecycle state.- `pending`: The workflow awaits processing.- `in_progress`: Processing started. Continue polling `links.self`.  An internal deadline limits the duration of this state.- `action_required`: The workflow pauses for user action. See  `context.action` for details. Stop automated polling until the user  completes the required action.- `blocked`: A third party, such as the domain extension&apos;s registry or  a losing registrar, prevents progress. Continue polling because the  block may resolve when the third party responds.- `succeeded`: Terminal state. The operation completed successfully.  `completed` equals `true`. For registrations,  `context.registration` contains the resulting registration resource.- `failed`: Terminal state. The operation failed. `completed` equals  `true`. See `error.code` and `error.message` for the reason. Require  user review before retrying.</summary>
+        /// <summary>Describes the workflow lifecycle state.- `pending`: The workflow awaits processing.- `in_progress`: Processing started. Continue polling `links.self`.  An internal deadline limits the duration of this state.- `action_required`: The workflow pauses for user action. See  `context` for details. Stop automated polling until the user  completes the required action.- `blocked`: A third party, such as the domain extension&apos;s registry or  a losing registrar, prevents progress. Continue polling because the  block may resolve when the third party responds.- `succeeded`: Terminal state. The operation completed successfully.  `completed` equals `true`. For registrations,  `context.registration` contains the resulting registration resource.- `failed`: Terminal state. The operation failed. `completed` equals  `true`. See `error.code` and `error.message` for the reason. Require  user review before retrying.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusState? _explicitNullValueState = default!;
         /// <summary>The updated_at property</summary>
@@ -105,7 +105,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "completed", n => { Completed = n.GetBoolValue(); } },
                 { "context", n => { Context = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusContextProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusContextProperty.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "error", n => { Error = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError>(global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError.CreateFromDiscriminatorValue); } },
+                { "error", n => { Error = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError>(global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError.CreateFromDiscriminatorValue); } },
                 { "links", n => { Links = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowLinks>(global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowLinks.CreateFromDiscriminatorValue); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -121,7 +121,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteBoolValue("completed", Completed);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusContextProperty>("context", Context);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusError>("error", Error);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowError>("error", Error);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowLinks>("links", Links);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.RegistrarWorkflowStatusState>("state", State);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);

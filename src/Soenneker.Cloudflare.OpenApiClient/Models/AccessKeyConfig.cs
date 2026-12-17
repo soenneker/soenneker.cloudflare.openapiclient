@@ -17,6 +17,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("enable_post_quantum_keys") is null) { _explicitNullValueEnablePostQuantumKeys = default!; _explicitNullProperties?.Remove("enable_post_quantum_keys"); }
+            else if (parseNode.GetChildNode("enable_post_quantum_keys") is { } nullNodeEnablePostQuantumKeys && nullNodeEnablePostQuantumKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnablePostQuantumKeys = null;
             if (parseNode.GetChildNode("key_rotation_interval_days") is null) { _explicitNullValueKeyRotationIntervalDays = default!; _explicitNullProperties?.Remove("key_rotation_interval_days"); }
             else if (parseNode.GetChildNode("key_rotation_interval_days") is { } nullNodeKeyRotationIntervalDays && nullNodeKeyRotationIntervalDays.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyRotationIntervalDays = null;
             if (parseNode.GetChildNode("last_key_rotation_at") is null) { _explicitNullValueLastKeyRotationAt = default!; _explicitNullProperties?.Remove("last_key_rotation_at"); }
@@ -27,6 +29,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The number of days until the next key rotation.</summary>
         public double? DaysUntilNextRotation { get; private set; }
+        /// <summary>Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.</summary>
+        public bool? EnablePostQuantumKeys { get => _explicitNullValueEnablePostQuantumKeys; set { _explicitNullValueEnablePostQuantumKeys = value; AdditionalData?.Remove("enable_post_quantum_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_post_quantum_keys"); else _explicitNullProperties?.Remove("enable_post_quantum_keys"); } }
+        private bool? _explicitNullValueEnablePostQuantumKeys = default!;
         /// <summary>The number of days between key rotations.</summary>
         public double? KeyRotationIntervalDays { get => _explicitNullValueKeyRotationIntervalDays; set { _explicitNullValueKeyRotationIntervalDays = value; AdditionalData?.Remove("key_rotation_interval_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_rotation_interval_days"); else _explicitNullProperties?.Remove("key_rotation_interval_days"); } }
         private double? _explicitNullValueKeyRotationIntervalDays = default!;
@@ -39,6 +44,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public AccessKeyConfig()
         {
             AdditionalData = new Dictionary<string, object>();
+            EnablePostQuantumKeys = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -56,9 +62,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "days_until_next_rotation", n => { DaysUntilNextRotation = n.GetDoubleValue(); } },
+                { "enable_post_quantum_keys", n => { EnablePostQuantumKeys = n.GetBoolValue(); } },
                 { "key_rotation_interval_days", n => { KeyRotationIntervalDays = n.GetDoubleValue(); } },
                 { "last_key_rotation_at", n => { LastKeyRotationAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -70,6 +77,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("enable_post_quantum_keys", EnablePostQuantumKeys);
             writer.WriteDoubleValue("key_rotation_interval_days", KeyRotationIntervalDays);
             writer.WriteDateTimeOffsetValue("last_key_rotation_at", LastKeyRotationAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

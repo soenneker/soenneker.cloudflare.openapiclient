@@ -17,12 +17,17 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("enable_post_quantum_keys") is null) { _explicitNullValueEnablePostQuantumKeys = default!; _explicitNullProperties?.Remove("enable_post_quantum_keys"); }
+            else if (parseNode.GetChildNode("enable_post_quantum_keys") is { } nullNodeEnablePostQuantumKeys && nullNodeEnablePostQuantumKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnablePostQuantumKeys = null;
             if (parseNode.GetChildNode("key_rotation_interval_days") is null) { _explicitNullValueKeyRotationIntervalDays = default!; _explicitNullProperties?.Remove("key_rotation_interval_days"); }
             else if (parseNode.GetChildNode("key_rotation_interval_days") is { } nullNodeKeyRotationIntervalDays && nullNodeKeyRotationIntervalDays.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyRotationIntervalDays = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.</summary>
+        public bool? EnablePostQuantumKeys { get => _explicitNullValueEnablePostQuantumKeys; set { _explicitNullValueEnablePostQuantumKeys = value; AdditionalData?.Remove("enable_post_quantum_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_post_quantum_keys"); else _explicitNullProperties?.Remove("enable_post_quantum_keys"); } }
+        private bool? _explicitNullValueEnablePostQuantumKeys = default!;
         /// <summary>The number of days between key rotations.</summary>
         public double? KeyRotationIntervalDays { get => _explicitNullValueKeyRotationIntervalDays; set { _explicitNullValueKeyRotationIntervalDays = value; AdditionalData?.Remove("key_rotation_interval_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_rotation_interval_days"); else _explicitNullProperties?.Remove("key_rotation_interval_days"); } }
         private double? _explicitNullValueKeyRotationIntervalDays = default!;
@@ -32,6 +37,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public AccessKeyConfigurationUpdateTheAccessKeyConfigurationRequest()
         {
             AdditionalData = new Dictionary<string, object>();
+            EnablePostQuantumKeys = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -51,6 +57,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "enable_post_quantum_keys", n => { EnablePostQuantumKeys = n.GetBoolValue(); } },
                 { "key_rotation_interval_days", n => { KeyRotationIntervalDays = n.GetDoubleValue(); } },
             };
         }
@@ -61,6 +68,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("enable_post_quantum_keys", EnablePostQuantumKeys);
             writer.WriteDoubleValue("key_rotation_interval_days", KeyRotationIntervalDays);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

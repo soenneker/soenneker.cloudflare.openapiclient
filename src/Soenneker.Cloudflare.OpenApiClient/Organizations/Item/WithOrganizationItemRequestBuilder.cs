@@ -10,6 +10,7 @@ using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Invites;
 using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Logs;
 using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Members;
 using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.MembersBatchCreate;
+using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Policies;
 using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Profile;
 using Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Shares;
 using System.Collections.Generic;
@@ -54,6 +55,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Organizations.Item
         public global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.MembersBatchCreate.MembersBatchCreateRequestBuilder MembersBatchCreate
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.MembersBatchCreate.MembersBatchCreateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The policies property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Policies.PoliciesRequestBuilder Policies
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Policies.PoliciesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The profile property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Profile.ProfileRequestBuilder Profile

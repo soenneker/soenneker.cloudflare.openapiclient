@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Keys;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Resources;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Suggestions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Summary;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Values;
 using Soenneker.Cloudflare.OpenApiClient.Models;
@@ -30,6 +31,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Resources.ResourcesRequestBuilder Resources
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Resources.ResourcesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The suggestions property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Suggestions.SuggestionsRequestBuilder Suggestions
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Suggestions.SuggestionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The summary property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Tags.Summary.SummaryRequestBuilder Summary

@@ -31,5 +31,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         #pragma warning disable CS1591
         CustomExpression,
         #pragma warning restore CS1591
+        [EnumMember(Value = "r2_bucket")]
+        #pragma warning disable CS1591
+        R2Bucket,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "r2_object")]
+        #pragma warning disable CS1591
+        R2Object,
+        #pragma warning restore CS1591
     }
 }

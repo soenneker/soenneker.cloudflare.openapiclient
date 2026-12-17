@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "80C7D58D27F9D21314350E401579859AAF83B29FF6F53C40788999A9C65AD7B40C6C21D9A6567A78E16D58F651EA763ABA4C418AA0073B0943FBDF7CF1D04CFE",
+  "descriptionHash": "FEBD493B37DC143C070A250AD36F4A2354A97E0F9D83288D1CCEBC4EEA68613C57909408D90FE6F125281656D5E64A296855373B8151957C661CF0238D14943D",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "CloudflareOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Cloudflare.OpenApiClient",
