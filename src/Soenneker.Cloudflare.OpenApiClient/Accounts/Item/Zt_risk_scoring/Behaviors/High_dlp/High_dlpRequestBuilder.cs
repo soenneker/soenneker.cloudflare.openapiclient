@@ -61,7 +61,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Behav
         /// Updates the high_dlp risk behavior and its DLP configuration. Returns 404 when the account doesnot have the gates or entitlements for the behavior.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringHighDlpBehaviorResponse"/></returns>
-        /// <param name="body">Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth, points must be in the range of risk_level. An omitted or null config keeps the storedconfiguration.</param>
+        /// <param name="body">Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth and points fall outside the range of risk_level, the server replaces points with thedefault for risk_level. An omitted or null config keeps the stored configuration.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.RiskScoringApiResponseCommonFailure">When receiving a 4XX status code</exception>
@@ -106,7 +106,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zt_risk_scoring.Behav
         /// Updates the high_dlp risk behavior and its DLP configuration. Returns 404 when the account doesnot have the gates or entitlements for the behavior.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth, points must be in the range of risk_level. An omitted or null config keeps the storedconfiguration.</param>
+        /// <param name="body">Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth and points fall outside the range of risk_level, the server replaces points with thedefault for risk_level. An omitted or null config keeps the stored configuration.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

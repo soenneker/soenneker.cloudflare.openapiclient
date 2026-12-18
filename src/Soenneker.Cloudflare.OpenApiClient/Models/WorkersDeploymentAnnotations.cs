@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string WorkersMessage { get => _explicitNullValueWorkersMessage; set { _explicitNullValueWorkersMessage = value; AdditionalData?.Remove("workers/message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workers/message"); else _explicitNullProperties?.Remove("workers/message"); } }
         private string _explicitNullValueWorkersMessage = default!;
 #endif
-        /// <summary>Operation that triggered the creation of the deployment.</summary>
+        /// <summary>Operation that triggered the creation of the deployment. This is read-only and set by the server.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WorkersTriggeredBy { get; private set; }

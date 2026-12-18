@@ -19,7 +19,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Members
     public partial class MembersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Cloudflare.OpenApiClient.organizations.item.members.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The ID of the organization membership to delete.</param>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Members.Item.WithMemberItemRequestBuilder"/></returns>
         public global::Soenneker.Cloudflare.OpenApiClient.Organizations.Item.Members.Item.WithMemberItemRequestBuilder this[string position]
         {

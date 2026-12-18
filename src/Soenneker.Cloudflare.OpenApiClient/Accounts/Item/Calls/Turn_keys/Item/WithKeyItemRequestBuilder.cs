@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
         {
         }
         /// <summary>
-        /// Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,7 +84,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.CallsTurnKeyResponseSingle.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -131,7 +131,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
             return requestInfo;
         }
         /// <summary>
-        /// Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -151,7 +151,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Calls.Turn_keys.Item
             return requestInfo;
         }
         /// <summary>
-        /// Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+        /// Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

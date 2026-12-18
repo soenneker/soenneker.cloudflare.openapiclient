@@ -21,15 +21,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("bundle") is { } nullNodeBundle && nullNodeBundle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Bundle = null;
         }
 
-        /// <summary>The bundle property</summary>
+        /// <summary>Immutable category bundle.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle? Bundle { get => _explicitNullValueBundle; set { _explicitNullValueBundle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bundle"); else _explicitNullProperties?.Remove("bundle"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle? _explicitNullValueBundle = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty? Bundle { get => _explicitNullValueBundle; set { _explicitNullValueBundle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bundle"); else _explicitNullProperties?.Remove("bundle"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty? _explicitNullValueBundle = default!;
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle Bundle { get => _explicitNullValueBundle; set { _explicitNullValueBundle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bundle"); else _explicitNullProperties?.Remove("bundle"); } }
-        private global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle _explicitNullValueBundle = default!;
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty Bundle { get => _explicitNullValueBundle; set { _explicitNullValueBundle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bundle"); else _explicitNullProperties?.Remove("bundle"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty _explicitNullValueBundle = default!;
 #endif
         /// <summary>The bundle_format property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.V1BundleFormat? BundleFormat { get; private set; }
@@ -85,7 +85,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(10)
             {
-                { "bundle", n => { Bundle = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle>(global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle.CreateFromDiscriminatorValue); } },
+                { "bundle", n => { Bundle = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty>(global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty.CreateFromDiscriminatorValue); } },
                 { "bundle_format", n => { BundleFormat = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.V1BundleFormat>(); } },
                 { "bundle_hash", n => { BundleHash = n.GetStringValue(); } },
                 { "category_count", n => { CategoryCount = n.GetLongValue(); } },
@@ -104,7 +104,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryBundle>("bundle", Bundle);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.CwsCategoryVersionBundleProperty>("bundle", Bundle);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

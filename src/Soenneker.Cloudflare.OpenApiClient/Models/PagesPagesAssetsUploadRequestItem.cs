@@ -32,7 +32,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Whether value is base64 encoded.</summary>
         public bool? Base64 { get => _explicitNullValueBase64; set { _explicitNullValueBase64 = value; AdditionalData?.Remove("base64"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64"); else _explicitNullProperties?.Remove("base64"); } }
         private bool? _explicitNullValueBase64 = default!;
-        /// <summary>File content hash used as the object key in the Pages asset store.</summary>
+        /// <summary>The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.Use the file extension without its leading dot, or the empty string for a file without an extension.Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.This example is for `hello.txt` containing `Hello, World!` with no trailing newline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get => _explicitNullValueKey; set { _explicitNullValueKey = value; AdditionalData?.Remove("key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key"); else _explicitNullProperties?.Remove("key"); } }

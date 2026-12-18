@@ -61,6 +61,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("modifiedSince") is { } nullNodeModifiedSince && nullNodeModifiedSince.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifiedSince = null;
             if (parseNode.GetChildNode("options") is null) { _explicitNullValueOptions = default!; _explicitNullProperties?.Remove("options"); }
             else if (parseNode.GetChildNode("options") is { } nullNodeOptions && nullNodeOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Options = null;
+            if (parseNode.GetChildNode("ownedZoneCrawl") is null) { _explicitNullValueOwnedZoneCrawl = default!; _explicitNullProperties?.Remove("ownedZoneCrawl"); }
+            else if (parseNode.GetChildNode("ownedZoneCrawl") is { } nullNodeOwnedZoneCrawl && nullNodeOwnedZoneCrawl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnedZoneCrawl = null;
             if (parseNode.GetChildNode("pdfOptions") is null) { _explicitNullValuePdfOptions = default!; _explicitNullProperties?.Remove("pdfOptions"); }
             else if (parseNode.GetChildNode("pdfOptions") is { } nullNodePdfOptions && nullNodePdfOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PdfOptions = null;
             if (parseNode.GetChildNode("rejectRequestPattern") is null) { _explicitNullValueRejectRequestPattern = default!; _explicitNullProperties?.Remove("rejectRequestPattern"); }
@@ -250,6 +252,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options Options { get => _explicitNullValueOptions; set { _explicitNullValueOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("options"); else _explicitNullProperties?.Remove("options"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options _explicitNullValueOptions = default!;
 #endif
+        /// <summary>Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL&apos;s hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.</summary>
+        public bool? OwnedZoneCrawl { get => _explicitNullValueOwnedZoneCrawl; set { _explicitNullValueOwnedZoneCrawl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ownedZoneCrawl"); else _explicitNullProperties?.Remove("ownedZoneCrawl"); } }
+        private bool? _explicitNullValueOwnedZoneCrawl = default!;
         /// <summary>The pdfOptions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -391,7 +396,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(37)
+            return new Dictionary<string, Action<IParseNode>>(38)
             {
                 { "actionTimeout", n => { ActionTimeout = n.GetDoubleValue(); } },
                 { "addScriptTag", n => { AddScriptTag = n.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1AddScriptTagItem>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1AddScriptTagItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -415,6 +420,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "maxAge", n => { MaxAge = n.GetDoubleValue(); } },
                 { "modifiedSince", n => { ModifiedSince = n.GetIntValue(); } },
                 { "options", n => { Options = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options.CreateFromDiscriminatorValue); } },
+                { "ownedZoneCrawl", n => { OwnedZoneCrawl = n.GetBoolValue(); } },
                 { "pdfOptions", n => { PdfOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions.CreateFromDiscriminatorValue); } },
                 { "rejectRequestPattern", n => { RejectRequestPattern = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rejectResourceTypes", n => { RejectResourceTypes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1RejectResourceTypesItem>()?.AsList(); } },
@@ -461,6 +467,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteDoubleValue("maxAge", MaxAge);
             writer.WriteIntValue("modifiedSince", ModifiedSince);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1Options>("options", Options);
+            writer.WriteBoolValue("ownedZoneCrawl", OwnedZoneCrawl);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1PdfOptions>("pdfOptions", PdfOptions);
             writer.WriteCollectionOfPrimitiveValues<string>("rejectRequestPattern", RejectRequestPattern);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlRequestAnyOf1RejectResourceTypesItem>("rejectResourceTypes", RejectResourceTypes);

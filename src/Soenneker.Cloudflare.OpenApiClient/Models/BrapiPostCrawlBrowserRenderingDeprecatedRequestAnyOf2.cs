@@ -35,6 +35,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("modifiedSince") is { } nullNodeModifiedSince && nullNodeModifiedSince.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifiedSince = null;
             if (parseNode.GetChildNode("options") is null) { _explicitNullValueOptions = default!; _explicitNullProperties?.Remove("options"); }
             else if (parseNode.GetChildNode("options") is { } nullNodeOptions && nullNodeOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Options = null;
+            if (parseNode.GetChildNode("ownedZoneCrawl") is null) { _explicitNullValueOwnedZoneCrawl = default!; _explicitNullProperties?.Remove("ownedZoneCrawl"); }
+            else if (parseNode.GetChildNode("ownedZoneCrawl") is { } nullNodeOwnedZoneCrawl && nullNodeOwnedZoneCrawl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnedZoneCrawl = null;
             if (parseNode.GetChildNode("render") is null) { _explicitNullValueRender = default!; _explicitNullProperties?.Remove("render"); }
             else if (parseNode.GetChildNode("render") is { } nullNodeRender && nullNodeRender.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Render = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
@@ -98,6 +100,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Options Options { get => _explicitNullValueOptions; set { _explicitNullValueOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("options"); else _explicitNullProperties?.Remove("options"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Options _explicitNullValueOptions = default!;
 #endif
+        /// <summary>Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL&apos;s hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.</summary>
+        public bool? OwnedZoneCrawl { get => _explicitNullValueOwnedZoneCrawl; set { _explicitNullValueOwnedZoneCrawl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ownedZoneCrawl"); else _explicitNullProperties?.Remove("ownedZoneCrawl"); } }
+        private bool? _explicitNullValueOwnedZoneCrawl = default!;
         /// <summary>Whether to render the page or fetch static content. True by default.</summary>
         public bool? Render { get => _explicitNullValueRender; set { _explicitNullValueRender = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("render"); else _explicitNullProperties?.Remove("render"); } }
         private bool? _explicitNullValueRender = default!;
@@ -139,7 +144,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "contentUse", n => { ContentUse = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2ContentUse>(); } },
                 { "crawlPurposes", n => { CrawlPurposes = n.GetCollectionOfEnumValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2CrawlPurposesItem>()?.AsList(); } },
@@ -150,6 +155,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
                 { "maxAge", n => { MaxAge = n.GetDoubleValue(); } },
                 { "modifiedSince", n => { ModifiedSince = n.GetIntValue(); } },
                 { "options", n => { Options = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Options>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Options.CreateFromDiscriminatorValue); } },
+                { "ownedZoneCrawl", n => { OwnedZoneCrawl = n.GetBoolValue(); } },
                 { "render", n => { Render = n.GetBoolValue(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Source>(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -171,6 +177,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteDoubleValue("maxAge", MaxAge);
             writer.WriteIntValue("modifiedSince", ModifiedSince);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Options>("options", Options);
+            writer.WriteBoolValue("ownedZoneCrawl", OwnedZoneCrawl);
             writer.WriteBoolValue("render", Render);
             writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostCrawlBrowserRenderingDeprecatedRequestAnyOf2Source>("source", Source);
             writer.WriteStringValue("url", Url);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

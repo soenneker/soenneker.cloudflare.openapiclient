@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScriptSessionExecute200ResponseResultMember1"/>, <see cref="string"/>, List&lt;global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item&gt;
+    /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScriptSessionExecute200ResponseResultMember1"/>, <see cref="string"/>, List&lt;global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item&gt;
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BrapiPostScriptSessionExecute200ResponseResult : IComposedTypeWrapper, IParsable
@@ -20,13 +20,13 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Composed type representation for type <see cref="bool"/></summary>
         public bool? Boolean { get; set; }
-        /// <summary>Composed type representation for type List&lt;global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item&gt;</summary>
+        /// <summary>Composed type representation for type List&lt;global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item>? BrapiPostScript200ResponseResultAnyOf5Item { get; set; }
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item>? BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item> BrapiPostScript200ResponseResultAnyOf5Item { get; set; }
+        public List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item> BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item { get; set; }
 #endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScriptSessionExecute200ResponseResultMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -67,9 +67,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             {
                 result.String = stringValue;
             }
-            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema43820(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item> brapiPostScript200ResponseResultAnyOf5ItemValue)
+            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema43987(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item>(global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item> brapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5ItemValue)
             {
-                result.BrapiPostScript200ResponseResultAnyOf5Item = brapiPostScript200ResponseResultAnyOf5ItemValue;
+                result.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item = brapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5ItemValue;
             }
             else {
                 
@@ -79,9 +79,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.Boolean == null && result.BrapiPostScript200ResponseResultAnyOf5Item == null && result.BrapiPostScriptSessionExecute200ResponseResultMember1 == null && result.Double == null && result.String == null;
+            bool noSelectedUnionBranch = result.Boolean == null && result.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item == null && result.BrapiPostScriptSessionExecute200ResponseResultMember1 == null && result.Double == null && result.String == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.BrapiPostScriptSessionExecute200ResponseResultMember1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScriptSessionExecute200ResponseResultMember1(), parseNode);
-            if (result.Boolean == null && result.BrapiPostScript200ResponseResultAnyOf5Item == null && result.BrapiPostScriptSessionExecute200ResponseResultMember1 == null && result.Double == null && result.String == null) result.UnrecognizedValue = unionPayload;
+            if (result.Boolean == null && result.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item == null && result.BrapiPostScriptSessionExecute200ResponseResultMember1 == null && result.Double == null && result.String == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -105,10 +105,10 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (Boolean == null && BrapiPostScript200ResponseResultAnyOf5Item == null && BrapiPostScriptSessionExecute200ResponseResultMember1 == null && Double == null && String == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (Boolean == null && BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item == null && BrapiPostScriptSessionExecute200ResponseResultMember1 == null && Double == null && String == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (Boolean != null) selectedUnionBranches++;
-            if (BrapiPostScript200ResponseResultAnyOf5Item != null) selectedUnionBranches++;
+            if (BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item != null) selectedUnionBranches++;
             if (BrapiPostScriptSessionExecute200ResponseResultMember1 != null) selectedUnionBranches++;
             if (Double != null) selectedUnionBranches++;
             if (String != null) selectedUnionBranches++;
@@ -127,9 +127,9 @@ return result;
             {
                 writer.WriteStringValue(null, String);
             }
-            else if(BrapiPostScript200ResponseResultAnyOf5Item != null)
+            else if(BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item != null)
             {
-                writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseResultAnyOf5Item>(null, BrapiPostScript200ResponseResultAnyOf5Item);
+                writer.WriteCollectionOfObjectValues<global::Soenneker.Cloudflare.OpenApiClient.Models.BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item>(null, BrapiPostScript200ResponseMetaConsoleItemArgsItemAnyOf5Item);
             }
             else {
                 if (BrapiPostScriptSessionExecute200ResponseResultMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;

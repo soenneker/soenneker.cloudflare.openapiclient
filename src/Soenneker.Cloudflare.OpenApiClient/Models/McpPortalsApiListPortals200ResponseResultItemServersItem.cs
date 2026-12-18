@@ -62,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Authentication method used to connect to the upstream MCP server.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiListPortals200ResponseResultItemServersItemAuthType? AuthType { get => _explicitNullValueAuthType; set { _explicitNullValueAuthType = value; AdditionalData?.Remove("auth_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth_type"); else _explicitNullProperties?.Remove("auth_type"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiListPortals200ResponseResultItemServersItemAuthType? _explicitNullValueAuthType = default!;
-        /// <summary>Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.</summary>
+        /// <summary>Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.</summary>
         public bool? AutomaticXaaEnabled { get => _explicitNullValueAutomaticXaaEnabled; set { _explicitNullValueAutomaticXaaEnabled = value; AdditionalData?.Remove("automatic_xaa_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_xaa_enabled"); else _explicitNullProperties?.Remove("automatic_xaa_enabled"); } }
         private bool? _explicitNullValueAutomaticXaaEnabled = default!;
         /// <summary>The created_at property</summary>
@@ -209,7 +209,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 #endif
         /// <summary>Time of the last successful XAA discovery for this registration.</summary>
         public DateTimeOffset? XaaLastCheckedAt { get; private set; }
-        /// <summary>Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.</summary>
+        /// <summary>Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiListPortals200ResponseResultItemServersItemXaaMode? XaaMode { get => _explicitNullValueXaaMode; set { _explicitNullValueXaaMode = value; AdditionalData?.Remove("xaa_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("xaa_mode"); else _explicitNullProperties?.Remove("xaa_mode"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.McpPortalsApiListPortals200ResponseResultItemServersItemXaaMode? _explicitNullValueXaaMode = default!;
         /// <summary>Whether the authorization server advertises Cross App Access (XAA) support.</summary>

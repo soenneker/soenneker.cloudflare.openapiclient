@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Hostname.Item;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Hostname.Resolve;
 using Soenneker.Cloudflare.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class HostnameRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The resolve property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Hostname.Resolve.ResolveRequestBuilder Resolve
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Hostname.Resolve.ResolveRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Cloudflare.OpenApiClient.accounts.item.zerotrust.routes.hostname.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Hostname.Item.WithHostnameRouteItemRequestBuilder"/></returns>
@@ -35,7 +41,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HostnameRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/zerotrust/routes/hostname{?comment*,existed_at*,hostname*,id*,is_deleted*,page*,per_page*,tunnel_id*}", pathParameters)
+        public HostnameRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/zerotrust/routes/hostname{?comment*,existed_at*,hostname*,hostname_suffix*,id*,is_deleted*,match_type*,page*,per_page*,tunnel_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +49,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HostnameRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/zerotrust/routes/hostname{?comment*,existed_at*,hostname*,id*,is_deleted*,page*,per_page*,tunnel_id*}", rawUrl)
+        public HostnameRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{accountId}/zerotrust/routes/hostname{?comment*,existed_at*,hostname*,hostname_suffix*,id*,is_deleted*,match_type*,page*,per_page*,tunnel_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -71,7 +77,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelHostnameRouteResponseCollection>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelHostnameRouteResponseCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a hostname route.
+        /// Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelHostnameRouteResponseSingle"/></returns>
         /// <param name="body">The request body</param>
@@ -116,7 +122,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
             return requestInfo;
         }
         /// <summary>
-        /// Create a hostname route.
+        /// Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -188,6 +194,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
             [QueryParameter("hostname")]
             public string Hostname { get; set; }
 #endif
+            /// <summary>If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("hostname_suffix")]
+            public string? HostnameSuffix { get; set; }
+#nullable restore
+#else
+            [QueryParameter("hostname_suffix")]
+            public string HostnameSuffix { get; set; }
+#endif
             #pragma warning disable CS1591
             [QueryParameter("id")]
             public Guid? Id { get; set; }
@@ -196,6 +212,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Zerotrust.Routes.Host
             [QueryParameter("is_deleted")]
             public bool? IsDeleted { get; set; }
             #pragma warning restore CS1591
+            /// <summary>If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.</summary>
+            [QueryParameter("match_type")]
+            public global::Soenneker.Cloudflare.OpenApiClient.Models.TunnelHostnameRouteMatchType? MatchType { get; set; }
             #pragma warning disable CS1591
             [QueryParameter("page")]
             public double? Page { get; set; }

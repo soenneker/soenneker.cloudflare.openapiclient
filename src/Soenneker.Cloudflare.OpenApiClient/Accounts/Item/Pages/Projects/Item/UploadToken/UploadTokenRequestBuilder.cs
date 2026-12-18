@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Pages.Projects.Item.U
         {
         }
         /// <summary>
-        /// Get a short-lived JWT for Pages Direct Upload asset operations.
+        /// Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.Use the same asset IDs in these requests and in the deployment `manifest`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PagesProjectGetUploadToken200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +58,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Pages.Projects.Item.U
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.PagesProjectGetUploadToken200Response>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.PagesProjectGetUploadToken200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a short-lived JWT for Pages Direct Upload asset operations.
+        /// Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.Use the same asset IDs in these requests and in the deployment `manifest`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

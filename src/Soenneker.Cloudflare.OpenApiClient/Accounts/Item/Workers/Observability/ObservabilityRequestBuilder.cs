@@ -2,7 +2,6 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Agents;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Destinations;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Issues;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Metricsexport;
@@ -22,11 +21,6 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ObservabilityRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The agents property</summary>
-        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Agents.AgentsRequestBuilder Agents
-        {
-            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Agents.AgentsRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The destinations property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Observability.Destinations.DestinationsRequestBuilder Destinations
         {

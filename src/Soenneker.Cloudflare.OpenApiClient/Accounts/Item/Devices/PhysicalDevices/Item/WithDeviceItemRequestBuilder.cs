@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices.Item.Posture;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices.Item.Revoke;
 using Soenneker.Cloudflare.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -18,6 +19,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevic
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithDeviceItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The posture property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices.Item.Posture.PostureRequestBuilder Posture
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices.Item.Posture.PostureRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The revoke property</summary>
         [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices.Item.Revoke.RevokeRequestBuilder Revoke

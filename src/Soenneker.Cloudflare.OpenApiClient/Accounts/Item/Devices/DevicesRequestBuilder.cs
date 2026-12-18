@@ -7,6 +7,7 @@ using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.ClientVersions;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.DeploymentGroups;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.IpProfiles;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Item;
+using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Logs;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Networks;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Override_codes;
 using Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.PhysicalDevices;
@@ -46,6 +47,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.IpProfiles.IpProfilesRequestBuilder IpProfiles
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.IpProfiles.IpProfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The logs property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Logs.LogsRequestBuilder Logs
+        {
+            get => new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Logs.LogsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The networks property</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Devices.Networks.NetworksRequestBuilder Networks
