@@ -17,12 +17,54 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("code") is null) { _explicitNullValueCode = default!; _explicitNullProperties?.Remove("code"); }
+            else if (parseNode.GetChildNode("code") is { } nullNodeCode && nullNodeCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Code = null;
+            if (parseNode.GetChildNode("expected") is null) { _explicitNullValueExpected = default!; _explicitNullProperties?.Remove("expected"); }
+            else if (parseNode.GetChildNode("expected") is { } nullNodeExpected && nullNodeExpected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Expected = null;
+            if (parseNode.GetChildNode("filter_key") is null) { _explicitNullValueFilterKey = default!; _explicitNullProperties?.Remove("filter_key"); }
+            else if (parseNode.GetChildNode("filter_key") is { } nullNodeFilterKey && nullNodeFilterKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FilterKey = null;
+            if (parseNode.GetChildNode("filter_limit") is null) { _explicitNullValueFilterLimit = default!; _explicitNullProperties?.Remove("filter_limit"); }
+            else if (parseNode.GetChildNode("filter_limit") is { } nullNodeFilterLimit && nullNodeFilterLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FilterLimit = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
+            if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
+            else if (parseNode.GetChildNode("path") is { } nullNodePath && nullNodePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Path = null;
+            if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
+            else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("saved_view_alert_count") is null) { _explicitNullValueSavedViewAlertCount = default!; _explicitNullProperties?.Remove("saved_view_alert_count"); }
+            else if (parseNode.GetChildNode("saved_view_alert_count") is { } nullNodeSavedViewAlertCount && nullNodeSavedViewAlertCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SavedViewAlertCount = null;
+            if (parseNode.GetChildNode("saved_view_alert_limit") is null) { _explicitNullValueSavedViewAlertLimit = default!; _explicitNullProperties?.Remove("saved_view_alert_limit"); }
+            else if (parseNode.GetChildNode("saved_view_alert_limit") is { } nullNodeSavedViewAlertLimit && nullNodeSavedViewAlertLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SavedViewAlertLimit = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The code property</summary>
+        public double? Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
+        private double? _explicitNullValueCode = default!;
+        /// <summary>The expected property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Expected { get => _explicitNullValueExpected; set { _explicitNullValueExpected = value; AdditionalData?.Remove("expected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected"); else _explicitNullProperties?.Remove("expected"); } }
+        private string? _explicitNullValueExpected = default!;
+#nullable restore
+#else
+        public string Expected { get => _explicitNullValueExpected; set { _explicitNullValueExpected = value; AdditionalData?.Remove("expected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected"); else _explicitNullProperties?.Remove("expected"); } }
+        private string _explicitNullValueExpected = default!;
+#endif
+        /// <summary>The saved view filter key that alerts cannot use.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FilterKey { get => _explicitNullValueFilterKey; set { _explicitNullValueFilterKey = value; AdditionalData?.Remove("filter_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter_key"); else _explicitNullProperties?.Remove("filter_key"); } }
+        private string? _explicitNullValueFilterKey = default!;
+#nullable restore
+#else
+        public string FilterKey { get => _explicitNullValueFilterKey; set { _explicitNullValueFilterKey = value; AdditionalData?.Remove("filter_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter_key"); else _explicitNullProperties?.Remove("filter_key"); } }
+        private string _explicitNullValueFilterKey = default!;
+#endif
+        /// <summary>The most filter conditions an alert supports.</summary>
+        public int? FilterLimit { get => _explicitNullValueFilterLimit; set { _explicitNullValueFilterLimit = value; AdditionalData?.Remove("filter_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter_limit"); else _explicitNullProperties?.Remove("filter_limit"); } }
+        private int? _explicitNullValueFilterLimit = default!;
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,6 +75,25 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Message { get => _explicitNullValueMessage; set { _explicitNullValueMessage = value; AdditionalData?.Remove("message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message"); else _explicitNullProperties?.Remove("message"); } }
         private string _explicitNullValueMessage = default!;
 #endif
+        /// <summary>The path property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
+        private List<string>? _explicitNullValuePath = default!;
+#nullable restore
+#else
+        public List<string> Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
+        private List<string> _explicitNullValuePath = default!;
+#endif
+        /// <summary>The reason property</summary>
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventQueryCreate400ResponseErrorsItemReason? Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventQueryCreate400ResponseErrorsItemReason? _explicitNullValueReason = default!;
+        /// <summary>The account&apos;s current count of saved views with alerts on.</summary>
+        public int? SavedViewAlertCount { get => _explicitNullValueSavedViewAlertCount; set { _explicitNullValueSavedViewAlertCount = value; AdditionalData?.Remove("saved_view_alert_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("saved_view_alert_count"); else _explicitNullProperties?.Remove("saved_view_alert_count"); } }
+        private int? _explicitNullValueSavedViewAlertCount = default!;
+        /// <summary>The most saved views with alerts on that the account can have.</summary>
+        public int? SavedViewAlertLimit { get => _explicitNullValueSavedViewAlertLimit; set { _explicitNullValueSavedViewAlertLimit = value; AdditionalData?.Remove("saved_view_alert_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("saved_view_alert_limit"); else _explicitNullProperties?.Remove("saved_view_alert_limit"); } }
+        private int? _explicitNullValueSavedViewAlertLimit = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventQueryCreate400ResponseErrorsItem"/> and sets the default values.
         /// </summary>
@@ -56,9 +117,17 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "code", n => { Code = n.GetDoubleValue(); } },
+                { "expected", n => { Expected = n.GetStringValue(); } },
+                { "filter_key", n => { FilterKey = n.GetStringValue(); } },
+                { "filter_limit", n => { FilterLimit = n.GetIntValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
+                { "path", n => { Path = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "reason", n => { var parsed = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventQueryCreate400ResponseErrorsItemReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReason = default; _explicitNullProperties?.Remove("reason"); AdditionalData["reason"] = unknown; } else { Reason = parsed; AdditionalData.Remove("reason"); } } },
+                { "saved_view_alert_count", n => { SavedViewAlertCount = n.GetIntValue(); } },
+                { "saved_view_alert_limit", n => { SavedViewAlertLimit = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -68,7 +137,15 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("code", Code);
+            writer.WriteStringValue("expected", Expected);
+            writer.WriteStringValue("filter_key", FilterKey);
+            writer.WriteIntValue("filter_limit", FilterLimit);
             writer.WriteStringValue("message", Message);
+            writer.WriteCollectionOfPrimitiveValues<string>("path", Path);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.PostEventQueryCreate400ResponseErrorsItemReason>("reason", Reason);
+            writer.WriteIntValue("saved_view_alert_count", SavedViewAlertCount);
+            writer.WriteIntValue("saved_view_alert_limit", SavedViewAlertLimit);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

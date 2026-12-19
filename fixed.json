@@ -82097,6 +82097,17 @@
               "type": "string",
               "description": "Account ID."
             }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+            "schema": {
+              "type": "boolean",
+              "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness."
+            },
+            "x-fern-parameter-name": "validate-only",
+            "x-forge-parameter-name": "validate-only"
           }
         ],
         "requestBody": {
@@ -82110,7 +82121,7 @@
         },
         "responses": {
           "200": {
-            "description": "Returns the created event query.",
+            "description": "Returns the created event query; with dry_run, the event query as it would be saved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82120,7 +82131,7 @@
             }
           },
           "400": {
-            "description": "Bad Request.",
+            "description": "Invalid request, or the saved view cannot have alerts.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82312,6 +82323,17 @@
               "type": "integer",
               "description": "Event query ID"
             }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+            "schema": {
+              "type": "boolean",
+              "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness."
+            },
+            "x-fern-parameter-name": "validate-only",
+            "x-forge-parameter-name": "validate-only"
           }
         ],
         "requestBody": {
@@ -82325,7 +82347,7 @@
         },
         "responses": {
           "200": {
-            "description": "Returns the updated event query.",
+            "description": "Returns the updated event query; with dry_run, the event query as it would be saved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82335,7 +82357,7 @@
             }
           },
           "400": {
-            "description": "Bad Request.",
+            "description": "Invalid request, or the saved view cannot have alerts.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82400,6 +82422,17 @@
               "type": "integer",
               "description": "Event query ID"
             }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+            "schema": {
+              "type": "boolean",
+              "description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness."
+            },
+            "x-fern-parameter-name": "validate-only",
+            "x-forge-parameter-name": "validate-only"
           }
         ],
         "requestBody": {
@@ -82413,7 +82446,7 @@
         },
         "responses": {
           "200": {
-            "description": "Returns the updated event query.",
+            "description": "Returns the updated event query; with dry_run, the event query as it would be saved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82423,7 +82456,7 @@
             }
           },
           "400": {
-            "description": "Bad Request.",
+            "description": "Invalid request, or the saved view cannot have alerts.",
             "content": {
               "application/json": {
                 "schema": {
@@ -677026,7 +677059,7 @@
         "properties": {
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
             "default": false
           },
           "alert_rollup_enabled": {
@@ -677082,7 +677115,7 @@
           },
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677145,7 +677178,8 @@
         "required": [
           "result",
           "success",
-          "errors"
+          "errors",
+          "messages"
         ],
         "type": "object",
         "properties": {
@@ -677155,11 +677189,17 @@
               "$ref": "#/components/schemas/PostEventQueryCreate400ResponseErrorsItem"
             }
           },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostEventQueryCreate400ResponseMessagesItem"
+            }
+          },
           "result": {
             "$ref": "#/components/schemas/PostEventQueryCreate400ResponseResult"
           },
           "success": {
-            "type": "boolean"
+            "$ref": "#/components/schemas/PostEventQueryCreate400ResponseSuccess"
           },
           "message": {
             "type": "string",
@@ -677214,7 +677254,7 @@
           },
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677304,7 +677344,7 @@
         "properties": {
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677357,7 +677397,7 @@
           },
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677420,7 +677460,8 @@
         "required": [
           "result",
           "success",
-          "errors"
+          "errors",
+          "messages"
         ],
         "type": "object",
         "properties": {
@@ -677430,11 +677471,17 @@
               "$ref": "#/components/schemas/PatchEventQueryUpdate400ResponseErrorsItem"
             }
           },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchEventQueryUpdate400ResponseMessagesItem"
+            }
+          },
           "result": {
             "$ref": "#/components/schemas/PatchEventQueryUpdate400ResponseResult"
           },
           "success": {
-            "type": "boolean"
+            "$ref": "#/components/schemas/PatchEventQueryUpdate400ResponseSuccess"
           },
           "message": {
             "type": "string",
@@ -677473,7 +677520,7 @@
         "properties": {
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677526,7 +677573,7 @@
           },
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -677589,7 +677636,8 @@
         "required": [
           "result",
           "success",
-          "errors"
+          "errors",
+          "messages"
         ],
         "type": "object",
         "properties": {
@@ -677599,11 +677647,17 @@
               "$ref": "#/components/schemas/PostEventQueryUpdate400ResponseErrorsItem"
             }
           },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostEventQueryUpdate400ResponseMessagesItem"
+            }
+          },
           "result": {
             "$ref": "#/components/schemas/PostEventQueryUpdate400ResponseResult"
           },
           "success": {
-            "type": "boolean"
+            "$ref": "#/components/schemas/PostEventQueryUpdate400ResponseSuccess"
           },
           "message": {
             "type": "string",
@@ -867160,9 +867214,65 @@
         ],
         "type": "object",
         "properties": {
-          "message": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "filter_key": {
             "type": "string",
-            "example": "An error occurred."
+            "description": "The saved view filter key that alerts cannot use."
+          },
+          "filter_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most filter conditions an alert supports."
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PostEventQueryCreate400ResponseErrorsItemReason"
+          },
+          "saved_view_alert_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The account\u0027s current count of saved views with alerts on."
+          },
+          "saved_view_alert_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most saved views with alerts on that the account can have."
+          }
+        }
+      },
+      "PostEventQueryCreate400ResponseMessagesItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -867205,9 +867315,65 @@
         ],
         "type": "object",
         "properties": {
-          "message": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "filter_key": {
             "type": "string",
-            "example": "An error occurred."
+            "description": "The saved view filter key that alerts cannot use."
+          },
+          "filter_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most filter conditions an alert supports."
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PatchEventQueryUpdate400ResponseErrorsItemReason"
+          },
+          "saved_view_alert_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The account\u0027s current count of saved views with alerts on."
+          },
+          "saved_view_alert_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most saved views with alerts on that the account can have."
+          }
+        }
+      },
+      "PatchEventQueryUpdate400ResponseMessagesItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -867235,9 +867401,65 @@
         ],
         "type": "object",
         "properties": {
-          "message": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "filter_key": {
             "type": "string",
-            "example": "An error occurred."
+            "description": "The saved view filter key that alerts cannot use."
+          },
+          "filter_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most filter conditions an alert supports."
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PostEventQueryUpdate400ResponseErrorsItemReason"
+          },
+          "saved_view_alert_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The account\u0027s current count of saved views with alerts on."
+          },
+          "saved_view_alert_limit": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The most saved views with alerts on that the account can have."
+          }
+        }
+      },
+      "PostEventQueryUpdate400ResponseMessagesItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -904863,7 +905085,7 @@
           },
           "alert_enabled": {
             "type": "boolean",
-            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+            "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
           },
           "alert_rollup_enabled": {
             "type": "boolean",
@@ -1036268,6 +1036490,24 @@
           ]
         }
       },
+      "PostEventQueryCreate400ResponseSuccess": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
+      "PatchEventQueryUpdate400ResponseSuccess": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
+      "PostEventQueryUpdate400ResponseSuccess": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
       "PostCreateEventRelationshipRequestRelationshipType": {
         "enum": [
           "related_to",
@@ -1060097,6 +1060337,129 @@
             {
               "value": "environment",
               "name": "Environment"
+            }
+          ]
+        }
+      },
+      "PostEventQueryCreate400ResponseErrorsItemReason": {
+        "enum": [
+          "saved_view_alert_plan_not_eligible",
+          "saved_view_alert_invalid_query",
+          "saved_view_alert_invalid_filter",
+          "saved_view_alert_unsupported_filter",
+          "saved_view_alert_too_many_filters",
+          "saved_view_alert_limit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostEventQueryCreate400ResponseErrorsItemReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "saved_view_alert_plan_not_eligible",
+              "name": "SavedViewAlertPlanNotEligible"
+            },
+            {
+              "value": "saved_view_alert_invalid_query",
+              "name": "SavedViewAlertInvalidQuery"
+            },
+            {
+              "value": "saved_view_alert_invalid_filter",
+              "name": "SavedViewAlertInvalidFilter"
+            },
+            {
+              "value": "saved_view_alert_unsupported_filter",
+              "name": "SavedViewAlertUnsupportedFilter"
+            },
+            {
+              "value": "saved_view_alert_too_many_filters",
+              "name": "SavedViewAlertTooManyFilters"
+            },
+            {
+              "value": "saved_view_alert_limit",
+              "name": "SavedViewAlertLimit"
+            }
+          ]
+        }
+      },
+      "PatchEventQueryUpdate400ResponseErrorsItemReason": {
+        "enum": [
+          "saved_view_alert_plan_not_eligible",
+          "saved_view_alert_invalid_query",
+          "saved_view_alert_invalid_filter",
+          "saved_view_alert_unsupported_filter",
+          "saved_view_alert_too_many_filters",
+          "saved_view_alert_limit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchEventQueryUpdate400ResponseErrorsItemReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "saved_view_alert_plan_not_eligible",
+              "name": "SavedViewAlertPlanNotEligible"
+            },
+            {
+              "value": "saved_view_alert_invalid_query",
+              "name": "SavedViewAlertInvalidQuery"
+            },
+            {
+              "value": "saved_view_alert_invalid_filter",
+              "name": "SavedViewAlertInvalidFilter"
+            },
+            {
+              "value": "saved_view_alert_unsupported_filter",
+              "name": "SavedViewAlertUnsupportedFilter"
+            },
+            {
+              "value": "saved_view_alert_too_many_filters",
+              "name": "SavedViewAlertTooManyFilters"
+            },
+            {
+              "value": "saved_view_alert_limit",
+              "name": "SavedViewAlertLimit"
+            }
+          ]
+        }
+      },
+      "PostEventQueryUpdate400ResponseErrorsItemReason": {
+        "enum": [
+          "saved_view_alert_plan_not_eligible",
+          "saved_view_alert_invalid_query",
+          "saved_view_alert_invalid_filter",
+          "saved_view_alert_unsupported_filter",
+          "saved_view_alert_too_many_filters",
+          "saved_view_alert_limit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostEventQueryUpdate400ResponseErrorsItemReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "saved_view_alert_plan_not_eligible",
+              "name": "SavedViewAlertPlanNotEligible"
+            },
+            {
+              "value": "saved_view_alert_invalid_query",
+              "name": "SavedViewAlertInvalidQuery"
+            },
+            {
+              "value": "saved_view_alert_invalid_filter",
+              "name": "SavedViewAlertInvalidFilter"
+            },
+            {
+              "value": "saved_view_alert_unsupported_filter",
+              "name": "SavedViewAlertUnsupportedFilter"
+            },
+            {
+              "value": "saved_view_alert_too_many_filters",
+              "name": "SavedViewAlertTooManyFilters"
+            },
+            {
+              "value": "saved_view_alert_limit",
+              "name": "SavedViewAlertLimit"
             }
           ]
         }
@@ -1361518,7 +1361881,7 @@
         },
         "alert_enabled": {
           "type": "boolean",
-          "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy."
+          "description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a \u0060saved_view_alert_*\u0060 reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported."
         },
         "alert_rollup_enabled": {
           "type": "boolean",

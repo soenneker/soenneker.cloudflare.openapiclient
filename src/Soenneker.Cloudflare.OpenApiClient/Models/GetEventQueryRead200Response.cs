@@ -52,7 +52,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         private int? _explicitNullValueAccountId = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.</summary>
+        /// <summary>Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.</summary>
         public bool? AlertEnabled { get => _explicitNullValueAlertEnabled; set { _explicitNullValueAlertEnabled = value; AdditionalData?.Remove("alert_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alert_enabled"); else _explicitNullProperties?.Remove("alert_enabled"); } }
         private bool? _explicitNullValueAlertEnabled = default!;
         /// <summary>Deprecated: saved-query alerting and rules were removed. Always false.</summary>
