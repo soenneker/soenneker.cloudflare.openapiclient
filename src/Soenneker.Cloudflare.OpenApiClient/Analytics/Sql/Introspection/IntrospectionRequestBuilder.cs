@@ -44,6 +44,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.SqlApiIntrospection422PlainResponseSchemaError">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlInternalErrorResponsePlainContentError">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.SqlApiIntrospection503PlainResponseSchemaError">When receiving a 503 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlIntrospectionResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder.IntrospectionRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,6 +72,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder.IntrospectionRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -90,6 +92,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder(rawUrl, RequestAdapter);
@@ -126,7 +129,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection
             /// <summary>Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.</summary>
             [QueryParameter("include_columns")]
             public bool? IncludeColumns { get; set; }
-            /// <summary>Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.</summary>
+            /// <summary>Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.</summary>
+            [Obsolete("")]
             [QueryParameter("include_custom_attributes")]
             public bool? IncludeCustomAttributes { get; set; }
             /// <summary>Include Log Explorer datasets, which are listed only where the account has them. Set to `false` to return only datasets described from the static catalogue, which avoids that lookup.</summary>

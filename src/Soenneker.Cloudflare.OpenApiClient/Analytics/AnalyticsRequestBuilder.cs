@@ -16,6 +16,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics
     public partial class AnalyticsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The sql property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder Sql
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder(PathParameters, RequestAdapter);

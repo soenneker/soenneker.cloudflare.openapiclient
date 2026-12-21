@@ -42740,7 +42740,7 @@
           "Analytics SQL"
         ],
         "summary": "Query analytics datasets",
-        "description": "Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.",
+        "description": "Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.",
         "operationId": "SqlApiQueryPostAccountScoped",
         "parameters": [
           {
@@ -42895,11 +42895,29 @@
           "Account Analytics Read"
         ],
         "x-fern-audiences": [
-          "sdk"
+          "sdk",
+          "cf-cli"
         ],
         "x-fern-availability": "alpha",
         "x-fern-sdk-group-name": "analytics.sql.accounts",
         "x-fern-sdk-method-name": "post",
+        "x-forge-aliases": [
+          {
+            "x-forge-availability": "alpha",
+            "x-forge-group-name": "sql",
+            "x-forge-method-name": "query",
+            "x-forge-params": {
+              "query": {
+                "positional": true
+              }
+            }
+          },
+          {
+            "x-forge-availability": "deprecated",
+            "x-forge-group-name": "analytics.sql.accounts",
+            "x-forge-method-name": "post"
+          }
+        ],
         "x-forge-availability": "alpha",
         "x-forge-group-name": "analytics.sql.accounts",
         "x-forge-method-name": "post",
@@ -42926,7 +42944,7 @@
           "Analytics SQL"
         ],
         "summary": "List available analytics datasets",
-        "description": "Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.",
+        "description": "Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.",
         "operationId": "SqlApiIntrospectionAccountScoped",
         "parameters": [
           {
@@ -42951,7 +42969,8 @@
           {
             "name": "include_custom_attributes",
             "in": "query",
-            "description": "Include a capped set of custom attribute names and types observed during the preceding seven days, as \u0060custom_attributes\u0060. Requires a nonempty dataset_name. Deprecated in favor of \u0060include_attributes\u0060.\n",
+            "description": "Deprecated. Use \u0060include_attributes\u0060 instead.\nInclude a capped set of custom attribute names and types observed during the preceding seven days, as \u0060custom_attributes\u0060. Requires a nonempty dataset_name.\n",
+            "deprecated": true,
             "schema": {
               "type": "boolean",
               "default": false
@@ -43067,11 +43086,24 @@
           "Account Analytics Read"
         ],
         "x-fern-audiences": [
-          "sdk"
+          "sdk",
+          "cf-cli"
         ],
         "x-fern-availability": "alpha",
         "x-fern-sdk-group-name": "analytics.sql.accounts.introspection",
         "x-fern-sdk-method-name": "get",
+        "x-forge-aliases": [
+          {
+            "x-forge-availability": "alpha",
+            "x-forge-group-name": "sql",
+            "x-forge-method-name": "datasets"
+          },
+          {
+            "x-forge-availability": "deprecated",
+            "x-forge-group-name": "analytics.sql.accounts.introspection",
+            "x-forge-method-name": "get"
+          }
+        ],
         "x-forge-availability": "alpha",
         "x-forge-group-name": "analytics.sql.accounts.introspection",
         "x-forge-method-name": "get",
@@ -197666,7 +197698,7 @@
           "Agents"
         ],
         "summary": "List Agent Traces",
-        "description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace\u0027s Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
+        "description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace\u0027s Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
         "operationId": "AgentsTracesList",
         "parameters": [
           {
@@ -197702,6 +197734,17 @@
               "minLength": 1,
               "type": "string",
               "description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent."
+            }
+          },
+          {
+            "name": "conversation_id",
+            "in": "query",
+            "description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.",
+            "schema": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string",
+              "description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace."
             }
           },
           {
@@ -270302,7 +270345,7 @@
           "Durable Objects Namespace"
         ],
         "summary": "Export a Durable Object\u0027s SQLite database",
-        "description": "Downloads a SQLite-backed Durable Object\u0027s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object\u0027s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
+        "description": "Downloads a SQLite-backed Durable Object\u0027s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object\u0027s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.",
         "operationId": "DurableObjectsNamespaceExport",
         "parameters": [
           {
@@ -270424,12 +270467,11 @@
           }
         ],
         "x-api-token-group": [
-          "Workers Metadata Read-Only",
-          "Workers Editor",
-          "Workers Content Read-Only",
-          "Workers Admin",
           "Workers Scripts Write",
-          "Workers Scripts Read"
+          "Workers Admin",
+          "Workers Editor",
+          "Individual Workers Admin",
+          "Individual Workers Editor"
         ],
         "x-fern-audiences": [
           "sdk"
@@ -273751,6 +273793,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedQueryPost403Response"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -274201,6 +274253,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet401Response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet403Response"
                 }
               }
             }
@@ -288552,6 +288614,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [
           {
             "api_token": []
@@ -288563,10 +288626,17 @@
         "x-fern-audiences": [
           "sdk"
         ],
-        "x-fern-availability": "generally-available",
+        "x-fern-availability": "deprecated",
         "x-fern-sdk-group-name": "analytics.sql",
         "x-fern-sdk-method-name": "get",
-        "x-forge-availability": "generally-available",
+        "x-forge-aliases": [
+          {
+            "x-forge-availability": "deprecated",
+            "x-forge-group-name": "analytics.sql",
+            "x-forge-method-name": "get"
+          }
+        ],
+        "x-forge-availability": "deprecated",
         "x-forge-group-name": "analytics.sql",
         "x-forge-method-name": "get"
       },
@@ -288708,6 +288778,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [
           {
             "api_token": []
@@ -288716,17 +288787,18 @@
         "x-api-token-group": [
           "Account Analytics Read"
         ],
-        "x-fern-availability": "generally-available",
+        "x-fern-availability": "deprecated",
         "x-fern-sdk-group-name": "sql",
         "x-fern-sdk-method-name": "query",
-        "x-forge-availability": "generally-available",
+        "x-forge-availability": "deprecated",
         "x-forge-group-name": "sql",
         "x-forge-method-name": "query",
         "x-forge-params": {
           "query": {
             "positional": true
           }
-        }
+        },
+        "x-forge-skip": true
       }
     },
     "/analytics/sql/introspection": {
@@ -288760,7 +288832,8 @@
           {
             "name": "include_custom_attributes",
             "in": "query",
-            "description": "Include a capped set of custom attribute names and types observed during the preceding seven days, as \u0060custom_attributes\u0060. Requires a nonempty dataset_name. Deprecated in favor of \u0060include_attributes\u0060.\n",
+            "description": "Deprecated. Use \u0060include_attributes\u0060 instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as \u0060custom_attributes\u0060. Requires a nonempty dataset_name.\n",
+            "deprecated": true,
             "schema": {
               "type": "boolean",
               "default": false
@@ -288867,6 +288940,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [
           {
             "api_token": []
@@ -288875,12 +288949,13 @@
         "x-api-token-group": [
           "Account Analytics Read"
         ],
-        "x-fern-availability": "generally-available",
+        "x-fern-availability": "deprecated",
         "x-fern-sdk-group-name": "sql",
         "x-fern-sdk-method-name": "datasets",
-        "x-forge-availability": "generally-available",
+        "x-forge-availability": "deprecated",
         "x-forge-group-name": "sql",
-        "x-forge-method-name": "datasets"
+        "x-forge-method-name": "datasets",
+        "x-forge-skip": true
       }
     },
     "/billing/address-validation": {
@@ -455725,7 +455800,8 @@
             "items": {
               "$ref": "#/components/schemas/AnalyticsSqlCustomAttribute"
             },
-            "description": "Present when \u0060include_custom_attributes\u0060 is true and the dataset supports custom attributes. Deprecated in favor of \u0060attributes\u0060."
+            "description": "Deprecated. Use \u0060attributes\u0060 instead. Present when \u0060include_custom_attributes\u0060 is true and the dataset supports custom attributes.",
+            "deprecated": true
           },
           "description": {
             "type": "string",
@@ -455846,7 +455922,8 @@
           "accountTag": {
             "pattern": "^[0-9a-f]{32}$",
             "type": "string",
-            "description": "Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.\n",
+            "description": "Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.\n",
+            "deprecated": true,
             "x-fern-property-name": "account",
             "x-forge-property-name": "account",
             "example": "0123456789abcdef0123456789abcdef"
@@ -475961,7 +476038,6 @@
           "url": {
             "type": "string",
             "description": "The URL associated with the custom page.",
-            "default": "",
             "x-auditable": true,
             "example": "http://www.example.com",
             "x-client-original-format": "uri"
@@ -688318,7 +688394,6 @@
           "url": {
             "type": "string",
             "description": "The URL associated with the custom page.",
-            "default": "",
             "x-auditable": true,
             "example": "http://www.example.com",
             "x-client-original-format": "uri"
@@ -723809,6 +723884,35 @@
           }
         }
       },
+      "SharedQueryPost403Response": {
+        "required": [
+          "errors",
+          "success",
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedQueryPost403ResponseErrorsItem"
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedQueryPost403ResponseMessagesItem"
+            }
+          },
+          "success": {
+            "$ref": "#/components/schemas/SharedQueryPost403ResponseSuccess"
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
       "SharedQueryPost429Response": {
         "required": [
           "errors",
@@ -724420,6 +724524,35 @@
           },
           "success": {
             "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet401ResponseSuccess"
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        }
+      },
+      "TelemetryLiveTailHeartbeatGet403Response": {
+        "required": [
+          "errors",
+          "success",
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet403ResponseErrorsItem"
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet403ResponseMessagesItem"
+            }
+          },
+          "success": {
+            "$ref": "#/components/schemas/TelemetryLiveTailHeartbeatGet403ResponseSuccess"
           },
           "message": {
             "type": "string",
@@ -749581,7 +749714,6 @@
           "url": {
             "type": "string",
             "description": "The URL associated with the custom page.",
-            "default": "",
             "x-auditable": true,
             "example": "http://www.example.com",
             "x-client-original-format": "uri"
@@ -759454,7 +759586,6 @@
           "url": {
             "type": "string",
             "description": "The URL associated with the custom page.",
-            "default": "",
             "x-auditable": true,
             "example": "http://www.example.com",
             "x-client-original-format": "uri"
@@ -889364,6 +889495,31 @@
           }
         }
       },
+      "SharedQueryPost403ResponseErrorsItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/ForbiddenMessage"
+          }
+        }
+      },
+      "SharedQueryPost403ResponseMessagesItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
       "SharedQueryPost429ResponseErrorsItem": {
         "required": [
           "message"
@@ -889895,6 +890051,31 @@
         }
       },
       "TelemetryLiveTailHeartbeatGet401ResponseMessagesItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "TelemetryLiveTailHeartbeatGet403ResponseErrorsItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/ForbiddenMessage"
+          }
+        }
+      },
+      "TelemetryLiveTailHeartbeatGet403ResponseMessagesItem": {
         "required": [
           "message"
         ],
@@ -1042588,6 +1042769,12 @@
         ],
         "type": "boolean"
       },
+      "SharedQueryPost403ResponseSuccess": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
       "SharedQueryPost429ResponseSuccess": {
         "enum": [
           false
@@ -1042729,6 +1042916,12 @@
         "type": "boolean"
       },
       "TelemetryLiveTailHeartbeatGet401ResponseSuccess": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
+      "TelemetryLiveTailHeartbeatGet403ResponseSuccess": {
         "enum": [
           false
         ],
@@ -1288267,7 +1288460,6 @@
     "CustomPagesUrl": {
       "type": "string",
       "description": "The URL associated with the custom page.",
-      "default": "",
       "x-auditable": true,
       "example": "http://www.example.com",
       "x-client-original-format": "uri"

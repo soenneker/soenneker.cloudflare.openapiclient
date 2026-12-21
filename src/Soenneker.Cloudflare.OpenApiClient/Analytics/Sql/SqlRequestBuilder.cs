@@ -19,6 +19,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
     public partial class SqlRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The introspection property</summary>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder Introspection
         {
             get => new global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.Introspection.IntrospectionRequestBuilder(PathParameters, RequestAdapter);
@@ -53,6 +54,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlNotImplementedResponsePlainContentError">When receiving a 501 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlServiceUnavailableResponsePlainContentError">When receiving a 503 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlResourceExhaustedResponsePlainContentError">When receiving a 507 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlQuerySuccessResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder.SqlRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -93,6 +95,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlNotImplementedResponsePlainContentError">When receiving a 501 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlServiceUnavailableResponsePlainContentError">When receiving a 503 status code</exception>
         /// <exception cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlResourceExhaustedResponsePlainContentError">When receiving a 507 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlQuerySuccessResponse?> PostAsync(global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlSqlQueryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -124,6 +127,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder.SqlRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -144,6 +148,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlSqlQueryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -165,6 +170,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Analytics.Sql
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Cloudflare.OpenApiClient.Analytics.Sql.SqlRequestBuilder(rawUrl, RequestAdapter);

@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
         {
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -62,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -90,7 +90,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objec
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Workers.Durable_objects.Namespaces.Item.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+        /// Downloads a SQLite-backed Durable Object&apos;s database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object&apos;s history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExportRequestBuilderGetQueryParameters 

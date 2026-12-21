@@ -67,7 +67,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlIntrospectionColumn> Columns { get => _explicitNullValueColumns; set { _explicitNullValueColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("columns"); else _explicitNullProperties?.Remove("columns"); } }
         private List<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlIntrospectionColumn> _explicitNullValueColumns = default!;
 #endif
-        /// <summary>Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`.</summary>
+        /// <summary>Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Cloudflare.OpenApiClient.Models.AnalyticsSqlCustomAttribute>? CustomAttributes { get => _explicitNullValueCustomAttributes; set { _explicitNullValueCustomAttributes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_attributes"); else _explicitNullProperties?.Remove("custom_attributes"); } }
