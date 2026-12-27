@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceKv"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceR2"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceSuperSlurper"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceVectorize"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersAiModel"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersBuildsWorker"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersScript"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkflowsWorkflow"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceKv"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceR2"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceSuperSlurper"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceVectorize"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersAiModel"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersBuildsWorker"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersScript"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkflowsWorkflow"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MqEventSource : IComposedTypeWrapper, IParsable
@@ -18,6 +18,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun? MqEventSourceBrowserRun { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun MqEventSourceBrowserRun { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,7 +108,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             var result = new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSource();
-            if("images".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("browserRun".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("images".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
             }
@@ -138,7 +150,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90257(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90260(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90263(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90266(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90269(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90272(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90276(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90280(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema90284(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88819(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88822(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88825(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88828(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88831(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88834(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88837(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88841(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88845(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema88849(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
@@ -148,6 +160,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
             bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
             bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
+            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
@@ -158,17 +171,19 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if (matchesUnionBranch6 != false) matchingUnionBranches++;
             if (matchesUnionBranch7 != false) matchingUnionBranches++;
             if (matchesUnionBranch8 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.MqEventSourceImages == null && result.MqEventSourceKv == null && result.MqEventSourceR2 == null && result.MqEventSourceSuperSlurper == null && result.MqEventSourceVectorize == null && result.MqEventSourceWorkersAiModel == null && result.MqEventSourceWorkersBuildsWorker == null && result.MqEventSourceWorkersScript == null && result.MqEventSourceWorkflowsWorkflow == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.MqEventSourceImages = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.MqEventSourceKv = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceKv(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.MqEventSourceR2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceR2(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.MqEventSourceSuperSlurper = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceSuperSlurper(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.MqEventSourceVectorize = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceVectorize(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersAiModel = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersAiModel(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersBuildsWorker = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersBuildsWorker(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersScript = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersScript(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.MqEventSourceWorkflowsWorkflow = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkflowsWorkflow(), parseNode);
-            if (result.MqEventSourceImages == null && result.MqEventSourceKv == null && result.MqEventSourceR2 == null && result.MqEventSourceSuperSlurper == null && result.MqEventSourceVectorize == null && result.MqEventSourceWorkersAiModel == null && result.MqEventSourceWorkersBuildsWorker == null && result.MqEventSourceWorkersScript == null && result.MqEventSourceWorkflowsWorkflow == null) result.UnrecognizedValue = unionPayload;
+            if (matchesUnionBranch9 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.MqEventSourceBrowserRun == null && result.MqEventSourceImages == null && result.MqEventSourceKv == null && result.MqEventSourceR2 == null && result.MqEventSourceSuperSlurper == null && result.MqEventSourceVectorize == null && result.MqEventSourceWorkersAiModel == null && result.MqEventSourceWorkersBuildsWorker == null && result.MqEventSourceWorkersScript == null && result.MqEventSourceWorkflowsWorkflow == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.MqEventSourceBrowserRun = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.MqEventSourceImages = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.MqEventSourceKv = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceKv(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.MqEventSourceR2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceR2(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.MqEventSourceSuperSlurper = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceSuperSlurper(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.MqEventSourceVectorize = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceVectorize(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersAiModel = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersAiModel(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersBuildsWorker = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersBuildsWorker(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.MqEventSourceWorkersScript = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkersScript(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.MqEventSourceWorkflowsWorkflow = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceWorkflowsWorkflow(), parseNode);
+            if (result.MqEventSourceBrowserRun == null && result.MqEventSourceImages == null && result.MqEventSourceKv == null && result.MqEventSourceR2 == null && result.MqEventSourceSuperSlurper == null && result.MqEventSourceVectorize == null && result.MqEventSourceWorkersAiModel == null && result.MqEventSourceWorkersBuildsWorker == null && result.MqEventSourceWorkersScript == null && result.MqEventSourceWorkflowsWorkflow == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -179,7 +194,11 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(MqEventSourceImages != null)
+            if(MqEventSourceBrowserRun != null)
+            {
+                return MqEventSourceBrowserRun.GetFieldDeserializers();
+            }
+            else if(MqEventSourceImages != null)
             {
                 return MqEventSourceImages.GetFieldDeserializers();
             }
@@ -224,8 +243,9 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (MqEventSourceImages == null && MqEventSourceKv == null && MqEventSourceR2 == null && MqEventSourceSuperSlurper == null && MqEventSourceVectorize == null && MqEventSourceWorkersAiModel == null && MqEventSourceWorkersBuildsWorker == null && MqEventSourceWorkersScript == null && MqEventSourceWorkflowsWorkflow == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (MqEventSourceBrowserRun == null && MqEventSourceImages == null && MqEventSourceKv == null && MqEventSourceR2 == null && MqEventSourceSuperSlurper == null && MqEventSourceVectorize == null && MqEventSourceWorkersAiModel == null && MqEventSourceWorkersBuildsWorker == null && MqEventSourceWorkersScript == null && MqEventSourceWorkflowsWorkflow == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
+            if (MqEventSourceBrowserRun != null) selectedUnionBranches++;
             if (MqEventSourceImages != null) selectedUnionBranches++;
             if (MqEventSourceKv != null) selectedUnionBranches++;
             if (MqEventSourceR2 != null) selectedUnionBranches++;
@@ -235,6 +255,7 @@ return result;
             if (MqEventSourceWorkersBuildsWorker != null) selectedUnionBranches++;
             if (MqEventSourceWorkersScript != null) selectedUnionBranches++;
             if (MqEventSourceWorkflowsWorkflow != null) selectedUnionBranches++;
+            if (MqEventSourceBrowserRun != null && selectedUnionBranches == 1) { if (MqEventSourceBrowserRun is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, MqEventSourceBrowserRun); return; }
             if (MqEventSourceImages != null && selectedUnionBranches == 1) { if (MqEventSourceImages is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, MqEventSourceImages); return; }
             if (MqEventSourceKv != null && selectedUnionBranches == 1) { if (MqEventSourceKv is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, MqEventSourceKv); return; }
             if (MqEventSourceR2 != null && selectedUnionBranches == 1) { if (MqEventSourceR2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, MqEventSourceR2); return; }
@@ -246,7 +267,12 @@ return result;
             if (MqEventSourceWorkflowsWorkflow != null && selectedUnionBranches == 1) { if (MqEventSourceWorkflowsWorkflow is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, MqEventSourceWorkflowsWorkflow); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(MqEventSourceImages != null)
+            if(MqEventSourceBrowserRun != null)
+            {
+                if (MqEventSourceBrowserRun is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceBrowserRun>(null, MqEventSourceBrowserRun);
+            }
+            else if(MqEventSourceImages != null)
             {
                 if (MqEventSourceImages is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.MqEventSourceImages>(null, MqEventSourceImages);

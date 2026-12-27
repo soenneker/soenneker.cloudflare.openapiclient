@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf2"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1"/>, <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityFilterLeaf"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TelemetryLiveTailPostRequestFiltersItem : IComposedTypeWrapper, IParsable
@@ -18,21 +18,21 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1"/></summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1? TelemetryLiveTailPostRequestFiltersItemAnyOf1 { get; set; }
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1? TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1 TelemetryLiveTailPostRequestFiltersItemAnyOf1 { get; set; }
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 { get; set; }
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf2"/></summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityFilterLeaf"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf2? TelemetryLiveTailPostRequestFiltersItemAnyOf2 { get; set; }
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityFilterLeaf? WorkersObservabilityFilterLeaf { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf2 TelemetryLiveTailPostRequestFiltersItemAnyOf2 { get; set; }
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityFilterLeaf WorkersObservabilityFilterLeaf { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -47,16 +47,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema162014(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema162045(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema159997(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema175464(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.TelemetryLiveTailPostRequestFiltersItemAnyOf1 == null && result.TelemetryLiveTailPostRequestFiltersItemAnyOf2 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.TelemetryLiveTailPostRequestFiltersItemAnyOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.TelemetryLiveTailPostRequestFiltersItemAnyOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf2(), parseNode);
-            if (result.TelemetryLiveTailPostRequestFiltersItemAnyOf1 == null && result.TelemetryLiveTailPostRequestFiltersItemAnyOf2 == null) result.UnrecognizedValue = unionPayload;
+            bool noSelectedUnionBranch = result.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 == null && result.WorkersObservabilityFilterLeaf == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.WorkersObservabilityFilterLeaf = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityFilterLeaf(), parseNode);
+            if (result.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 == null && result.WorkersObservabilityFilterLeaf == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -67,9 +67,9 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(TelemetryLiveTailPostRequestFiltersItemAnyOf1 != null || TelemetryLiveTailPostRequestFiltersItemAnyOf2 != null)
+            if(TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 != null || WorkersObservabilityFilterLeaf != null)
             {
-                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TelemetryLiveTailPostRequestFiltersItemAnyOf1, TelemetryLiveTailPostRequestFiltersItemAnyOf2);
+                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1, WorkersObservabilityFilterLeaf);
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -80,15 +80,15 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (TelemetryLiveTailPostRequestFiltersItemAnyOf1 == null && TelemetryLiveTailPostRequestFiltersItemAnyOf2 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 == null && WorkersObservabilityFilterLeaf == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
-            if (TelemetryLiveTailPostRequestFiltersItemAnyOf1 != null) selectedUnionBranches++;
-            if (TelemetryLiveTailPostRequestFiltersItemAnyOf2 != null) selectedUnionBranches++;
-            if (TelemetryLiveTailPostRequestFiltersItemAnyOf1 != null && selectedUnionBranches == 1) { if (TelemetryLiveTailPostRequestFiltersItemAnyOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TelemetryLiveTailPostRequestFiltersItemAnyOf1); return; }
-            if (TelemetryLiveTailPostRequestFiltersItemAnyOf2 != null && selectedUnionBranches == 1) { if (TelemetryLiveTailPostRequestFiltersItemAnyOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TelemetryLiveTailPostRequestFiltersItemAnyOf2); return; }
+            if (TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 != null) selectedUnionBranches++;
+            if (WorkersObservabilityFilterLeaf != null) selectedUnionBranches++;
+            if (TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 != null && selectedUnionBranches == 1) { if (TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1); return; }
+            if (WorkersObservabilityFilterLeaf != null && selectedUnionBranches == 1) { if (WorkersObservabilityFilterLeaf is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WorkersObservabilityFilterLeaf); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAnyOf1>(null, TelemetryLiveTailPostRequestFiltersItemAnyOf1, TelemetryLiveTailPostRequestFiltersItemAnyOf2);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1>(null, TelemetryLiveTailPostRequestFiltersItemAllOf2AnyOf1, WorkersObservabilityFilterLeaf);
         }
     }
 }

@@ -21,6 +21,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("ca") is { } nullNodeCa && nullNodeCa.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ca = null;
             if (parseNode.GetChildNode("certificates") is null) { _explicitNullValueCertificates = default!; _explicitNullProperties?.Remove("certificates"); }
             else if (parseNode.GetChildNode("certificates") is { } nullNodeCertificates && nullNodeCertificates.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Certificates = null;
+            if (parseNode.GetChildNode("geo_key_policy") is null) { _explicitNullValueGeoKeyPolicy = default!; _explicitNullProperties?.Remove("geo_key_policy"); }
+            else if (parseNode.GetChildNode("geo_key_policy") is { } nullNodeGeoKeyPolicy && nullNodeGeoKeyPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GeoKeyPolicy = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("private_key") is null) { _explicitNullValuePrivateKey = default!; _explicitNullProperties?.Remove("private_key"); }
@@ -42,6 +44,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Certificates { get => _explicitNullValueCertificates; set { _explicitNullValueCertificates = value; AdditionalData?.Remove("certificates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("certificates"); else _explicitNullProperties?.Remove("certificates"); } }
         private string _explicitNullValueCertificates = default!;
 #endif
+        /// <summary>Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account&apos;s Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy? GeoKeyPolicy { get => _explicitNullValueGeoKeyPolicy; set { _explicitNullValueGeoKeyPolicy = value; AdditionalData?.Remove("geo_key_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geo_key_policy"); else _explicitNullProperties?.Remove("geo_key_policy"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy? _explicitNullValueGeoKeyPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy GeoKeyPolicy { get => _explicitNullValueGeoKeyPolicy; set { _explicitNullValueGeoKeyPolicy = value; AdditionalData?.Remove("geo_key_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geo_key_policy"); else _explicitNullProperties?.Remove("geo_key_policy"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy _explicitNullValueGeoKeyPolicy = default!;
+#endif
         /// <summary>Optional unique name for the certificate. Only used for human readability.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,7 +64,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust&apos;s block page.</summary>
+        /// <summary>The private key for the certificate. Required for leaf certificates (`ca: false`) and whenever `geo_key_policy` is provided. Also needed for specific use cases such as using a custom certificate with Zero Trust&apos;s block page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrivateKey { get => _explicitNullValuePrivateKey; set { _explicitNullValuePrivateKey = value; AdditionalData?.Remove("private_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("private_key"); else _explicitNullProperties?.Remove("private_key"); } }
@@ -85,10 +97,11 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "ca", n => { Ca = n.GetBoolValue(); } },
                 { "certificates", n => { Certificates = n.GetStringValue(); } },
+                { "geo_key_policy", n => { GeoKeyPolicy = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy>(global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "private_key", n => { PrivateKey = n.GetStringValue(); } },
             };
@@ -102,6 +115,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("ca", Ca);
             writer.WriteStringValue("certificates", Certificates);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.TlsCertificatesAndHostnamesGeoKeyPolicy>("geo_key_policy", GeoKeyPolicy);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("private_key", PrivateKey);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

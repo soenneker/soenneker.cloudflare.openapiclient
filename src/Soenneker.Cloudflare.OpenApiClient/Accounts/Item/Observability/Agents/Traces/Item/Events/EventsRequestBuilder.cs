@@ -34,7 +34,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Agents.
         {
         }
         /// <summary>
-        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker&apos;s trace, and each span&apos;s parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace&apos;s summary doesn&apos;t count MCP client spans that aren&apos;t Agent spans, such as initialize. Trace and span IDs are the same as in the Worker&apos;s trace, and a span&apos;s parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server&apos;s tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.AgentsTracesEvents200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Agents.
             return await RequestAdapter.SendAsync<global::Soenneker.Cloudflare.OpenApiClient.Models.AgentsTracesEvents200Response>(requestInfo, global::Soenneker.Cloudflare.OpenApiClient.Models.AgentsTracesEvents200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker&apos;s trace, and each span&apos;s parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace&apos;s summary doesn&apos;t count MCP client spans that aren&apos;t Agent spans, such as initialize. Trace and span IDs are the same as in the Worker&apos;s trace, and a span&apos;s parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server&apos;s tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -99,7 +99,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Agents.
             return new global::Soenneker.Cloudflare.OpenApiClient.Accounts.Item.Observability.Agents.Traces.Item.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker&apos;s trace, and each span&apos;s parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+        /// Returns a page of a Trace&apos;s Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace&apos;s summary doesn&apos;t count MCP client spans that aren&apos;t Agent spans, such as initialize. Trace and span IDs are the same as in the Worker&apos;s trace, and a span&apos;s parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server&apos;s tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 

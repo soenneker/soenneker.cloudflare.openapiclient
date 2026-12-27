@@ -19,6 +19,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("agents") is null) { _explicitNullValueAgents = default!; _explicitNullProperties?.Remove("agents"); }
             else if (parseNode.GetChildNode("agents") is { } nullNodeAgents && nullNodeAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agents = null;
+            if (parseNode.GetChildNode("cachedInputTokens") is null) { _explicitNullValueCachedInputTokens = default!; _explicitNullProperties?.Remove("cachedInputTokens"); }
+            else if (parseNode.GetChildNode("cachedInputTokens") is { } nullNodeCachedInputTokens && nullNodeCachedInputTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CachedInputTokens = null;
             if (parseNode.GetChildNode("conversationIds") is null) { _explicitNullValueConversationIds = default!; _explicitNullProperties?.Remove("conversationIds"); }
             else if (parseNode.GetChildNode("conversationIds") is { } nullNodeConversationIds && nullNodeConversationIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationIds = null;
             if (parseNode.GetChildNode("errorCount") is null) { _explicitNullValueErrorCount = default!; _explicitNullProperties?.Remove("errorCount"); }
@@ -75,6 +77,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public List<string> Agents { get => _explicitNullValueAgents; set { _explicitNullValueAgents = value; AdditionalData?.Remove("agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agents"); else _explicitNullProperties?.Remove("agents"); } }
         private List<string> _explicitNullValueAgents = default!;
 #endif
+        /// <summary>Input tokens read from the provider&apos;s prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call&apos;s count is ignored when it exceeds that call&apos;s input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.</summary>
+        public double? CachedInputTokens { get => _explicitNullValueCachedInputTokens; set { _explicitNullValueCachedInputTokens = value; AdditionalData?.Remove("cachedInputTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cachedInputTokens"); else _explicitNullProperties?.Remove("cachedInputTokens"); } }
+        private double? _explicitNullValueCachedInputTokens = default!;
         /// <summary>Sorted distinct gen_ai.conversation.id values of authorized Agent invocations in the Trace within the effective window. Empty when none are recorded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -224,9 +229,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "agents", n => { Agents = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "cachedInputTokens", n => { CachedInputTokens = n.GetDoubleValue(); } },
                 { "conversationIds", n => { ConversationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "errorCount", n => { ErrorCount = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityAgentTraceSummaryErrorCount>(global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityAgentTraceSummaryErrorCount.CreateFromDiscriminatorValue); } },
                 { "errors", n => { Errors = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -258,6 +264,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("agents", Agents);
+            writer.WriteDoubleValue("cachedInputTokens", CachedInputTokens);
             writer.WriteCollectionOfPrimitiveValues<string>("conversationIds", ConversationIds);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.WorkersObservabilityAgentTraceSummaryErrorCount>("errorCount", ErrorCount);
             writer.WriteCollectionOfPrimitiveValues<string>("errors", Errors);

@@ -9,83 +9,95 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CloudflarePipelinesSourceField : IAdditionalDataHolder, IParsable
+    public partial class CloudflarePipelinesSourceField : global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesFieldType, IParsable
     #pragma warning restore CS1591
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+    {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
-            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
+            base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("metadata_key") is null) { _explicitNullValueMetadataKey = default!; _explicitNullProperties?.Remove("metadata_key"); }
+            else if (parseNode.GetChildNode("metadata_key") is { } nullNodeMetadataKey && nullNodeMetadataKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataKey = null;
+            if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
+            else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("required") is null) { _explicitNullValueRequired = default!; _explicitNullProperties?.Remove("required"); }
+            else if (parseNode.GetChildNode("required") is { } nullNodeRequired && nullNodeRequired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Required = null;
+            if (parseNode.GetChildNode("sql_name") is null) { _explicitNullValueSqlName = default!; _explicitNullProperties?.Remove("sql_name"); }
+            else if (parseNode.GetChildNode("sql_name") is { } nullNodeSqlName && nullNodeSqlName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SqlName = null;
         }
 
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>The metadata_key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string? _explicitNullValueType = default!;
+        public string? MetadataKey { get => _explicitNullValueMetadataKey; set { _explicitNullValueMetadataKey = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata_key"); else _explicitNullProperties?.Remove("metadata_key"); } }
+        private string? _explicitNullValueMetadataKey = default!;
 #nullable restore
 #else
-        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string _explicitNullValueType = default!;
+        public string MetadataKey { get => _explicitNullValueMetadataKey; set { _explicitNullValueMetadataKey = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata_key"); else _explicitNullProperties?.Remove("metadata_key"); } }
+        private string _explicitNullValueMetadataKey = default!;
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField"/> and sets the default values.
-        /// </summary>
-        public CloudflarePipelinesSourceField()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string? _explicitNullValueName = default!;
+#nullable restore
+#else
+        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string _explicitNullValueName = default!;
+#endif
+        /// <summary>The required property</summary>
+        public bool? Required { get => _explicitNullValueRequired; set { _explicitNullValueRequired = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required"); else _explicitNullProperties?.Remove("required"); } }
+        private bool? _explicitNullValueRequired = default!;
+        /// <summary>The sql_name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SqlName { get => _explicitNullValueSqlName; set { _explicitNullValueSqlName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sql_name"); else _explicitNullProperties?.Remove("sql_name"); } }
+        private string? _explicitNullValueSqlName = default!;
+#nullable restore
+#else
+        public string SqlName { get => _explicitNullValueSqlName; set { _explicitNullValueSqlName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sql_name"); else _explicitNullProperties?.Remove("sql_name"); } }
+        private string _explicitNullValueSqlName = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-            return mappingValue switch
-            {
-                "binary" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf7Variant(),
-                "bool" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf5Variant(),
-                "float32" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf3Variant(),
-                "float64" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf4Variant(),
-                "int32" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf1Variant(),
-                "int64" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf2Variant(),
-                "json" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf9Variant(),
-                "list" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf11Variant(),
-                "string" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf6Variant(),
-                "struct" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf10Variant(),
-                "timestamp" => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceFieldOneOf8Variant(),
-                _ => new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField(),
-            };
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Cloudflare.OpenApiClient.Models.CloudflarePipelinesSourceField(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
         /// </summary>
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-        public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+        public override IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "metadata_key", n => { MetadataKey = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "required", n => { Required = n.GetBoolValue(); } },
+                { "sql_name", n => { SqlName = n.GetStringValue(); } },
             };
         }
         /// <summary>
         /// Serializes information the current object
         /// </summary>
         /// <param name="writer">Serialization writer to use to serialize this model</param>
-        public virtual void Serialize(ISerializationWriter writer)
+        public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("type", Type);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            base.Serialize(writer);
+            writer.WriteStringValue("metadata_key", MetadataKey);
+            writer.WriteStringValue("name", Name);
+            writer.WriteBoolValue("required", Required);
+            writer.WriteStringValue("sql_name", SqlName);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            
         }
     }
 }
