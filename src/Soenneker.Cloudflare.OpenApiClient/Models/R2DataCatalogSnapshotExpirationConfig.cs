@@ -28,7 +28,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Specifies the maximum age for snapshots. The system deletes snapshots older than this age.Format: &lt;number&gt;&lt;unit&gt; where unit is d (days), h (hours), m (minutes), or s (seconds).Examples: &quot;7d&quot; (7 days), &quot;48h&quot; (48 hours), &quot;2880m&quot; (2,880 minutes).Defaults to &quot;7d&quot;.</summary>
+        /// <summary>Specifies the maximum age for snapshots. The system deletes snapshots older than this age.Format: &lt;number&gt;&lt;unit&gt; where unit is d (days), h (hours), m (minutes), or s (seconds).Examples: &quot;7d&quot; (7 days), &quot;48h&quot; (48 hours), &quot;2880m&quot; (2,880 minutes).Defaults to &quot;5d&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MaxSnapshotAge { get => _explicitNullValueMaxSnapshotAge; set { _explicitNullValueMaxSnapshotAge = value; AdditionalData?.Remove("max_snapshot_age"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_snapshot_age"); else _explicitNullProperties?.Remove("max_snapshot_age"); } }
@@ -38,7 +38,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string MaxSnapshotAge { get => _explicitNullValueMaxSnapshotAge; set { _explicitNullValueMaxSnapshotAge = value; AdditionalData?.Remove("max_snapshot_age"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_snapshot_age"); else _explicitNullProperties?.Remove("max_snapshot_age"); } }
         private string _explicitNullValueMaxSnapshotAge = default!;
 #endif
-        /// <summary>Specifies the minimum number of snapshots to retain. Defaults to 100.</summary>
+        /// <summary>Specifies the minimum number of snapshots to retain. Defaults to 5.</summary>
         public long? MinSnapshotsToKeep { get => _explicitNullValueMinSnapshotsToKeep; set { _explicitNullValueMinSnapshotsToKeep = value; AdditionalData?.Remove("min_snapshots_to_keep"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("min_snapshots_to_keep"); else _explicitNullProperties?.Remove("min_snapshots_to_keep"); } }
         private long? _explicitNullValueMinSnapshotsToKeep = default!;
         /// <summary>Specifies the state of maintenance operations.</summary>
