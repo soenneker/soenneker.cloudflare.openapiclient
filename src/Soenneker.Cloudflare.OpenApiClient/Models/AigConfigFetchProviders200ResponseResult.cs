@@ -111,7 +111,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The rate_limit_period property</summary>
         public double? RateLimitPeriod { get => _explicitNullValueRateLimitPeriod; set { _explicitNullValueRateLimitPeriod = value; AdditionalData?.Remove("rate_limit_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rate_limit_period"); else _explicitNullProperties?.Remove("rate_limit_period"); } }
         private double? _explicitNullValueRateLimitPeriod = default!;
-        /// <summary>The secret_id property</summary>
+        /// <summary>ID of the key&apos;s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SecretId { get => _explicitNullValueSecretId; set { _explicitNullValueSecretId = value; AdditionalData?.Remove("secret_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_id"); else _explicitNullProperties?.Remove("secret_id"); } }

@@ -25,7 +25,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.</summary>
+        /// <summary>Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole? AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
@@ -35,7 +35,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole AwsRole { get => _explicitNullValueAwsRole; set { _explicitNullValueAwsRole = value; AdditionalData?.Remove("aws_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_role"); else _explicitNullProperties?.Remove("aws_role"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRole _explicitNullValueAwsRole = default!;
 #endif
-        /// <summary>Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.</summary>
+        /// <summary>New provider API key, to check against the secret in the gateway&apos;s Secrets Store. This request does not store the key: update the secret first. Required for a config that holds a key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; AdditionalData?.Remove("secret"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }

@@ -27,6 +27,8 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             else if (parseNode.GetChildNode("origin") is { } nullNodeOrigin && nullNodeOrigin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Origin = null;
             if (parseNode.GetChildNode("origin_connection_limit") is null) { _explicitNullValueOriginConnectionLimit = default!; _explicitNullProperties?.Remove("origin_connection_limit"); }
             else if (parseNode.GetChildNode("origin_connection_limit") is { } nullNodeOriginConnectionLimit && nullNodeOriginConnectionLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginConnectionLimit = null;
+            if (parseNode.GetChildNode("startup_options") is null) { _explicitNullValueStartupOptions = default!; _explicitNullProperties?.Remove("startup_options"); }
+            else if (parseNode.GetChildNode("startup_options") is { } nullNodeStartupOptions && nullNodeStartupOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartupOptions = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -74,6 +76,16 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts.If not specified, defaults to 20 for free tier and 60 for paid tier.Certain Cloudflare-managed origins may be permitted a higher limit.Contact Cloudflare if you need a higher limit.</summary>
         public int? OriginConnectionLimit { get => _explicitNullValueOriginConnectionLimit; set { _explicitNullValueOriginConnectionLimit = value; AdditionalData?.Remove("origin_connection_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("origin_connection_limit"); else _explicitNullProperties?.Remove("origin_connection_limit"); } }
         private int? _explicitNullValueOriginConnectionLimit = default!;
+        /// <summary>Session variables for connections to the origin database. PostgreSQL interprets values according to the setting&apos;s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `&quot;time_zone&quot;: &quot;&apos;+00:00&apos;&quot;`).Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.Omit to start with no options on create or to preserve existing options on replace or edit.A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.Empty maps are omitted from responses. Do not include credentials or secrets in this field.Successful requests that supply startup options can include advisory messages in the top-level `messages` array.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions? StartupOptions { get => _explicitNullValueStartupOptions; set { _explicitNullValueStartupOptions = value; AdditionalData?.Remove("startup_options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startup_options"); else _explicitNullProperties?.Remove("startup_options"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions? _explicitNullValueStartupOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions StartupOptions { get => _explicitNullValueStartupOptions; set { _explicitNullValueStartupOptions = value; AdditionalData?.Remove("startup_options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startup_options"); else _explicitNullProperties?.Remove("startup_options"); } }
+        private global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions _explicitNullValueStartupOptions = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatch"/> and sets the default values.
         /// </summary>
@@ -97,13 +109,14 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "caching", n => { Caching = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveCaching>(global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveCaching.CreateFromDiscriminatorValue); } },
                 { "mtls", n => { Mtls = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveMtls>(global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveMtls.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "origin", n => { Origin = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchOrigin>(global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchOrigin.CreateFromDiscriminatorValue); } },
                 { "origin_connection_limit", n => { OriginConnectionLimit = n.GetIntValue(); } },
+                { "startup_options", n => { StartupOptions = n.GetObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions>(global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -118,6 +131,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchOrigin>("origin", Origin);
             writer.WriteIntValue("origin_connection_limit", OriginConnectionLimit);
+            writer.WriteObjectValue<global::Soenneker.Cloudflare.OpenApiClient.Models.HyperdriveHyperdriveConfigPatchStartupOptions>("startup_options", StartupOptions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

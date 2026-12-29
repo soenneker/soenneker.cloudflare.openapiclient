@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Cloudflare.OpenApiClient.Models
 {
     /// <summary>
-    /// Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.
+    /// Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AigConfigUpdateProvidersRequestAwsRole : IParsable
@@ -20,16 +20,40 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("identity_tracking") is null) { _explicitNullValueIdentityTracking = default!; _explicitNullProperties?.Remove("identity_tracking"); }
             else if (parseNode.GetChildNode("identity_tracking") is { } nullNodeIdentityTracking && nullNodeIdentityTracking.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdentityTracking = null;
+            if (parseNode.GetChildNode("role_arn") is null) { _explicitNullValueRoleArn = default!; _explicitNullProperties?.Remove("role_arn"); }
+            else if (parseNode.GetChildNode("role_arn") is { } nullNodeRoleArn && nullNodeRoleArn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RoleArn = null;
             if (parseNode.GetChildNode("source_identity") is null) { _explicitNullValueSourceIdentity = default!; _explicitNullProperties?.Remove("source_identity"); }
             else if (parseNode.GetChildNode("source_identity") is { } nullNodeSourceIdentity && nullNodeSourceIdentity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceIdentity = null;
+            if (parseNode.GetChildNode("sts_region") is null) { _explicitNullValueStsRegion = default!; _explicitNullProperties?.Remove("sts_region"); }
+            else if (parseNode.GetChildNode("sts_region") is { } nullNodeStsRegion && nullNodeStsRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StsRegion = null;
         }
 
         /// <summary>Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request&apos;s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.</summary>
         public bool? IdentityTracking { get => _explicitNullValueIdentityTracking; set { _explicitNullValueIdentityTracking = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity_tracking"); else _explicitNullProperties?.Remove("identity_tracking"); } }
         private bool? _explicitNullValueIdentityTracking = default!;
+        /// <summary>ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role&apos;s trust policy must allow AI Gateway as the returned OIDC fields describe.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoleArn { get => _explicitNullValueRoleArn; set { _explicitNullValueRoleArn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role_arn"); else _explicitNullProperties?.Remove("role_arn"); } }
+        private string? _explicitNullValueRoleArn = default!;
+#nullable restore
+#else
+        public string RoleArn { get => _explicitNullValueRoleArn; set { _explicitNullValueRoleArn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role_arn"); else _explicitNullProperties?.Remove("role_arn"); } }
+        private string _explicitNullValueRoleArn = default!;
+#endif
         /// <summary>The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user&apos;s ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user&apos;s ID. Defaults to `uuid`.</summary>
         public global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRoleSourceIdentity? SourceIdentity { get => _explicitNullValueSourceIdentity; set { _explicitNullValueSourceIdentity = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_identity"); else _explicitNullProperties?.Remove("source_identity"); } }
         private global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRoleSourceIdentity? _explicitNullValueSourceIdentity = default!;
+        /// <summary>AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StsRegion { get => _explicitNullValueStsRegion; set { _explicitNullValueStsRegion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sts_region"); else _explicitNullProperties?.Remove("sts_region"); } }
+        private string? _explicitNullValueStsRegion = default!;
+#nullable restore
+#else
+        public string StsRegion { get => _explicitNullValueStsRegion; set { _explicitNullValueStsRegion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sts_region"); else _explicitNullProperties?.Remove("sts_region"); } }
+        private string _explicitNullValueStsRegion = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -46,10 +70,12 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "identity_tracking", n => { IdentityTracking = n.GetBoolValue(); } },
+                { "role_arn", n => { RoleArn = n.GetStringValue(); } },
                 { "source_identity", n => { SourceIdentity = n.GetEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRoleSourceIdentity>(); } },
+                { "sts_region", n => { StsRegion = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -60,7 +86,9 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("identity_tracking", IdentityTracking);
-            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRoleSourceIdentity>("source_identity", SourceIdentity);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("role_arn", RoleArn);
+            writer.WriteEnumValue<global::Soenneker.Cloudflare.OpenApiClient.Models.AigConfigUpdateProvidersRequestAwsRoleSourceIdentity>("source_identity", SourceIdentity);
+            writer.WriteStringValue("sts_region", StsRegion);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

@@ -62,7 +62,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>The rate_limit_period property</summary>
         public double? RateLimitPeriod { get => _explicitNullValueRateLimitPeriod; set { _explicitNullValueRateLimitPeriod = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rate_limit_period"); else _explicitNullProperties?.Remove("rate_limit_period"); } }
         private double? _explicitNullValueRateLimitPeriod = default!;
-        /// <summary>Provider API key to store in the Secrets Store configured on the gateway, under the name the response&apos;s `secret_name` gives. Omit it to use a secret already stored under that name.</summary>
+        /// <summary>Provider API key, to check against the secret in the gateway&apos;s Secrets Store. This request does not store the key: create the secret first, under the name the response&apos;s `secret_name` gives. The request fails if the secret&apos;s value differs. Omit it to check only that the secret exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }
@@ -72,7 +72,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         public string Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }
         private string _explicitNullValueSecret = default!;
 #endif
-        /// <summary>The secret_id property</summary>
+        /// <summary>ID of the key&apos;s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SecretId { get => _explicitNullValueSecretId; set { _explicitNullValueSecretId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_id"); else _explicitNullProperties?.Remove("secret_id"); } }

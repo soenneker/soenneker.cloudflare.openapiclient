@@ -27947,8 +27947,8 @@
         "tags": [
           "AI Gateway Provider Configs"
         ],
-        "summary": "Store a provider key",
-        "description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass \u0060secret\u0060 to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass \u0060aws_role\u0060 instead to have AI Gateway assume an IAM role in your AWS account.",
+        "summary": "Add a provider key",
+        "description": "Adds an upstream AI provider API key to an AI Gateway, with an optional rate limit. The key must already be a secret in the Secrets Store configured on the gateway. For aws-bedrock, pass \u0060aws_role\u0060 instead to have AI Gateway assume an IAM role in your AWS account.",
         "operationId": "AigConfigCreateProviders",
         "parameters": [
           {
@@ -28239,7 +28239,7 @@
           "AI Gateway Provider Configs"
         ],
         "summary": "Update a provider config",
-        "description": "Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.",
+        "description": "Checks a new API key against the gateway\u0027s Secrets Store and updates the provider config\u0027s key preview, or changes the identity settings of a config that holds an IAM role. Nothing else can change.",
         "operationId": "AigConfigUpdateProviders",
         "parameters": [
           {
@@ -103664,6 +103664,10 @@
             "api_key": []
           }
         ],
+        "x-api-token-group": [
+          "Workers Containers Write",
+          "Workers Containers Read"
+        ],
         "x-fern-availability": "generally-available",
         "x-fern-pagination": {
           "cursor": "$request.page_token",
@@ -103764,6 +103768,9 @@
             "api_email": [],
             "api_key": []
           }
+        ],
+        "x-api-token-group": [
+          "Workers Containers Write"
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "containers.applications",
@@ -104608,6 +104615,9 @@
             "api_key": []
           }
         ],
+        "x-api-token-group": [
+          "Workers Containers Write"
+        ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "containers.applications.rollouts",
         "x-fern-sdk-method-name": "create",
@@ -104821,6 +104831,9 @@
             "api_email": [],
             "api_key": []
           }
+        ],
+        "x-api-token-group": [
+          "Workers Containers Write"
         ],
         "x-fern-sdk-group-name": "containers.images",
         "x-fern-sdk-method-name": "prepare",
@@ -105238,6 +105251,9 @@
             "api_key": []
           }
         ],
+        "x-api-token-group": [
+          "Workers Containers Write"
+        ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "containers.registries.credentials",
         "x-fern-sdk-method-name": "generate",
@@ -105373,6 +105389,10 @@
             "api_email": [],
             "api_key": []
           }
+        ],
+        "x-api-token-group": [
+          "Workers Containers Write",
+          "Workers Containers Read"
         ],
         "x-fern-availability": "generally-available",
         "x-fern-pagination": {
@@ -105726,6 +105746,10 @@
             "api_email": [],
             "api_key": []
           }
+        ],
+        "x-api-token-group": [
+          "Workers Containers Write",
+          "Workers Containers Read"
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "containers",
@@ -455874,7 +455898,7 @@
           "adaptive"
         ],
         "type": "string",
-        "description": "Whether the dataset is sampled. \u0060unsampled\u0060 means every row is recorded. \u0060adaptive\u0060 means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (\u0060COUNT(*)\u0060, \u0060countIf\u0060, \u0060SUM\u0060, \u0060AVG\u0060, \u0060topK\u0060) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually \u0060sampleInterval\u0060): for example, \u0060SUM(sampleInterval)\u0060 applies the weight twice and over-counts. Functions with an explicit weight argument (\u0060quantileWeighted\u0060, \u0060topKWeighted\u0060) use the weight the caller passes.\n",
+        "description": "Whether the dataset is sampled. \u0060unsampled\u0060 means every row is recorded. \u0060adaptive\u0060 means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (\u0060COUNT(*)\u0060, \u0060countIf\u0060, \u0060SUM\u0060, \u0060AVG\u0060, \u0060topK\u0060) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually \u0060sampleInterval\u0060): for example, \u0060SUM(sampleInterval)\u0060 applies the weight twice and over-counts. \u0060sumConfidence\u0060 applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (\u0060quantileWeighted\u0060, \u0060topKWeighted\u0060) use the weight the caller passes.\n",
         "x-ms-enum": {
           "name": "AnalyticsSqlIntrospectionSampling",
           "modelAsString": false,
@@ -501245,6 +501269,9 @@
             "readOnly": true,
             "x-auditable": true,
             "example": "2017-01-01T00:00:00Z"
+          },
+          "startup_options": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveConfigStartupOptions"
           }
         }
       },
@@ -501290,6 +501317,9 @@
             "description": "The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.\n\nMaximum allowed: 20 for free tier accounts, 100 for paid tier accounts.\nIf not specified, defaults to 20 for free tier and 60 for paid tier.\nCertain Cloudflare-managed origins may be permitted a higher limit.\nContact Cloudflare if you need a higher limit.\n",
             "x-auditable": true,
             "example": 60
+          },
+          "startup_options": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveConfigCreateWithIntegrationStartupOptions"
           }
         }
       },
@@ -501324,6 +501354,9 @@
             "description": "The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.\n\nMaximum allowed: 20 for free tier accounts, 100 for paid tier accounts.\nIf not specified, defaults to 20 for free tier and 60 for paid tier.\nCertain Cloudflare-managed origins may be permitted a higher limit.\nContact Cloudflare if you need a higher limit.\n",
             "x-auditable": true,
             "example": 60
+          },
+          "startup_options": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveConfigCreateWithOriginStartupOptions"
           }
         }
       },
@@ -501351,6 +501384,9 @@
             "description": "The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.\n\nMaximum allowed: 20 for free tier accounts, 100 for paid tier accounts.\nIf not specified, defaults to 20 for free tier and 60 for paid tier.\nCertain Cloudflare-managed origins may be permitted a higher limit.\nContact Cloudflare if you need a higher limit.\n",
             "x-auditable": true,
             "example": 60
+          },
+          "startup_options": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveConfigPatchStartupOptions"
           }
         }
       },
@@ -501421,6 +501457,9 @@
             "readOnly": true,
             "x-auditable": true,
             "example": "2017-01-01T00:00:00Z"
+          },
+          "startup_options": {
+            "$ref": "#/components/schemas/HyperdriveHyperdriveConfigResponseStartupOptions"
           }
         }
       },
@@ -647599,7 +647638,7 @@
           },
           "secret": {
             "type": "string",
-            "description": "Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.",
+            "description": "New provider API key, to check against the secret in the gateway\u0027s Secrets Store. This request does not store the key: update the secret first. Required for a config that holds a key.",
             "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
@@ -781624,13 +781663,15 @@
           },
           "secret": {
             "type": "string",
-            "description": "Provider API key to store in the Secrets Store configured on the gateway, under the name the response\u0027s \u0060secret_name\u0060 gives. Omit it to use a secret already stored under that name.",
+            "description": "Provider API key, to check against the secret in the gateway\u0027s Secrets Store. This request does not store the key: create the secret first, under the name the response\u0027s \u0060secret_name\u0060 gives. The request fails if the secret\u0027s value differs. Omit it to check only that the secret exists.",
             "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           }
         },
         "additionalProperties": false
@@ -813402,6 +813443,41 @@
           ]
         }
       },
+      "HyperdriveHyperdriveConfigStartupOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
+      },
+      "HyperdriveHyperdriveConfigCreateWithIntegrationStartupOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
+      },
+      "HyperdriveHyperdriveConfigCreateWithOriginStartupOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
+      },
+      "HyperdriveHyperdriveConfigPatchStartupOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
+      },
+      "HyperdriveHyperdriveConfigResponseStartupOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
+      },
       "IamSingleOrganizationResponseResult": {
         "type": "object"
       },
@@ -825341,7 +825417,9 @@
             "default": 60
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           },
           "secret_name": {
             "type": "string",
@@ -825425,7 +825503,9 @@
             "default": 60
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           },
           "secret_name": {
             "type": "string",
@@ -825520,7 +825600,9 @@
             "default": 60
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           },
           "secret_name": {
             "type": "string",
@@ -825607,7 +825689,9 @@
             "default": 60
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           },
           "secret_name": {
             "type": "string",
@@ -825643,14 +825727,27 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
+          },
+          "role_arn": {
+            "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w\u002B=,.@/-]{1,512}$",
+            "type": "string",
+            "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role\u0027s trust policy must allow AI Gateway as the returned OIDC fields describe.",
+            "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock"
           },
           "source_identity": {
             "$ref": "#/components/schemas/AigConfigUpdateProvidersRequestAwsRoleSourceIdentity"
+          },
+          "sts_region": {
+            "pattern": "^[a-z]{2}(?:-[a-z]\u002B)\u002B-\\d{1,2}$",
+            "type": "string",
+            "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+            "example": "us-east-1"
           }
         },
         "additionalProperties": false,
-        "description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change."
+        "description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values."
       },
       "AigConfigUpdateProviders200ResponseResult": {
         "required": [
@@ -825709,7 +825806,9 @@
             "default": 60
           },
           "secret_id": {
-            "type": "string"
+            "type": "string",
+            "description": "ID of the key\u0027s secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by \u0060secret_name\u0060, not by this ID.",
+            "x-stainless-terraform-configurability": "computed_optional"
           },
           "secret_name": {
             "type": "string",
@@ -897940,6 +898039,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "role_arn": {
@@ -905584,6 +905684,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "oidc_audience": {
@@ -905641,6 +905742,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "oidc_audience": {
@@ -905698,6 +905800,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "oidc_audience": {
@@ -905755,6 +905858,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "oidc_audience": {
@@ -905812,6 +905916,7 @@
           "identity_tracking": {
             "type": "boolean",
             "description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request\u0027s identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in \u0060role_session_name\u0060. Defaults to on.",
+            "x-stainless-terraform-configurability": "computed_optional",
             "example": true
           },
           "oidc_audience": {
@@ -1048302,6 +1048407,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigUpdateProvidersRequestAwsRoleSourceIdentity",
@@ -1058110,6 +1058216,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigCreateProvidersRequestIamRoleAwsRoleSourceIdentity",
@@ -1061245,6 +1061352,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigListProviders200ResponseResultItemAwsRoleSourceIdentity",
@@ -1061268,6 +1061376,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigCreateProviders200ResponseResultAwsRoleSourceIdentity",
@@ -1061291,6 +1061400,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigDeleteProviders200ResponseResultAwsRoleSourceIdentity",
@@ -1061314,6 +1061424,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigFetchProviders200ResponseResultAwsRoleSourceIdentity",
@@ -1061337,6 +1061448,7 @@
         ],
         "type": "string",
         "description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user\u0027s ID (\u0060uuid\u0060) or email address (\u0060email\u0060). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user\u0027s ID. Defaults to \u0060uuid\u0060.",
+        "x-stainless-terraform-configurability": "computed_optional",
         "example": "uuid",
         "x-ms-enum": {
           "name": "AigConfigUpdateProviders200ResponseResultAwsRoleSourceIdentity",
@@ -1283872,6 +1283984,9 @@
           "description": "The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.\n\nMaximum allowed: 20 for free tier accounts, 100 for paid tier accounts.\nIf not specified, defaults to 20 for free tier and 60 for paid tier.\nCertain Cloudflare-managed origins may be permitted a higher limit.\nContact Cloudflare if you need a higher limit.\n",
           "x-auditable": true,
           "example": 60
+        },
+        "startup_options": {
+          "$ref": "#/components/schemas/HyperdriveHyperdriveConfigCreateCommonStartupOptions"
         }
       }
     },
@@ -1283925,6 +1284040,13 @@
       "description": "The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.\n\nMaximum allowed: 20 for free tier accounts, 100 for paid tier accounts.\nIf not specified, defaults to 20 for free tier and 60 for paid tier.\nCertain Cloudflare-managed origins may be permitted a higher limit.\nContact Cloudflare if you need a higher limit.\n",
       "x-auditable": true,
       "example": 60
+    },
+    "HyperdriveHyperdriveOriginStartupOptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
     },
     "HyperdriveIdentifier": {
       "maxLength": 32,
@@ -1350052,6 +1350174,13 @@
         "description": "PTR record content"
       },
       "description": "Map of cluster IP addresses to PTR record contents"
+    },
+    "HyperdriveHyperdriveConfigCreateCommonStartupOptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting\u0027s type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, \u0060\u0022time_zone\u0022: \u0022\u0027\u002B00:00\u0027\u0022\u0060).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use \u0060{}\u0060 to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level \u0060messages\u0060 array.\n"
     },
     "IamResourcesTypeObjectNestedAdditionalPropertiesProperty": {
       "type": "object",
