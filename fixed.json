@@ -574126,12 +574126,12 @@
           "toolCallCount": {
             "minimum": 0,
             "type": "integer",
-            "description": "Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted."
+            "description": "Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool\u0027s call, and is not counted."
           },
           "toolErrorCount": {
             "minimum": 0,
             "type": "integer",
-            "description": "Recorded execute_tool spans with a nonempty error or ERROR status."
+            "description": "Tool calls counted in toolCallCount with a nonempty error or ERROR status."
           },
           "totalTokens": {
             "minimum": 0,
@@ -777769,12 +777769,12 @@
           {
             "minimum": 0,
             "type": "integer",
-            "description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents."
+            "description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. An MCP request made by a tool is not counted."
           },
           {
             "minimum": 0,
             "type": "integer",
-            "description": "Agent spans that recorded an error."
+            "description": "Agent spans that recorded an error. An MCP request made by a tool is not counted."
           }
         ]
       },
@@ -1307579,7 +1307579,7 @@
         "errorCount": {
           "minimum": 0,
           "type": "integer",
-          "description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents."
+          "description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. An MCP request made by a tool is not counted."
         },
         "errors": {
           "type": "array",
@@ -1307646,12 +1307646,12 @@
         "toolCallCount": {
           "minimum": 0,
           "type": "integer",
-          "description": "Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted."
+          "description": "Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool\u0027s call, and is not counted."
         },
         "toolErrorCount": {
           "minimum": 0,
           "type": "integer",
-          "description": "Recorded execute_tool spans with a nonempty error or ERROR status."
+          "description": "Tool calls counted in toolCallCount with a nonempty error or ERROR status."
         },
         "totalTokens": {
           "minimum": 0,
@@ -1327599,14 +1327599,14 @@
         "errorCount": {
           "minimum": 0,
           "type": "integer",
-          "description": "Agent spans that recorded an error."
+          "description": "Agent spans that recorded an error. An MCP request made by a tool is not counted."
         },
         "errors": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Distinct error messages from the Trace\u0027s Agent spans."
+          "description": "Distinct error messages from the Trace\u0027s Agent spans. Errors from MCP requests made by a tool are left out. If one makes the tool fail, the tool\u0027s own span has the error."
         },
         "lastActivityMs": {
           "minimum": 0,

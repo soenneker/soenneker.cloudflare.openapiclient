@@ -178,10 +178,10 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
         /// <summary>Total number of spans in the trace.</summary>
         public double? Spans { get => _explicitNullValueSpans; set { _explicitNullValueSpans = value; AdditionalData?.Remove("spans"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spans"); else _explicitNullProperties?.Remove("spans"); } }
         private double? _explicitNullValueSpans = default!;
-        /// <summary>Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted.</summary>
+        /// <summary>Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool&apos;s call, and is not counted.</summary>
         public int? ToolCallCount { get => _explicitNullValueToolCallCount; set { _explicitNullValueToolCallCount = value; AdditionalData?.Remove("toolCallCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("toolCallCount"); else _explicitNullProperties?.Remove("toolCallCount"); } }
         private int? _explicitNullValueToolCallCount = default!;
-        /// <summary>Recorded execute_tool spans with a nonempty error or ERROR status.</summary>
+        /// <summary>Tool calls counted in toolCallCount with a nonempty error or ERROR status.</summary>
         public int? ToolErrorCount { get => _explicitNullValueToolErrorCount; set { _explicitNullValueToolErrorCount = value; AdditionalData?.Remove("toolErrorCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("toolErrorCount"); else _explicitNullProperties?.Remove("toolErrorCount"); } }
         private int? _explicitNullValueToolErrorCount = default!;
         /// <summary>Input plus output tokens; null if either direction is unreported. Does not add cache or reasoning breakdowns.</summary>
