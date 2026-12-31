@@ -23,7 +23,7 @@ namespace Soenneker.Cloudflare.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Short-lived JWT used to authenticate Pages Direct Upload asset operations.</summary>
+        /// <summary>Short-lived token used to authenticate Pages Direct Upload asset operations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Jwt { get => _explicitNullValueJwt; set { _explicitNullValueJwt = value; AdditionalData?.Remove("jwt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jwt"); else _explicitNullProperties?.Remove("jwt"); } }

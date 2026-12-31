@@ -203646,7 +203646,7 @@
           "Pages Project"
         ],
         "summary": "Get upload token",
-        "description": "Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate\n\u0060POST /pages/assets/check-missing\u0060, \u0060POST /pages/assets/upload\u0060, and \u0060POST /pages/assets/upsert-hashes\u0060.\nUse the same asset IDs in these requests and in the deployment \u0060manifest\u0060.\n",
+        "description": "Get a short-lived token for Pages Direct Upload asset operations. Use it to authenticate\n\u0060POST /pages/assets/check-missing\u0060, \u0060POST /pages/assets/upload\u0060, and \u0060POST /pages/assets/upsert-hashes\u0060.\nUse the same asset IDs in these requests and in the deployment \u0060manifest\u0060.\n",
         "operationId": "PagesProjectGetUploadToken",
         "parameters": [
           {
@@ -531055,7 +531055,7 @@
         "properties": {
           "jwt": {
             "type": "string",
-            "description": "Short-lived JWT used to authenticate Pages Direct Upload asset operations.",
+            "description": "Short-lived token used to authenticate Pages Direct Upload asset operations.",
             "x-auditable": false,
             "x-forge-sensitive": true,
             "x-sensitive": true
